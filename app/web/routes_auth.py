@@ -16,6 +16,12 @@ user_roles = {
     "simple_user": "user"
 }
 
+CREATORS = [
+    "Gabriel Chifflet",
+    "Nourâne Athoumani",
+    "Daniel Rodrigues Amorim",
+]
+
 
 @auth_bp.route("/login", methods=["GET", "POST"])
 def login():
@@ -45,7 +51,16 @@ def logout():
 def home():
     if not session.get("user"):
         return redirect(url_for("auth.login"))
-    return render_template("login.html")
+
+    enigmes_temp = [
+        {"title": "Énigme 01", "text": "Description01", "level": "1"},
+        {"title": "Énigme 02", "text": "Description02", "level": "1"},
+        {"title": "Énigme 03", "text": "Description03", "level": "2"},
+        {"title": "Énigme 04", "text": "Description04", "level": "3"},
+        {"title": "Énigme 05", "text": "Description05", "level": "4"},
+    ]
+
+    return render_template("home.html", enigmes=enigmes_temp, creators=CREATORS)
 
 
 def run_web():

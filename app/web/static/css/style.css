@@ -123,9 +123,134 @@ button {
     color: #234a8c;
 }
 
+.home-page {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.hero {
+    padding-top: 0.5rem;
+}
+
+.eyebrow {
+    margin: 0 0 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #666;
+    font-size: 0.8rem;
+}
+
+.hero h2 {
+    margin: 0 0 0.5rem;
+    font-size: 2rem;
+}
+
+.intro {
+    margin: 0;
+    color: #555;
+}
+
+.enigme-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+}
+
+.enigme-card {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 1rem;
+    display: grid;
+    gap: 0.8rem;
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.tag {
+    font-weight: 700;
+    color: #222;
+}
+
+.level {
+    display: inline-block;
+    padding: 0.3rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    border: 1px solid transparent;
+}
+
+.level-1 {
+    background: #e8f7ee;
+    color: #1d6f3e;
+    border-color: #bfe7cc;
+}
+
+.level-2 {
+    background: #fff4df;
+    color: #8a5d00;
+    border-color: #f2d48a;
+}
+
+.level-3 {
+    background: #fff0ee;
+    color: #9e3a2b;
+    border-color: #f1c1b9;
+}
+
+.level-4 {
+    background: #f4ebff;
+    color: #5f3aa6;
+    border-color: #d8c4ff;
+}
+
+.link-button {
+    display: inline-block;
+    text-decoration: none;
+    color: #111;
+    border: 1px solid #111;
+    padding: 0.6rem 0.8rem;
+    border-radius: 8px;
+    width: fit-content;
+    background: #fff;
+}
+
+.site-footer {
+    margin-top: 2.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid #ddd;
+    text-align: center;
+}
+
+.site-footer p {
+    margin: 0 0 0.5rem;
+    font-weight: 700;
+}
+
+.site-footer ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
 @media (max-width: 600px) {
     .header-container {
         flex-direction: column;
         align-items: flex-start;
+    }
+
+    .site-footer ul {
+        flex-direction: column;
+        gap: 0.35rem;
     }
 }

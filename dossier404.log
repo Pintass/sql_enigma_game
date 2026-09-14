@@ -1,0 +1,29 @@
+2026-09-14 19:53:10,089 [INFO] WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5001
+2026-09-14 19:53:10,089 [INFO] Press CTRL+C to quit
+2026-09-14 19:53:10,107 [INFO]  * Restarting with stat
+2026-09-14 19:53:10,936 [WARNING]  * Debugger is active!
+2026-09-14 19:53:10,944 [INFO]  * Debugger PIN: 801-551-101
+2026-09-14 19:53:13,795 [INFO] 127.0.0.1 - - [14/Sep/2026 19:53:13] "GET / HTTP/1.1" 401 -
+2026-09-14 19:53:26,524 [INFO] 127.0.0.1 - - [14/Sep/2026 19:53:26] "GET / HTTP/1.1" 500 -
+2026-09-14 19:53:26,794 [INFO] 127.0.0.1 - - [14/Sep/2026 19:53:26] "GET /?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 200 -
+2026-09-14 19:53:26,800 [INFO] 127.0.0.1 - - [14/Sep/2026 19:53:26] "GET /?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 200 -
+2026-09-14 19:53:26,826 [INFO] 127.0.0.1 - - [14/Sep/2026 19:53:26] "GET /?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1" 200 -
+2026-09-14 19:53:26,827 [INFO] 127.0.0.1 - - [14/Sep/2026 19:53:26] "GET /?__debugger__=yes&cmd=resource&f=console.png&s=BCBFNT3OAqv8ym9mShL8 HTTP/1.1" 200 -
+2026-09-14 19:58:35,440 [INFO] WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5001
+2026-09-14 19:58:35,441 [INFO] Press CTRL+C to quit
+2026-09-14 19:58:35,443 [INFO]  * Restarting with stat
+2026-09-14 19:58:36,190 [WARNING]  * Debugger is active!
+2026-09-14 19:58:36,197 [INFO]  * Debugger PIN: 801-551-101
+2026-09-14 19:58:37,919 [INFO] 127.0.0.1 - - [14/Sep/2026 19:58:37] "GET / HTTP/1.1" 302 -
+2026-09-14 19:58:37,933 [INFO] 127.0.0.1 - - [14/Sep/2026 19:58:37] "GET /login HTTP/1.1" 200 -
+2026-09-14 19:58:38,089 [INFO] 127.0.0.1 - - [14/Sep/2026 19:58:38] "GET /static/css/style.css HTTP/1.1" 200 -
+2026-09-14 19:58:38,093 [INFO] 127.0.0.1 - - [14/Sep/2026 19:58:38] "GET /favicon.ico HTTP/1.1" 404 -
+2026-09-14 19:58:47,283 [INFO] 127.0.0.1 - - [14/Sep/2026 19:58:47] "POST /login HTTP/1.1" 302 -
+2026-09-14 19:58:47,288 [INFO] 127.0.0.1 - - [14/Sep/2026 19:58:47] "GET / HTTP/1.1" 200 -
+2026-09-14 19:58:47,324 [INFO] 127.0.0.1 - - [14/Sep/2026 19:58:47] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-14 20:00:28,104 [INFO] 127.0.0.1 - - [14/Sep/2026 20:00:28] "GET / HTTP/1.1" 200 -
+2026-09-14 20:00:28,121 [INFO] 127.0.0.1 - - [14/Sep/2026 20:00:28] "GET /static/css/style.css HTTP/1.1" 200 -
+2026-09-14 20:00:57,080 [INFO] 127.0.0.1 - - [14/Sep/2026 20:00:57] "GET / HTTP/1.1" 200 -
+2026-09-14 20:00:57,106 [INFO] 127.0.0.1 - - [14/Sep/2026 20:00:57] "GET /static/css/style.css HTTP/1.1" 304 -

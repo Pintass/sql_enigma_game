@@ -39,6 +39,7 @@ COMMENT = 'Table des affaires, c''est elles qui organisent les enquêtes';
 
 ALTER TABLE affaires AUTO_INCREMENT = 1000;
 
+
 CREATE TABLE suspects (
     code_suspect INT AUTO_INCREMENT PRIMARY KEY,
     nom VARCHAR(30),
@@ -88,6 +89,7 @@ COMMENT = 'Table des rapport, il sont rédigés lors des interpéllations, des p
 
 ALTER TABLE rapports AUTO_INCREMENT = 10000;
 
+
 CREATE TABLE jugements (
     id_jugement BIGINT AUTO_INCREMENT PRIMARY KEY,
     date DATE NOT NULL DEFAULT NOW(),
@@ -105,3 +107,21 @@ CREATE TABLE jugements (
             ON DELETE RESTRICT
 )ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
 COMMENT = 'Table des jugements, donne la décision du juge sur une affaire terminé';
+
+
+CREATE TABLE groupes (
+    nom VARCHAR(20) PRIMARY KEY,
+    mdp VARCHAR(20) NOT NULL,
+    statut ENUM('ACTIF', 'INACTIF'),
+    date_creation DATE DEFAULT NOW()
+)ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+COMMENT = 'Table des groupes qui se connectent pour jouer';
+
+CREATE TABLE questions (
+    num SMALLINT AUTO_INCREMENT PRIMARY KEY,
+    question TEXT NOT NULL,
+    reponse TEXT NOT NULL,
+    indice VARCHAR(255),
+    niveau ENUM('FACILE', 'MOYEN', 'DIFFICILE') NOT NULL
+)ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+COMMENT = 'Table des groupes qui se connectent pour jouer';

@@ -66,12 +66,7 @@ def evaluate_answer(
     errors_count,
     is_correct,
 ):
-    """Évalue une tentative et renvoie l'état du score et du verrouillage.
-
-    :param difficulty: Niveau ('facile', 'moyen', 'difficile')
-    :param errors_count: Nombre d'erreurs AVANT cette soumission
-    :param is_correct: Résultat de la validation
-    """
+    """Évalue une tentative et renvoie l'état du score et du verrouillage."""
     if not can_attempt(errors_count):
         return ScoreResult(
             points_awarded=0,

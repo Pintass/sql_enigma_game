@@ -14,7 +14,7 @@ CREATE TABLE enqueteurs (
     matricule VARCHAR(30) PRIMARY KEY,
     nom VARCHAR(30) NOT NULL,
     prenom VARCHAR(30) NOT NULL,
-    telephone VARCHAR(20) NOT NULL,
+    telephone VARCHAR(20) NOT NULL UNIQUE,
     email VARCHAR(100) NOT NULL UNIQUE CHECK (email LIKE '%_@_%._%'),
     anciennete INTEGER CHECK ( anciennete > 0 ),
     grade ENUM('Inspecteur', 'Inspecteur supérieur', 'Commissaire') NOT NULL
@@ -22,7 +22,7 @@ CREATE TABLE enqueteurs (
 COMMENT = 'Table des enquêteurs du commissariat, les enquêteurs agissent et dirigent les enquêtes';
 
 
-CREATE TABLE  affaires (
+CREATE TABLE affaires (
     num_aff INT AUTO_INCREMENT PRIMARY KEY,
     date_ouverture DATE DEFAULT NOW(),
     date_cloture DATE DEFAULT NULL,

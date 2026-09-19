@@ -134,7 +134,6 @@ button {
 
 .eyebrow {
     margin: 0 0 0.5rem;
-    text-transform: uppercase;
     letter-spacing: 0.08em;
     color: #666;
     font-size: 0.8rem;
@@ -243,6 +242,103 @@ button {
     flex-wrap: wrap;
 }
 
+.enigme-page {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.back-link {
+    color: #555;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    color: #111;
+}
+
+.enigme-header,
+.panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.enigme-header h2,
+.panel-heading h3 {
+    margin: 0;
+}
+
+.enigme-header h2 {
+    font-size: 2.25rem;
+}
+
+.enigme-description {
+    margin: 0;
+    color: #555;
+}
+
+.enigme-panel {
+    display: grid;
+    gap: 1rem;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 1.25rem;
+}
+
+.counter {
+    color: #666;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.counter strong {
+    color: #111;
+}
+
+.action-form,
+.query-result {
+    display: grid;
+    gap: 0.45rem;
+}
+
+.form-row {
+    display: flex;
+    gap: 0.6rem;
+}
+
+.form-row input {
+    flex: 1;
+}
+
+.feedback {
+    min-height: 1.2rem;
+    margin: 0;
+    color: #1d6f3e;
+}
+
+.query-result {
+    margin: 0;
+    padding: 0.8rem;
+    background: #f5f5f5;
+    border-left: 3px solid #111;
+}
+
+.query-result p {
+    margin: 0;
+}
+
+.result-label {
+    color: #666;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
 @media (max-width: 600px) {
     .header-container {
         flex-direction: column;
@@ -252,5 +348,19 @@ button {
     .site-footer ul {
         flex-direction: column;
         gap: 0.35rem;
+    }
+
+    .enigme-header,
+    .panel-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .enigme-header h2 {
+        font-size: 1.8rem;
+    }
+
+    .form-row {
+        flex-direction: column;
     }
 }

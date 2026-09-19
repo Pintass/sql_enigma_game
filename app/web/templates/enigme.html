@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}{{ enigme.title }} - Dossier 404{% endblock %}
+
+{% block content %}
+<div class="enigme-page">
+    <a href="{{ url_for('web_ui.home') }}" class="back-link">&larr; Retour aux énigmes</a>
+
+    <section class="enigme-header">
+        <div>
+            <p class="eyebrow">Dossier en cours</p>
+            <h2>{{ enigme.title }}</h2>
+        </div>
+        {% set level = enigme.level | int %}
+        {% if level == 1 %}
+            <span class="level level-1">Les yeux fermés</span>
+        {% elif level == 2 %}
+            <span class="level level-2">Intermédiaire</span>
+        {% elif level == 3 %}
+            <span class="level level-3">Difficile</span>
+        {% else %}
+            <span class="level level-4">King</span>
+        {% endif %}
+    </section>
+
+    <p class="enigme-description">{{ enigme.text }}</p>
+
+    <section class="enigme-panel">
+        <div class="panel-heading">
+            <div>
+                <h3>Interrogez la base</h3>
+                <p class="eyebrow">Vous pouvez interroger la base de données pour obtenir des indices. Chaque requête est comptabilisée et peut réduire le nombre de points obtenus à la fin de l'énigme.</p>
+            </div>
+            <span class="counter">Requêtes : <strong>{{ queries }}</strong></span>
+        </div>
+        <div class="query-result" aria-live="polite">
+            <span class="result-label">Résultat</span>
+            <p>{{ query_result or "Aucune requête effectuée pour le moment." }}</p>
+        </div>
+        <form action="{{ url_for('web_ui.submit_query', id_enigme=enigme.id) }}" method="POST" class="action-form">
+            <label for="query">Requête</label>
+            <div class="form-row">
+                <input type="text" id="query" name="query" placeholder="SELECT * FROM..." required autocomplete="off">
+                <button type="submit">Lancer la requête</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="enigme-panel">
+        <div class="panel-heading">
+            <div>
+                <h3>Votre réponse finale</h3>
+                <p class="eyebrow">Votre nombre de tentatives réduit le nombre de points donnés à la fin de l'énigme</p>
+            </div>
+            <span class="counter">Tentatives : <strong>{{ attempts }}</strong></span>
+        </div>
+        {% if answer_feedback != "Bonne réponse !" %}
+            <p class="feedback" aria-live="polite" style="color: #8a1f1f;">{{ answer_feedback }}</p>
+        {% else %}
+            <p class="feedback" aria-live="polite">{{ answer_feedback }}</p>
+        {% endif %}
+        <form action="{{ url_for('web_ui.submit_answer', id_enigme=enigme.id) }}" method="POST" class="action-form">
+            <label for="answer">Réponse</label>
+            <div class="form-row">
+                <input type="text" id="answer" name="answer" placeholder="Saisissez votre réponse" required autocomplete="off">
+                <button type="submit">Valider</button>
+            </div>
+        </form>
+    </section>
+</div>
+
+{% endblock %}

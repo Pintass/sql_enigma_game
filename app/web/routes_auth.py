@@ -22,6 +22,14 @@ CREATORS = [
     "Daniel Rodrigues Amorim",
 ]
 
+ENIGMES = [
+    {"id": "1", "title": "Énigme 01", "text": "Description01", "level": "1"},
+    {"id": "2", "title": "Énigme 02", "text": "Description02", "level": "1"},
+    {"id": "3", "title": "Énigme 03", "text": "Description03", "level": "2"},
+    {"id": "4", "title": "Énigme 04", "text": "Description04", "level": "3"},
+    {"id": "5", "title": "Énigme 05", "text": "Description05", "level": "4"},
+]
+
 
 @auth_bp.route("/login", methods=["GET", "POST"])
 def login():
@@ -52,15 +60,7 @@ def home():
     if not session.get("user"):
         return redirect(url_for("auth.login"))
 
-    enigmes_temp = [
-        {"title": "Énigme 01", "text": "Description01", "level": "1"},
-        {"title": "Énigme 02", "text": "Description02", "level": "1"},
-        {"title": "Énigme 03", "text": "Description03", "level": "2"},
-        {"title": "Énigme 04", "text": "Description04", "level": "3"},
-        {"title": "Énigme 05", "text": "Description05", "level": "4"},
-    ]
-
-    return render_template("home.html", enigmes=enigmes_temp, creators=CREATORS)
+    return render_template("home.html", enigmes=ENIGMES, creators=CREATORS)
 
 
 def run_web():
@@ -86,6 +86,8 @@ def create_app():
         flash("Erreur interne du serveur", "error")
         logging.exception(error)
         return redirect(url_for("auth.login"))
+
+    from . import routes_game
 
     app.register_blueprint(auth_bp, url_prefix="/")
     app.register_blueprint(web_ui, url_prefix="/")

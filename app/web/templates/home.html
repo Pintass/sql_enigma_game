@@ -27,7 +27,7 @@
                 {% endif %}
             </div>
             <p>{{ enigme.text }}</p>
-            <a href="#" class="link-button">Ouvrir l’enquête</a>
+            <a href="{{ url_for('web_ui.enigme', id_enigme=enigme.id) }}" class="link-button">Ouvrir l’enquête</a>
         </article>
         {% endfor %}
     </section>

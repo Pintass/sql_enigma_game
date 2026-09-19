@@ -84,3 +84,169 @@
 2026-09-14 22:24:02,845 [INFO] 127.0.0.1 - - [14/Sep/2026 22:24:02] "GET /login HTTP/1.1" 200 -
 2026-09-14 22:24:02,880 [INFO] 127.0.0.1 - - [14/Sep/2026 22:24:02] "GET /static/css/style.css HTTP/1.1" 200 -
 2026-09-14 22:24:02,886 [INFO] 127.0.0.1 - - [14/Sep/2026 22:24:02] "GET /favicon.ico HTTP/1.1" 404 -
+2026-09-19 17:30:33,997 [INFO] WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5001
+2026-09-19 17:30:33,998 [INFO] Press CTRL+C to quit
+2026-09-19 17:30:34,007 [INFO]  * Restarting with stat
+2026-09-19 17:30:34,720 [WARNING]  * Debugger is active!
+2026-09-19 17:30:34,728 [INFO]  * Debugger PIN: 956-823-295
+2026-09-19 17:30:37,329 [INFO] 127.0.0.1 - - [19/Sep/2026 17:30:37] "GET / HTTP/1.1" 302 -
+2026-09-19 17:30:37,408 [INFO] 127.0.0.1 - - [19/Sep/2026 17:30:37] "GET /login HTTP/1.1" 200 -
+2026-09-19 17:30:37,605 [INFO] 127.0.0.1 - - [19/Sep/2026 17:30:37] "GET /static/css/style.css HTTP/1.1" 200 -
+2026-09-19 17:30:37,609 [INFO] 127.0.0.1 - - [19/Sep/2026 17:30:37] "GET /favicon.ico HTTP/1.1" 404 -
+2026-09-19 17:30:53,489 [INFO] 127.0.0.1 - - [19/Sep/2026 17:30:53] "POST /login HTTP/1.1" 302 -
+2026-09-19 17:30:53,512 [INFO] 127.0.0.1 - - [19/Sep/2026 17:30:53] "GET / HTTP/1.1" 200 -
+2026-09-19 17:30:53,554 [INFO] 127.0.0.1 - - [19/Sep/2026 17:30:53] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-19 17:32:19,283 [INFO]  * Detected change in 'C:\\Users\\dr805\\Documents\\dossier_404\\dossier404\\app\\web\\routes_game.py', reloading
+2026-09-19 17:32:19,336 [INFO]  * Restarting with stat
+2026-09-19 17:32:20,110 [WARNING]  * Debugger is active!
+2026-09-19 17:32:20,117 [INFO]  * Debugger PIN: 956-823-295
+2026-09-19 17:35:32,764 [INFO]  * Detected change in 'C:\\Users\\dr805\\Documents\\dossier_404\\dossier404\\app\\web\\routes_game.py', reloading
+2026-09-19 17:35:32,818 [INFO]  * Restarting with stat
+2026-09-19 17:35:33,560 [WARNING]  * Debugger is active!
+2026-09-19 17:35:33,570 [INFO]  * Debugger PIN: 956-823-295
+2026-09-19 17:35:45,274 [INFO] 127.0.0.1 - - [19/Sep/2026 17:35:45] "GET /enigme/5 HTTP/1.1" 404 -
+2026-09-19 17:36:12,537 [INFO]  * Detected change in 'C:\\Users\\dr805\\Documents\\dossier_404\\dossier404\\app\\web\\routes_game.py', reloading
+2026-09-19 17:36:12,598 [INFO]  * Restarting with stat
+2026-09-19 17:36:13,385 [WARNING]  * Debugger is active!
+2026-09-19 17:36:13,392 [INFO]  * Debugger PIN: 956-823-295
+2026-09-19 17:36:54,420 [INFO]  * Detected change in 'C:\\Users\\dr805\\Documents\\dossier_404\\dossier404\\app\\web\\routes_game.py', reloading
+2026-09-19 17:36:54,466 [INFO]  * Restarting with stat
+2026-09-19 17:37:37,478 [INFO] WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5001
+2026-09-19 17:37:37,478 [INFO] Press CTRL+C to quit
+2026-09-19 17:37:37,480 [INFO]  * Restarting with stat
+2026-09-19 17:37:38,216 [WARNING]  * Debugger is active!
+2026-09-19 17:37:38,223 [INFO]  * Debugger PIN: 956-823-295
+2026-09-19 17:37:39,601 [INFO] 127.0.0.1 - - [19/Sep/2026 17:37:39] "GET /enigme/5 HTTP/1.1" 200 -
+2026-09-19 17:37:39,745 [INFO] 127.0.0.1 - - [19/Sep/2026 17:37:39] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-19 17:37:48,735 [INFO] 127.0.0.1 - - [19/Sep/2026 17:37:48] "POST /enigme/5/reponse HTTP/1.1" 302 -
+2026-09-19 17:37:48,740 [INFO] 127.0.0.1 - - [19/Sep/2026 17:37:48] "GET /enigme/5 HTTP/1.1" 200 -
+2026-09-19 17:37:48,758 [INFO] 127.0.0.1 - - [19/Sep/2026 17:37:48] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-19 17:37:51,874 [INFO] 127.0.0.1 - - [19/Sep/2026 17:37:51] "POST /enigme/5/reponse HTTP/1.1" 302 -
+2026-09-19 17:37:51,882 [INFO] 127.0.0.1 - - [19/Sep/2026 17:37:51] "GET /enigme/5 HTTP/1.1" 200 -
+2026-09-19 17:37:51,902 [INFO] 127.0.0.1 - - [19/Sep/2026 17:37:51] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-19 17:37:56,093 [INFO] 127.0.0.1 - - [19/Sep/2026 17:37:56] "POST /enigme/5/reponse HTTP/1.1" 302 -
+2026-09-19 17:37:56,100 [INFO] 127.0.0.1 - - [19/Sep/2026 17:37:56] "GET /enigme/5 HTTP/1.1" 200 -
+2026-09-19 17:37:56,121 [INFO] 127.0.0.1 - - [19/Sep/2026 17:37:56] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-19 17:37:57,137 [INFO] 127.0.0.1 - - [19/Sep/2026 17:37:57] "POST /enigme/5/reponse HTTP/1.1" 302 -
+2026-09-19 17:37:57,142 [INFO] 127.0.0.1 - - [19/Sep/2026 17:37:57] "GET /enigme/5 HTTP/1.1" 200 -
+2026-09-19 17:37:57,177 [INFO] 127.0.0.1 - - [19/Sep/2026 17:37:57] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-19 17:37:58,240 [INFO] 127.0.0.1 - - [19/Sep/2026 17:37:58] "POST /enigme/5/reponse HTTP/1.1" 302 -
+2026-09-19 17:37:58,246 [INFO] 127.0.0.1 - - [19/Sep/2026 17:37:58] "GET /enigme/5 HTTP/1.1" 200 -
+2026-09-19 17:37:58,278 [INFO] 127.0.0.1 - - [19/Sep/2026 17:37:58] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-19 17:37:59,080 [INFO] 127.0.0.1 - - [19/Sep/2026 17:37:59] "POST /enigme/5/reponse HTTP/1.1" 302 -
+2026-09-19 17:37:59,088 [INFO] 127.0.0.1 - - [19/Sep/2026 17:37:59] "GET /enigme/5 HTTP/1.1" 200 -
+2026-09-19 17:37:59,123 [INFO] 127.0.0.1 - - [19/Sep/2026 17:37:59] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-19 17:37:59,987 [INFO] 127.0.0.1 - - [19/Sep/2026 17:37:59] "POST /enigme/5/reponse HTTP/1.1" 302 -
+2026-09-19 17:37:59,993 [INFO] 127.0.0.1 - - [19/Sep/2026 17:37:59] "GET /enigme/5 HTTP/1.1" 200 -
+2026-09-19 17:38:00,023 [INFO] 127.0.0.1 - - [19/Sep/2026 17:38:00] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-19 17:38:00,456 [INFO] 127.0.0.1 - - [19/Sep/2026 17:38:00] "POST /enigme/5/reponse HTTP/1.1" 302 -
+2026-09-19 17:38:00,462 [INFO] 127.0.0.1 - - [19/Sep/2026 17:38:00] "GET /enigme/5 HTTP/1.1" 200 -
+2026-09-19 17:38:00,478 [INFO] 127.0.0.1 - - [19/Sep/2026 17:38:00] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-19 17:38:01,386 [INFO] 127.0.0.1 - - [19/Sep/2026 17:38:01] "POST /enigme/5/reponse HTTP/1.1" 302 -
+2026-09-19 17:38:01,391 [INFO] 127.0.0.1 - - [19/Sep/2026 17:38:01] "GET /enigme/5 HTTP/1.1" 200 -
+2026-09-19 17:38:01,410 [INFO] 127.0.0.1 - - [19/Sep/2026 17:38:01] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-19 17:38:01,872 [INFO] 127.0.0.1 - - [19/Sep/2026 17:38:01] "POST /enigme/5/reponse HTTP/1.1" 302 -
+2026-09-19 17:38:01,878 [INFO] 127.0.0.1 - - [19/Sep/2026 17:38:01] "GET /enigme/5 HTTP/1.1" 200 -
+2026-09-19 17:38:01,893 [INFO] 127.0.0.1 - - [19/Sep/2026 17:38:01] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-19 17:38:02,471 [INFO] 127.0.0.1 - - [19/Sep/2026 17:38:02] "POST /enigme/5/reponse HTTP/1.1" 302 -
+2026-09-19 17:38:02,476 [INFO] 127.0.0.1 - - [19/Sep/2026 17:38:02] "GET /enigme/5 HTTP/1.1" 200 -
+2026-09-19 17:38:02,492 [INFO] 127.0.0.1 - - [19/Sep/2026 17:38:02] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-19 17:38:02,916 [INFO] 127.0.0.1 - - [19/Sep/2026 17:38:02] "POST /enigme/5/reponse HTTP/1.1" 302 -
+2026-09-19 17:38:02,922 [INFO] 127.0.0.1 - - [19/Sep/2026 17:38:02] "GET /enigme/5 HTTP/1.1" 200 -
+2026-09-19 17:38:02,941 [INFO] 127.0.0.1 - - [19/Sep/2026 17:38:02] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-19 17:38:05,069 [INFO] 127.0.0.1 - - [19/Sep/2026 17:38:05] "POST /enigme/5/requete HTTP/1.1" 302 -
+2026-09-19 17:38:05,074 [INFO] 127.0.0.1 - - [19/Sep/2026 17:38:05] "GET /enigme/5 HTTP/1.1" 200 -
+2026-09-19 17:38:05,093 [INFO] 127.0.0.1 - - [19/Sep/2026 17:38:05] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-19 17:38:05,657 [INFO] 127.0.0.1 - - [19/Sep/2026 17:38:05] "POST /enigme/5/requete HTTP/1.1" 302 -
+2026-09-19 17:38:05,661 [INFO] 127.0.0.1 - - [19/Sep/2026 17:38:05] "GET /enigme/5 HTTP/1.1" 200 -
+2026-09-19 17:38:05,680 [INFO] 127.0.0.1 - - [19/Sep/2026 17:38:05] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-19 17:38:06,109 [INFO] 127.0.0.1 - - [19/Sep/2026 17:38:06] "POST /enigme/5/requete HTTP/1.1" 302 -
+2026-09-19 17:38:06,114 [INFO] 127.0.0.1 - - [19/Sep/2026 17:38:06] "GET /enigme/5 HTTP/1.1" 200 -
+2026-09-19 17:38:06,138 [INFO] 127.0.0.1 - - [19/Sep/2026 17:38:06] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-19 17:38:06,487 [INFO] 127.0.0.1 - - [19/Sep/2026 17:38:06] "POST /enigme/5/requete HTTP/1.1" 302 -
+2026-09-19 17:38:06,491 [INFO] 127.0.0.1 - - [19/Sep/2026 17:38:06] "GET /enigme/5 HTTP/1.1" 200 -
+2026-09-19 17:38:06,510 [INFO] 127.0.0.1 - - [19/Sep/2026 17:38:06] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-19 17:38:06,960 [INFO] 127.0.0.1 - - [19/Sep/2026 17:38:06] "POST /enigme/5/requete HTTP/1.1" 302 -
+2026-09-19 17:38:06,968 [INFO] 127.0.0.1 - - [19/Sep/2026 17:38:06] "GET /enigme/5 HTTP/1.1" 200 -
+2026-09-19 17:38:06,983 [INFO] 127.0.0.1 - - [19/Sep/2026 17:38:06] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-19 17:38:07,472 [INFO] 127.0.0.1 - - [19/Sep/2026 17:38:07] "POST /enigme/5/requete HTTP/1.1" 302 -
+2026-09-19 17:38:07,476 [INFO] 127.0.0.1 - - [19/Sep/2026 17:38:07] "GET /enigme/5 HTTP/1.1" 200 -
+2026-09-19 17:38:07,495 [INFO] 127.0.0.1 - - [19/Sep/2026 17:38:07] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-19 17:38:07,988 [INFO] 127.0.0.1 - - [19/Sep/2026 17:38:07] "POST /enigme/5/requete HTTP/1.1" 302 -
+2026-09-19 17:38:07,993 [INFO] 127.0.0.1 - - [19/Sep/2026 17:38:07] "GET /enigme/5 HTTP/1.1" 200 -
+2026-09-19 17:38:08,011 [INFO] 127.0.0.1 - - [19/Sep/2026 17:38:08] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-19 17:38:09,152 [INFO] 127.0.0.1 - - [19/Sep/2026 17:38:09] "POST /enigme/5/requete HTTP/1.1" 302 -
+2026-09-19 17:38:09,158 [INFO] 127.0.0.1 - - [19/Sep/2026 17:38:09] "GET /enigme/5 HTTP/1.1" 200 -
+2026-09-19 17:38:09,174 [INFO] 127.0.0.1 - - [19/Sep/2026 17:38:09] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-19 17:38:09,957 [INFO] 127.0.0.1 - - [19/Sep/2026 17:38:09] "POST /enigme/5/requete HTTP/1.1" 302 -
+2026-09-19 17:38:09,962 [INFO] 127.0.0.1 - - [19/Sep/2026 17:38:09] "GET /enigme/5 HTTP/1.1" 200 -
+2026-09-19 17:38:09,977 [INFO] 127.0.0.1 - - [19/Sep/2026 17:38:09] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-19 17:38:11,148 [INFO] 127.0.0.1 - - [19/Sep/2026 17:38:11] "GET / HTTP/1.1" 200 -
+2026-09-19 17:38:11,172 [INFO] 127.0.0.1 - - [19/Sep/2026 17:38:11] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-19 17:38:12,919 [INFO] 127.0.0.1 - - [19/Sep/2026 17:38:12] "GET /enigme/2 HTTP/1.1" 200 -
+2026-09-19 17:38:12,944 [INFO] 127.0.0.1 - - [19/Sep/2026 17:38:12] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-19 17:38:18,681 [INFO] 127.0.0.1 - - [19/Sep/2026 17:38:18] "GET / HTTP/1.1" 200 -
+2026-09-19 17:38:18,705 [INFO] 127.0.0.1 - - [19/Sep/2026 17:38:18] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-19 17:38:27,451 [INFO] 127.0.0.1 - - [19/Sep/2026 17:38:27] "GET /enigme/1 HTTP/1.1" 200 -
+2026-09-19 17:38:27,476 [INFO] 127.0.0.1 - - [19/Sep/2026 17:38:27] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-19 17:39:07,604 [INFO] 127.0.0.1 - - [19/Sep/2026 17:39:07] "GET /enigme/1 HTTP/1.1" 200 -
+2026-09-19 17:39:07,623 [INFO] 127.0.0.1 - - [19/Sep/2026 17:39:07] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-19 17:39:53,047 [INFO] 127.0.0.1 - - [19/Sep/2026 17:39:53] "GET /enigme/1 HTTP/1.1" 200 -
+2026-09-19 17:39:53,077 [INFO] 127.0.0.1 - - [19/Sep/2026 17:39:53] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-19 17:40:33,399 [INFO] 127.0.0.1 - - [19/Sep/2026 17:40:33] "GET /enigme/1 HTTP/1.1" 200 -
+2026-09-19 17:40:33,417 [INFO] 127.0.0.1 - - [19/Sep/2026 17:40:33] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-19 17:40:46,106 [INFO] 127.0.0.1 - - [19/Sep/2026 17:40:46] "GET /enigme/1 HTTP/1.1" 200 -
+2026-09-19 17:40:46,122 [INFO] 127.0.0.1 - - [19/Sep/2026 17:40:46] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-19 17:41:10,165 [INFO] 127.0.0.1 - - [19/Sep/2026 17:41:10] "GET / HTTP/1.1" 302 -
+2026-09-19 17:41:10,179 [INFO] 127.0.0.1 - - [19/Sep/2026 17:41:10] "GET /login HTTP/1.1" 200 -
+2026-09-19 17:41:10,198 [INFO] 127.0.0.1 - - [19/Sep/2026 17:41:10] "GET /static/css/style.css HTTP/1.1" 200 -
+2026-09-19 17:41:45,920 [INFO] 127.0.0.1 - - [19/Sep/2026 17:41:45] "GET /enigme/1 HTTP/1.1" 200 -
+2026-09-19 17:41:45,934 [INFO] 127.0.0.1 - - [19/Sep/2026 17:41:45] "GET /static/css/style.css HTTP/1.1" 200 -
+2026-09-19 17:42:28,131 [INFO] 127.0.0.1 - - [19/Sep/2026 17:42:28] "GET /enigme/1 HTTP/1.1" 200 -
+2026-09-19 17:42:28,152 [INFO] 127.0.0.1 - - [19/Sep/2026 17:42:28] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-19 17:42:33,124 [INFO] 127.0.0.1 - - [19/Sep/2026 17:42:33] "GET / HTTP/1.1" 200 -
+2026-09-19 17:42:33,157 [INFO] 127.0.0.1 - - [19/Sep/2026 17:42:33] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-19 17:42:39,027 [INFO] 127.0.0.1 - - [19/Sep/2026 17:42:39] "GET /enigme/2 HTTP/1.1" 200 -
+2026-09-19 17:42:39,052 [INFO] 127.0.0.1 - - [19/Sep/2026 17:42:39] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-19 17:42:41,628 [INFO] 127.0.0.1 - - [19/Sep/2026 17:42:41] "POST /enigme/2/requete HTTP/1.1" 302 -
+2026-09-19 17:42:41,632 [INFO] 127.0.0.1 - - [19/Sep/2026 17:42:41] "GET /enigme/2 HTTP/1.1" 200 -
+2026-09-19 17:42:41,646 [INFO] 127.0.0.1 - - [19/Sep/2026 17:42:41] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-19 17:45:00,582 [INFO]  * Detected change in 'C:\\Users\\dr805\\Documents\\dossier_404\\dossier404\\app\\web\\routes_game.py', reloading
+2026-09-19 17:45:00,633 [INFO]  * Restarting with stat
+2026-09-19 17:45:01,466 [WARNING]  * Debugger is active!
+2026-09-19 17:45:01,473 [INFO]  * Debugger PIN: 956-823-295
+2026-09-19 17:45:03,592 [INFO]  * Detected change in 'C:\\Users\\dr805\\Documents\\dossier_404\\dossier404\\app\\web\\routes_game.py', reloading
+2026-09-19 17:45:03,687 [INFO]  * Restarting with stat
+2026-09-19 17:45:04,534 [WARNING]  * Debugger is active!
+2026-09-19 17:45:04,545 [INFO]  * Debugger PIN: 956-823-295
+2026-09-19 17:45:14,867 [INFO]  * Detected change in 'C:\\Users\\dr805\\Documents\\dossier_404\\dossier404\\app\\web\\routes_game.py', reloading
+2026-09-19 17:45:14,932 [INFO]  * Restarting with stat
+2026-09-19 17:45:15,761 [WARNING]  * Debugger is active!
+2026-09-19 17:45:15,769 [INFO]  * Debugger PIN: 956-823-295
+2026-09-19 17:45:15,827 [INFO] 127.0.0.1 - - [19/Sep/2026 17:45:15] "GET /enigme/2 HTTP/1.1" 200 -
+2026-09-19 17:45:15,989 [INFO] 127.0.0.1 - - [19/Sep/2026 17:45:15] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-19 17:45:16,815 [INFO] 127.0.0.1 - - [19/Sep/2026 17:45:16] "POST /enigme/2/requete HTTP/1.1" 302 -
+2026-09-19 17:45:16,819 [INFO] 127.0.0.1 - - [19/Sep/2026 17:45:16] "GET /enigme/2 HTTP/1.1" 200 -
+2026-09-19 17:45:16,839 [INFO] 127.0.0.1 - - [19/Sep/2026 17:45:16] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-19 17:45:18,547 [INFO] 127.0.0.1 - - [19/Sep/2026 17:45:18] "POST /enigme/2/reponse HTTP/1.1" 302 -
+2026-09-19 17:45:18,552 [INFO] 127.0.0.1 - - [19/Sep/2026 17:45:18] "GET /enigme/2 HTTP/1.1" 200 -
+2026-09-19 17:45:18,571 [INFO] 127.0.0.1 - - [19/Sep/2026 17:45:18] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-19 17:45:36,360 [INFO]  * Detected change in 'C:\\Users\\dr805\\Documents\\dossier_404\\dossier404\\app\\web\\routes_game.py', reloading
+2026-09-19 17:45:36,431 [INFO]  * Restarting with stat
+2026-09-19 17:45:37,236 [WARNING]  * Debugger is active!
+2026-09-19 17:45:37,244 [INFO]  * Debugger PIN: 956-823-295
+2026-09-19 17:47:09,479 [INFO] 127.0.0.1 - - [19/Sep/2026 17:47:09] "GET /enigme/2 HTTP/1.1" 200 -
+2026-09-19 17:47:09,632 [INFO] 127.0.0.1 - - [19/Sep/2026 17:47:09] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-19 17:47:11,214 [INFO] 127.0.0.1 - - [19/Sep/2026 17:47:11] "POST /enigme/2/reponse HTTP/1.1" 302 -
+2026-09-19 17:47:11,219 [INFO] 127.0.0.1 - - [19/Sep/2026 17:47:11] "GET /enigme/2 HTTP/1.1" 200 -
+2026-09-19 17:47:11,235 [INFO] 127.0.0.1 - - [19/Sep/2026 17:47:11] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-19 17:47:20,835 [INFO] 127.0.0.1 - - [19/Sep/2026 17:47:20] "GET /enigme/2 HTTP/1.1" 200 -
+2026-09-19 17:47:20,851 [INFO] 127.0.0.1 - - [19/Sep/2026 17:47:20] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-19 17:47:22,385 [INFO] 127.0.0.1 - - [19/Sep/2026 17:47:22] "POST /enigme/2/reponse HTTP/1.1" 302 -
+2026-09-19 17:47:22,395 [INFO] 127.0.0.1 - - [19/Sep/2026 17:47:22] "GET /enigme/2 HTTP/1.1" 200 -
+2026-09-19 17:47:22,418 [INFO] 127.0.0.1 - - [19/Sep/2026 17:47:22] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-19 17:47:24,018 [INFO] 127.0.0.1 - - [19/Sep/2026 17:47:24] "POST /enigme/2/reponse HTTP/1.1" 302 -
+2026-09-19 17:47:24,024 [INFO] 127.0.0.1 - - [19/Sep/2026 17:47:24] "GET /enigme/2 HTTP/1.1" 200 -
+2026-09-19 17:47:24,037 [INFO] 127.0.0.1 - - [19/Sep/2026 17:47:24] "GET /static/css/style.css HTTP/1.1" 304 -

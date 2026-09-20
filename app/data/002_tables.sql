@@ -111,8 +111,9 @@ COMMENT = 'Table des jugements, donne la décision du juge sur une affaire termi
 
 CREATE TABLE groupes (
     nom VARCHAR(20) PRIMARY KEY,
-    mdp VARCHAR(20) NOT NULL,
+    mdp BLOB NOT NULL,
     statut ENUM('ACTIF', 'INACTIF'),
+    type ENUM('PARTICIPANT', 'SUPERVISEUR'),
     date_creation DATE DEFAULT NOW()
 )ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
 COMMENT = 'Table des groupes qui se connectent pour jouer';
@@ -121,7 +122,16 @@ CREATE TABLE questions (
     num SMALLINT AUTO_INCREMENT PRIMARY KEY,
     question TEXT NOT NULL,
     reponse TEXT NOT NULL,
+    rq TEXT NOT NULL,
     indice VARCHAR(255),
     niveau ENUM('FACILE', 'MOYEN', 'DIFFICILE') NOT NULL
 )ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
-COMMENT = 'Table des groupes qui se connectent pour jouer';
+COMMENT = 'Table des énigmes à résoudre';
+
+CREATE TABLE utilisation (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    dt DATETIME DEFAULT NOW(),
+    gr VARCHAR(20),
+    rq TEXT
+)ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+COMMENT = 'Table des tentatives';

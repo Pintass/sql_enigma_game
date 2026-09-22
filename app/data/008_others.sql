@@ -1,3 +1,4 @@
+USE enigma_game;
 -- ATTENTION 2 connexions à gérer
 -- participant est le compte à utiliser pour l'exécution des requêtes par les utilisateurs (Ils ne peuvent que consulter les tables de jeu)
 -- superviseur est le compte à utiliser pour les commandes de modération du jeu

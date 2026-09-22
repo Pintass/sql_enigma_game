@@ -111,7 +111,7 @@ COMMENT = 'Table des jugements, donne la décision du juge sur une affaire termi
 
 CREATE TABLE groupes (
     nom VARCHAR(20) PRIMARY KEY,
-    mdp BLOB NOT NULL,
+    mdp TEXT NOT NULL,
     statut ENUM('ACTIF', 'INACTIF'),
     type ENUM('PARTICIPANT', 'SUPERVISEUR'),
     date_creation DATE DEFAULT NOW()

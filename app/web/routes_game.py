@@ -73,6 +73,9 @@ def ranking_table():
     if not session.get("user"):
         return redirect(url_for("auth.login"))
 
+    if session.get("role") != "admin":
+        return redirect(url_for("web_ui.home"))
+
     users_info = [{
         "player_id": "EQUIPE ALPHA",
         "total_score": 67,

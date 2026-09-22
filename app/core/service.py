@@ -9,8 +9,8 @@ from sqlalchemy import create_engine, text
 JSON_SCORES_PATH = Path("game_session.json")
 DB_ENGINE = create_engine(
     "...", # adresse de la base à renseigner
-    pool_pre_ping=True,
-)
+    pool_pre_ping=True)
+DB_SUPERVISOR = create_engine("...", pool_pre_ping=True)
 
 
 def load_puzzles():
@@ -48,7 +48,7 @@ def get_player_dashboard(player_id):
         entry = player_puzzles.get(p_id, {})
         errors = entry.get("errors_count", 0)
         solved = entry.get("solved", False)
-        locked = errors >= MAX_ERRORS and not solved
+        locked = not can_attempt(errors) or solved
 
         catalog.append({
             "puzzle_id": p_id,
@@ -69,11 +69,19 @@ def get_player_dashboard(player_id):
         "puzzles": catalog,
     }
 
+def get_all_player_dashboard():
+    """Affiche le dashboard de l'ensemble des joueurs"""
+    all_player_dashboard = []
+    game_state = load_game_data(JSON_SCORES_PATH)
+    player_data = game_state.get("players", {})
+    for p in player_data:
+        all_player_dashboard.append(get_player_dashboard(p))
+    return all_player_dashboard
 
-def run_sandbox(query):
+def run_sandbox(query, user):
     """Exécute une requête saisie par le joueur et retourne les informations obtenues."""
     try:
-        res = execute_sandbox_query(DB_ENGINE, query, timeout_seconds=3.0)
+        res = execute_sandbox_query(DB_ENGINE, DB_SUPERVISOR, query, user, timeout_seconds=3.0)
         return {
             "success": True,
             "columns": res.columns,

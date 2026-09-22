@@ -68,4 +68,148 @@ def submit_query(id_enigme):
     return redirect(url_for("web_ui.enigme", id_enigme=id_enigme))
 
 
+@web_ui.route("/classement")
+def ranking_table():
+    if not session.get("user"):
+        return redirect(url_for("auth.login"))
+
+    users_info = [{
+        "player_id": "EQUIPE ALPHA",
+        "total_score": 67,
+        "puzzles": [{}, {}, {}, {}, {}, {}],
+    }, 
+    {
+        "player_id": "EQUIPE BETA",
+        "total_score": 54,
+        "puzzles": [{}, {}, {}, {}, {}, {}],
+    }, 
     
+    {
+        "player_id": "EQUIPE GAMMA",
+        "total_score": 45,
+        "puzzles": [{}, {}, {}, {}, {}, {}],
+    },
+    
+    {
+        "player_id": "EQUIPE DELTA",
+        "total_score": 30,
+        "puzzles": [{}, {}, {}, {}, {}, {}],
+    },
+    {
+        "player_id": "EQUIPE EPSILON",
+        "total_score": 20,
+        "puzzles": [{}, {}, {}, {}, {}, {}],
+    },
+    
+    {
+        "player_id": "EQUIPE ZETA",
+        "total_score": 10,
+        "puzzles": [{}, {}, {}, {}, {}, {}],
+    },
+    
+    {
+        "player_id": "EQUIPE ETA",
+        "total_score": 5,
+        "puzzles": [{}, {}, {}, {}, {}, {}],
+    },
+    
+    {
+        "player_id": "EQUIPE THETA",
+        "total_score": 2,
+        "puzzles": [{}, {}, {}, {}, {}, {}],
+    },
+    
+    {
+        "player_id": "EQUIPE IOTA",
+        "total_score": 1,
+        "puzzles": [{}, {}, {}, {}, {}, {}],
+    },
+    
+    {
+        "player_id": "EQUIPE KAPPA",
+        "total_score": 0,
+        "puzzles": [{}, {}, {}, {}, {}, {}],
+    },
+    
+    {
+        "player_id": "EQUIPE LAMBDA",
+        "total_score": 0,
+        "puzzles": [{}, {}, {}, {}, {}, {}],
+    },
+    
+    {
+        "player_id": "EQUIPE MU",
+        "total_score": 0,
+        "puzzles": [{}, {}, {}, {}, {}, {}],
+    },
+    
+    {
+        "player_id": "EQUIPE NU",
+        "total_score": 0,
+        "puzzles": [{}, {}, {}, {}, {}, {}],
+    },
+    
+    {
+        "player_id": "EQUIPE XI",
+        "total_score": 0,
+        "puzzles": [{}, {}, {}, {}, {}, {}],
+    },
+    
+    {
+        "player_id": "EQUIPE OMICRON",
+        "total_score": 0,
+        "puzzles": [{}, {}, {}, {}, {}, {}],
+    },
+    
+    {
+        "player_id": "EQUIPE PI",
+        "total_score": 0,
+        "puzzles": [{}, {}, {}, {}, {}, {}],
+    },
+    
+    {
+        "player_id": "EQUIPE RHO",
+        "total_score": 0,
+        "puzzles": [{}, {}, {}, {}, {}, {}],
+    },
+    
+    {
+        "player_id": "EQUIPE SIGMA",
+        "total_score": 0,
+        "puzzles": [{}, {}, {}, {}, {}, {}],
+    },
+    
+    {
+        "player_id": "EQUIPE TAU",
+        "total_score": 0,
+        "puzzles": [{}, {}, {}, {}, {}, {}],
+    },
+    
+    {
+        "player_id": "EQUIPE UPSILON",
+        "total_score": 0,
+        "puzzles": [{}, {}, {}, {}, {}, {}],
+    },
+    
+    {
+        "player_id": "EQUIPE PHI",
+        "total_score": 0,
+        "puzzles": [{}, {}, {}, {}, {}, {}],
+    },
+    
+    {
+        "player_id": "EQUIPE CHI",
+        "total_score": 0,
+        "puzzles": [{}, {}, {}, {}, {}, {}],
+    },
+    ]
+
+    user_info = {
+        "player_id": "EQUIPE ALPHA",
+        "total_score": 67,
+        "puzzles": [{}, {}, {}, {}, {}, {}],
+    }
+
+
+    return render_template("ranking.html", users_info=users_info, current_user_infos=user_info)
+

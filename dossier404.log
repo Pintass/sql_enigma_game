@@ -302,3 +302,91 @@
 2026-09-22 09:19:16,435 [INFO]  * Restarting with stat
 2026-09-22 09:19:17,091 [WARNING]  * Debugger is active!
 2026-09-22 09:19:17,093 [INFO]  * Debugger PIN: 882-726-303
+2026-09-22 09:24:32,471 [INFO]  * Detected change in 'C:\\Users\\22400735\\Downloads\\sql_enigma_game-web\\app\\web\\routes_game.py', reloading
+2026-09-22 09:24:32,506 [INFO]  * Restarting with stat
+2026-09-22 09:24:33,149 [WARNING]  * Debugger is active!
+2026-09-22 09:24:33,152 [INFO]  * Debugger PIN: 882-726-303
+2026-09-22 09:24:44,234 [INFO]  * Detected change in 'C:\\Users\\22400735\\Downloads\\sql_enigma_game-web\\app\\web\\routes_game.py', reloading
+2026-09-22 09:24:44,265 [INFO]  * Restarting with stat
+2026-09-22 09:24:44,909 [WARNING]  * Debugger is active!
+2026-09-22 09:24:44,912 [INFO]  * Debugger PIN: 882-726-303
+2026-09-22 09:24:53,973 [INFO]  * Detected change in 'C:\\Users\\22400735\\Downloads\\sql_enigma_game-web\\app\\web\\routes_game.py', reloading
+2026-09-22 09:24:54,013 [INFO]  * Restarting with stat
+2026-09-22 09:24:54,666 [WARNING]  * Debugger is active!
+2026-09-22 09:24:54,669 [INFO]  * Debugger PIN: 882-726-303
+2026-09-22 09:25:00,718 [INFO]  * Detected change in 'C:\\Users\\22400735\\Downloads\\sql_enigma_game-web\\app\\web\\routes_game.py', reloading
+2026-09-22 09:25:00,760 [INFO]  * Restarting with stat
+2026-09-22 09:25:01,407 [WARNING]  * Debugger is active!
+2026-09-22 09:25:01,409 [INFO]  * Debugger PIN: 882-726-303
+2026-09-22 09:25:58,836 [INFO]  * Detected change in 'C:\\Users\\22400735\\Downloads\\sql_enigma_game-web\\app\\web\\routes_game.py', reloading
+2026-09-22 09:25:58,869 [INFO]  * Restarting with stat
+2026-09-22 09:25:59,533 [WARNING]  * Debugger is active!
+2026-09-22 09:25:59,536 [INFO]  * Debugger PIN: 882-726-303
+2026-09-22 09:30:14,724 [INFO] 127.0.0.1 - - [22/Sep/2026 09:30:14] "GET / HTTP/1.1" 200 -
+2026-09-22 09:30:14,798 [INFO] 127.0.0.1 - - [22/Sep/2026 09:30:14] "GET /static/css/style.css HTTP/1.1" 200 -
+2026-09-22 09:30:15,250 [INFO] 127.0.0.1 - - [22/Sep/2026 09:30:15] "GET / HTTP/1.1" 200 -
+2026-09-22 09:30:15,257 [INFO] 127.0.0.1 - - [22/Sep/2026 09:30:15] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-22 09:30:15,404 [INFO] 127.0.0.1 - - [22/Sep/2026 09:30:15] "GET / HTTP/1.1" 200 -
+2026-09-22 09:30:15,409 [INFO] 127.0.0.1 - - [22/Sep/2026 09:30:15] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-22 09:30:15,530 [INFO] 127.0.0.1 - - [22/Sep/2026 09:30:15] "GET / HTTP/1.1" 200 -
+2026-09-22 09:30:15,535 [INFO] 127.0.0.1 - - [22/Sep/2026 09:30:15] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-22 09:30:15,658 [INFO] 127.0.0.1 - - [22/Sep/2026 09:30:15] "GET / HTTP/1.1" 200 -
+2026-09-22 09:30:15,663 [INFO] 127.0.0.1 - - [22/Sep/2026 09:30:15] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-22 09:30:20,172 [INFO] 127.0.0.1 - - [22/Sep/2026 09:30:20] "GET /classement HTTP/1.1" 200 -
+2026-09-22 09:30:20,178 [INFO] 127.0.0.1 - - [22/Sep/2026 09:30:20] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-22 09:31:20,988 [INFO] 127.0.0.1 - - [22/Sep/2026 09:31:20] "GET /classement HTTP/1.1" 500 -
+2026-09-22 09:31:20,996 [INFO] 127.0.0.1 - - [22/Sep/2026 09:31:20] "GET /classement?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 200 -
+2026-09-22 09:31:20,997 [INFO] 127.0.0.1 - - [22/Sep/2026 09:31:20] "GET /classement?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 200 -
+2026-09-22 09:31:21,001 [INFO] 127.0.0.1 - - [22/Sep/2026 09:31:21] "GET /classement?__debugger__=yes&cmd=resource&f=console.png&s=E91Sl9sDxFrsxGxcj2YN HTTP/1.1" 200 -
+2026-09-22 09:31:21,014 [INFO] 127.0.0.1 - - [22/Sep/2026 09:31:21] "GET /classement?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1" 200 -
+2026-09-22 09:31:22,265 [INFO] 127.0.0.1 - - [22/Sep/2026 09:31:22] "GET /classement HTTP/1.1" 500 -
+2026-09-22 09:31:22,272 [INFO] 127.0.0.1 - - [22/Sep/2026 09:31:22] "GET /classement?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 304 -
+2026-09-22 09:31:22,273 [INFO] 127.0.0.1 - - [22/Sep/2026 09:31:22] "GET /classement?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 304 -
+2026-09-22 09:31:22,276 [INFO] 127.0.0.1 - - [22/Sep/2026 09:31:22] "GET /classement?__debugger__=yes&cmd=resource&f=console.png&s=E91Sl9sDxFrsxGxcj2YN HTTP/1.1" 304 -
+2026-09-22 09:31:22,282 [INFO] 127.0.0.1 - - [22/Sep/2026 09:31:22] "GET /classement?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1" 304 -
+2026-09-22 09:31:28,966 [INFO] 127.0.0.1 - - [22/Sep/2026 09:31:28] "GET /classement HTTP/1.1" 200 -
+2026-09-22 09:31:28,971 [INFO] 127.0.0.1 - - [22/Sep/2026 09:31:28] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-22 09:32:05,328 [INFO] 127.0.0.1 - - [22/Sep/2026 09:32:05] "GET /classement HTTP/1.1" 200 -
+2026-09-22 09:32:05,333 [INFO] 127.0.0.1 - - [22/Sep/2026 09:32:05] "GET /static/css/style.css HTTP/1.1" 200 -
+2026-09-22 09:32:06,615 [INFO] 127.0.0.1 - - [22/Sep/2026 09:32:06] "GET / HTTP/1.1" 200 -
+2026-09-22 09:32:06,620 [INFO] 127.0.0.1 - - [22/Sep/2026 09:32:06] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-22 09:32:07,106 [INFO] 127.0.0.1 - - [22/Sep/2026 09:32:07] "GET /classement HTTP/1.1" 200 -
+2026-09-22 09:32:07,112 [INFO] 127.0.0.1 - - [22/Sep/2026 09:32:07] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-22 09:32:07,563 [INFO] 127.0.0.1 - - [22/Sep/2026 09:32:07] "GET / HTTP/1.1" 200 -
+2026-09-22 09:32:07,569 [INFO] 127.0.0.1 - - [22/Sep/2026 09:32:07] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-22 09:32:07,852 [INFO] 127.0.0.1 - - [22/Sep/2026 09:32:07] "GET /classement HTTP/1.1" 200 -
+2026-09-22 09:32:07,859 [INFO] 127.0.0.1 - - [22/Sep/2026 09:32:07] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-22 09:32:20,656 [INFO] 127.0.0.1 - - [22/Sep/2026 09:32:20] "GET /classement HTTP/1.1" 200 -
+2026-09-22 09:32:20,661 [INFO] 127.0.0.1 - - [22/Sep/2026 09:32:20] "GET /static/css/style.css HTTP/1.1" 200 -
+2026-09-22 09:32:22,459 [INFO] 127.0.0.1 - - [22/Sep/2026 09:32:22] "GET / HTTP/1.1" 200 -
+2026-09-22 09:32:22,465 [INFO] 127.0.0.1 - - [22/Sep/2026 09:32:22] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-22 09:32:23,269 [INFO] 127.0.0.1 - - [22/Sep/2026 09:32:23] "GET /classement HTTP/1.1" 200 -
+2026-09-22 09:32:23,275 [INFO] 127.0.0.1 - - [22/Sep/2026 09:32:23] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-22 09:32:23,946 [INFO] 127.0.0.1 - - [22/Sep/2026 09:32:23] "GET / HTTP/1.1" 200 -
+2026-09-22 09:32:23,950 [INFO] 127.0.0.1 - - [22/Sep/2026 09:32:23] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-22 09:32:27,556 [INFO] 127.0.0.1 - - [22/Sep/2026 09:32:27] "GET /classement HTTP/1.1" 200 -
+2026-09-22 09:32:27,563 [INFO] 127.0.0.1 - - [22/Sep/2026 09:32:27] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-22 09:32:28,172 [INFO] 127.0.0.1 - - [22/Sep/2026 09:32:28] "GET / HTTP/1.1" 200 -
+2026-09-22 09:32:28,177 [INFO] 127.0.0.1 - - [22/Sep/2026 09:32:28] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-22 09:32:29,675 [INFO] 127.0.0.1 - - [22/Sep/2026 09:32:29] "GET /classement HTTP/1.1" 200 -
+2026-09-22 09:32:29,681 [INFO] 127.0.0.1 - - [22/Sep/2026 09:32:29] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-22 09:33:17,267 [INFO] 127.0.0.1 - - [22/Sep/2026 09:33:17] "GET / HTTP/1.1" 200 -
+2026-09-22 09:33:17,272 [INFO] 127.0.0.1 - - [22/Sep/2026 09:33:17] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-22 09:33:18,389 [INFO] 127.0.0.1 - - [22/Sep/2026 09:33:18] "GET /classement HTTP/1.1" 200 -
+2026-09-22 09:33:18,395 [INFO] 127.0.0.1 - - [22/Sep/2026 09:33:18] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-22 09:33:21,219 [INFO] 127.0.0.1 - - [22/Sep/2026 09:33:21] "GET / HTTP/1.1" 200 -
+2026-09-22 09:33:21,225 [INFO] 127.0.0.1 - - [22/Sep/2026 09:33:21] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-22 09:33:23,515 [INFO] 127.0.0.1 - - [22/Sep/2026 09:33:23] "GET /enigme/2 HTTP/1.1" 200 -
+2026-09-22 09:33:23,521 [INFO] 127.0.0.1 - - [22/Sep/2026 09:33:23] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-22 09:33:25,108 [INFO] 127.0.0.1 - - [22/Sep/2026 09:33:25] "GET / HTTP/1.1" 200 -
+2026-09-22 09:33:25,114 [INFO] 127.0.0.1 - - [22/Sep/2026 09:33:25] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-22 09:33:28,578 [INFO] 127.0.0.1 - - [22/Sep/2026 09:33:28] "GET /enigme/1 HTTP/1.1" 200 -
+2026-09-22 09:33:28,585 [INFO] 127.0.0.1 - - [22/Sep/2026 09:33:28] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-22 09:33:55,019 [INFO] 127.0.0.1 - - [22/Sep/2026 09:33:55] "GET /enigme/1 HTTP/1.1" 200 -
+2026-09-22 09:33:55,026 [INFO] 127.0.0.1 - - [22/Sep/2026 09:33:55] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-22 09:34:30,368 [INFO] 127.0.0.1 - - [22/Sep/2026 09:34:30] "GET /classement HTTP/1.1" 200 -
+2026-09-22 09:34:30,372 [INFO] 127.0.0.1 - - [22/Sep/2026 09:34:30] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-22 09:34:32,411 [INFO] 127.0.0.1 - - [22/Sep/2026 09:34:32] "GET /classement HTTP/1.1" 200 -
+2026-09-22 09:34:32,417 [INFO] 127.0.0.1 - - [22/Sep/2026 09:34:32] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-22 09:34:35,464 [INFO] 127.0.0.1 - - [22/Sep/2026 09:34:35] "GET /enigme/2 HTTP/1.1" 200 -
+2026-09-22 09:34:35,469 [INFO] 127.0.0.1 - - [22/Sep/2026 09:34:35] "GET /static/css/style.css HTTP/1.1" 304 -

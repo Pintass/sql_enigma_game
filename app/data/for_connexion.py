@@ -1,48 +1,85 @@
-from flask import session
+from sqlalchemy import text
 from werkzeug.security import generate_password_hash, check_password_hash
 
-from app.data import gestion_db
+from app.data import bdd_connexion
 
 
 def verifier_connexion(identifiant:str, mdp_saisi:str) -> bool:
     """vérifie le mdp donné pour l'utilisateur donné"""
-
-    conn = None
+    identifiant = identifiant.strip()
     try:
-        conn = gestion_db.get_db("superviseur")
-        cursor = conn.cursor()
-        cursor.execute(
-            "SELECT statut, mdp, type FROM groupes WHERE nom = %s",
-            (identifiant,)
-        )
-        result = cursor.fetchone()
-        cursor.close()
+        engine = bdd_connexion.get_superviseur_engine()
+        with engine.connect() as conn:
+            row = conn.execute(
+                text(
+                "SELECT statut, mdp FROM groupes WHERE nom = :nom"),
+                {"nom": identifiant}
+            )
+            result = row.fetchone()
+            print(result)
 
-        if result is None or result["statut"] == "INACTIF":
+            if result is None or result.statut == "INACTIF":
+                return False
+            if check_password_hash(result.mdp, mdp_saisi):
+                return True
             return False
-        if check_password_hash(result["mdp"], mdp_saisi):
-            session["role"] = result["type"]
-            return True
-        return False
-    except:
+    except Exception as e:
+        print(e)
         return False
 
 def insertion_groupe(nb:int):
     """Insertion des groupes utilisateurs (participants) et des administrateurs (superviseurs)"""
-    conn = gestion_db.get_db("superviseur")
-    cursor = conn.cursor()
-    for i in range (1, nb+1):
-        cursor.execute(
-            "INSERT INTO groupes VALUES (%s, %s, %s, %s)",
-            ("groupe_" + str(i), generate_password_hash("groupe_" + str(i)), "ACTIF", "PARTICIPANT"),
-        )
+    try:
+        engine = bdd_connexion.get_superviseur_engine()
+        with engine.connect() as conn:
+            for i in range (1, nb+1):
+                conn.execute(
+                    text(
+                    "INSERT INTO groupes(nom, mdp, statut, type) VALUES (:nom, :mdp, :statut, :type)"),
+                        {
+                            "nom" : "groupe_" + str(i),
+                            "mdp" : generate_password_hash("groupe_" + str(i)),
+                            "statut" : "ACTIF",
+                            "type" : "PARTICIPANT",
+                        }
+                )
 
-    for p in ["Nourane", "Daniel", "Gabriel"]:
-        cursor.execute(
-            "INSERT INTO groupes VALUES (%s, %s, %s, %s)",
-            (p , generate_password_hash("Integration2026"), "ACTIF", "SUPERVISEUR"),
-        )
-
-    conn.commit()
-    cursor.close()
+            for p in ["Nourane", "Daniel", "Gabriel"]:
+                conn.execute(
+                    text(
+                    "INSERT INTO groupes(nom, mdp, statut, type) VALUES (:nom, :mdp, :statut, :type)"),
+                        {
+                            "nom" : p,
+                            "mdp" : generate_password_hash("Integration2026/"),
+                            "statut" : "ACTIF",
+                            "type" : "SUPERVISEUR",
+                        }
+                )
+            conn.commit()
+    except Exception as e:
+        print(e)
     return
+
+
+def get_profil(identifiant:str) -> str|None:
+    """Donne le profil pour l'identifiant donné, None si compte Inactif, Inexistant, Erreur"""
+    identifiant = identifiant.strip()
+    try:
+        engine = bdd_connexion.get_superviseur_engine()
+        with engine.connect() as conn:
+            row = conn.execute(
+                text(
+                "SELECT statut, type FROM groupes WHERE nom = :nom"),
+                {"nom": identifiant}
+            )
+            result = row.fetchone()
+            print(result)
+
+            if result is None or result.statut == "INACTIF":
+                return None
+            if result.type:
+                return result.type
+            return None
+    except Exception as e:
+        print(e)
+        return None

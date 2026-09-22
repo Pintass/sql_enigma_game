@@ -57,10 +57,37 @@ def record_puzzle_submission(
         "solved": is_solved,
         "errors_count": score_result.errors_count,
         "points_awarded": score_result.points_awarded,
+        "hint_used": score_result.hint_used
     }
 
     # Recalcul du total pour le joueur concerné
     player["total_score"] = calculate_player_total(player["puzzles"])
 
+    save_game_data(file_path, data)
+    return data
+
+def mark_hint_as_used(
+    file_path,
+    player_id,
+    puzzle_id,
+    difficulty,
+):
+    """Indique que l'indice d'une énigme a été révélé par le joueur."""
+    data = load_game_data(file_path)
+    players = data.setdefault("players", {})
+    player = players.setdefault(player_id, {"total_score": 0, "puzzles": {}})
+
+    puzzle_entry = player["puzzles"].setdefault(
+        puzzle_id,
+        {
+            "difficulty": difficulty,
+            "solved": False,
+            "errors_count": 0,
+            "points_awarded": 0,
+            "hint_used": False,
+        },
+    )
+
+    puzzle_entry["hint_used"] = True
     save_game_data(file_path, data)
     return data

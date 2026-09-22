@@ -3,7 +3,7 @@ from pathlib import Path
 from comparator import compare_answer
 from sandbox import SandboxSecurityError, SandboxTimeoutError, execute_sandbox_query
 from score_enigma import MAX_ERRORS, can_attempt, evaluate_answer
-from score_game import load_game_data, record_puzzle_submission
+from score_game import load_game_data, mark_hint_as_used, record_puzzle_submission
 from sqlalchemy import create_engine, text
 
 JSON_SCORES_PATH = Path("game_session.json")
@@ -102,6 +102,24 @@ def run_sandbox(query, user):
             "error": str(err),
         }
 
+def reveal_puzzle_hint(player_id, puzzle_id):
+    """Débloque l'indice et applique la pénalité."""
+    puzzles = load_puzzles()
+    puzzle = puzzles.get(puzzle_id)
+    if not puzzle:
+        return {"success": False, "message": "Énigme introuvable."}
+
+    mark_hint_as_used(
+        file_path=JSON_SCORES_PATH,
+        player_id=player_id,
+        puzzle_id=puzzle_id,
+        difficulty=puzzle["difficulty"],
+    )
+
+    return {
+        "success": True,
+        "penalty_applied": 1,
+    }
 
 def submit_puzzle_answer(player_id, puzzle_id, user_answer):
     """Traite la validation d'une réponse soumise depuis la partie graphique."""
@@ -123,10 +141,13 @@ def submit_puzzle_answer(player_id, puzzle_id, user_answer):
 
     comp_result = compare_answer(user_answer, puzzle["expected_answer"])
 
+    hint_already_used = existing.get("hint_used", False)
+    
     score_res = evaluate_answer(
         difficulty=puzzle["difficulty"],
         errors_count=errors_count,
         is_correct=comp_result.is_correct,
+        hint_used=hint_already_used
     )
 
     updated_data = record_puzzle_submission(

@@ -14,6 +14,7 @@ def enigme(id_enigme):
     attempts = session.get("attempts", {})
     queries = session.get("queries", {})
     query_results = session.get("query_results", {})
+    indices = session.get("indices", {})
     answer_feedback = session.pop("answer_feedback", "")
 
     return render_template(
@@ -22,6 +23,8 @@ def enigme(id_enigme):
         attempts=attempts.get(id_enigme, 0),
         queries=queries.get(id_enigme, 0),
         query_result=query_results.get(id_enigme, ""),
+        indice_asked=indices.get(id_enigme, False),
+        indice=enigme_data.get("indice", "Indice indisponible pour le moment."),
         answer_feedback=answer_feedback,
     )
 
@@ -66,6 +69,24 @@ def submit_query(id_enigme):
     )
     session["query_results"] = query_results
     return redirect(url_for("web_ui.enigme", id_enigme=id_enigme))
+
+@web_ui.route("/enigme/<id_enigme>/indice", methods=["POST"])
+def ask_indice(id_enigme):
+    if not session.get("user"):
+        return redirect(url_for("auth.login"))
+
+    if not any(item["id"] == id_enigme for item in ENIGMES):
+        return redirect(url_for("web_ui.home"))
+
+    indices = session.get("indices", {})
+    if indices.get(id_enigme):
+        return redirect(url_for("web_ui.enigme", id_enigme=id_enigme))
+
+    indices[id_enigme] = True
+    session["indices"] = indices
+    return redirect(url_for("web_ui.enigme", id_enigme=id_enigme))
+
+
 
 
 @web_ui.route("/classement")

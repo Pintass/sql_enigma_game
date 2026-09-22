@@ -28,6 +28,24 @@
     <section class="enigme-panel">
         <div class="panel-heading">
             <div>
+                <h3>Obtenir un indice</h3>
+                <p class="eyebrow">Vous pouvez demander un indice à tout moment. Chaque indice demandé réduira le nombre de points obtenus à la fin de l'énigme.</p>
+            </div>
+        </div>
+        {% if not indice_asked %}
+        <form action="{{ url_for('web_ui.ask_indice', id_enigme=enigme.id) }}" method="POST" class="action-form">
+            <div class="form-row">
+                <button type="submit">Demander un indice</button>
+            </div>
+        </form>
+        {% else %}
+            <p class="feedback" aria-live="polite">Votre indice est : {{ indice }}</p>
+        {% endif %}
+    </section>
+
+    <section class="enigme-panel">
+        <div class="panel-heading">
+            <div>
                 <h3>Interrogez la base</h3>
                 <p class="eyebrow">Vous pouvez interroger la base de données pour obtenir des indices. Chaque requête est comptabilisée et peut réduire le nombre de points obtenus à la fin de l'énigme.</p>
             </div>

@@ -1,4 +1,6 @@
+USE enigma_game;
 
+TRUNCATE questions;
 -- FACILE
 INSERT INTO questions (question, reponse, rq, indice, niveau)
 VALUES (
@@ -54,19 +56,6 @@ WHERE
 'FACILE'
 );
 
-INSERT INTO questions (question, reponse, rq, indice, niveau)
-VALUES (
-'Y a-t''il un suspect agé de 50 ans ? Laisser la réponse final vide s''il n''y en a pas.',
-'',
-'SELECT
-    *
-FROM
-    suspects
-WHERE
-    age = 50;',
-'Utiliser une condition sur l''age pour trouver un suspect de 50 ans.',
-'FACILE'
-);
 
 
 
@@ -230,8 +219,7 @@ VALUES (
 'Quel est le pourcentage de suspect mineur ?',
 '',
 'SELECT
-    (SELECT COUNT(*) FROM suspects WHERE age < 18) *100 ' ||
-    '/ (SELECT COUNT(*) FROM suspects);',
+    (SELECT COUNT(*) FROM suspects WHERE age < 18) *100 (SELECT COUNT(*) FROM suspects);',
 'La clause FROM n''est pas obligatoire dans MySQL. Utiliser deux requêtes pour obtenir les nombre afin de calculer le pourcentage. Par exemple SELECT 1 + 2 as résultat; Renvoie comme résultat 3',
 'DIFFICILE'
 );
@@ -270,3 +258,28 @@ WHERE
 'Utiliser un agrégat sur la différence des entre les deux dates.',
 'DIFFICILE'
 );
+
+INSERT INTO questions (question, reponse, rq, indice, niveau)
+VALUES (
+'Combien y-a-il de rapports concernant des suspects jugés avec un verdict ''Relaxé''?',
+'',
+'SELECT
+    COUNT(*)
+FROM
+    jugements jug,
+    affaires aff,
+    rapports rap
+WHERE
+    jug.affaire = aff.num_aff
+    and rap.affaire = aff.num_aff
+    and jug.verdict = ''Relaxé''
+    and aff.num_aff not in (SELECT num_aff
+                            FROM suspects sus, affaire_suspect afs
+                            WHERE sus.code_suspect = afs.code_suspect
+                                and sus.age <= 30);
+',
+'Dans une affaires, il est possible que tout les suspects ne soit pas jugés. Utiliser une sous-requête pour déterminé que tout les suspect étaient agé de plus de 30 ans.',
+'DIFFICILE'
+);
+
+COMMIT;

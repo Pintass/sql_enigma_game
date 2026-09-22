@@ -2,6 +2,7 @@ import logging
 import os
 from flask import Flask, flash, render_template, request, redirect, Blueprint, session, url_for
 from werkzeug.security import generate_password_hash, check_password_hash
+#from core import service as core
 
 web_ui = Blueprint("web_ui", __name__)
 auth_bp = Blueprint("auth", __name__)
@@ -60,7 +61,14 @@ def home():
     if not session.get("user"):
         return redirect(url_for("auth.login"))
 
-    return render_template("home.html", enigmes=ENIGMES, creators=CREATORS)
+    # user_info = core.get_player_dashboard(session.get("user")) #lien avec le core
+    user_info = {
+        "player_id": "EQUIPE ALPHA",
+        "total_score": 67,
+        "puzzles": [{}, {}, {}, {}, {}, {}],
+    }
+
+    return render_template("home.html", enigmes=ENIGMES, creators=CREATORS, user_info=user_info)
 
 
 def run_web():

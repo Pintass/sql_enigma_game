@@ -67,4 +67,5 @@ def submit_query(id_enigme):
     session["query_results"] = query_results
     return redirect(url_for("web_ui.enigme", id_enigme=id_enigme))
 
+
     

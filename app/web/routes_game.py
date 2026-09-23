@@ -16,7 +16,11 @@ def enigme(id_enigme):
     attempts = session.get("attempts", {})
     queries = session.get("queries", {})
     query_results = session.get("query_results", {})
-    indices = session.get("indices", {})
+    player_dashboard = core.get_player_dashboard(session.get("user"))
+    puzzle_progress = next(
+        (puzzle for puzzle in player_dashboard["puzzles"] if str(puzzle["num"]) == id_enigme),
+        {},
+    )
     answer_feedback = session.pop("answer_feedback", "")
 
     return render_template(
@@ -25,7 +29,7 @@ def enigme(id_enigme):
         attempts=attempts.get(id_enigme, 0),
         queries=queries.get(id_enigme, 0),
         query_result=query_results.get(id_enigme, ""),
-        indice_asked=indices.get(id_enigme, False),
+        indice_asked=puzzle_progress.get("hint_used", False),
         indice=enigme_data.get("hint", "Indice indisponible pour le moment."),
         answer_feedback=answer_feedback,
     )
@@ -61,12 +65,14 @@ def submit_query(id_enigme):
     session["queries"] = queries
 
     query_text = request.form.get("query", "").strip()
+    query_result = core.run_sandbox(query_text, session.get("user"))
 
     #Resultat de la requete sql
+    
     query_results = session.get("query_results", {})
     query_results[id_enigme] = (
-        f"Résultat de la requête : « {query_text} »"
-        if query_text
+        f"Résultat de la requête : « {query_result} »"
+        if query_result
         else "Aucune requête renseignée."
     )
     session["query_results"] = query_results
@@ -80,12 +86,18 @@ def ask_indice(id_enigme):
     if not any(str(item["num"]) == id_enigme for item in ENIGMES.values()):
         return redirect(url_for("web_ui.home"))
 
-    indices = session.get("indices", {})
-    if indices.get(id_enigme):
+    player_dashboard = core.get_player_dashboard(session.get("user"))
+    puzzle_progress = next(
+        (puzzle for puzzle in player_dashboard["puzzles"] if str(puzzle["num"]) == id_enigme),
+        {},
+    )
+    if puzzle_progress.get("hint_used", False):
         return redirect(url_for("web_ui.enigme", id_enigme=id_enigme))
 
-    indices[id_enigme] = True
-    session["indices"] = indices
+    core.reveal_puzzle_hint(
+        player_id=session["user"],
+        puzzle_id=f"question_{id_enigme}",
+    )
     return redirect(url_for("web_ui.enigme", id_enigme=id_enigme))
 
 

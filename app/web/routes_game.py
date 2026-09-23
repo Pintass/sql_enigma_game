@@ -1,5 +1,5 @@
 from flask import redirect, render_template, request, session, url_for
-
+from app.core import service as core
 from .routes_auth import ENIGMES, web_ui
 
 @web_ui.route("/enigme/<id_enigme>", methods=["GET"])
@@ -7,7 +7,7 @@ def enigme(id_enigme):
     if not session.get("user"):
         return redirect(url_for("auth.login"))
 
-    enigme_data = next((item for item in ENIGMES if item["id"] == id_enigme), None)
+    enigme_data = next((item for item in ENIGMES.values() if str(item["num"]) == id_enigme), None)
     if enigme_data is None:
         return redirect(url_for("web_ui.home"))
 
@@ -24,7 +24,7 @@ def enigme(id_enigme):
         queries=queries.get(id_enigme, 0),
         query_result=query_results.get(id_enigme, ""),
         indice_asked=indices.get(id_enigme, False),
-        indice=enigme_data.get("indice", "Indice indisponible pour le moment."),
+        indice=enigme_data.get("hint", "Indice indisponible pour le moment."),
         answer_feedback=answer_feedback,
     )
 
@@ -34,7 +34,7 @@ def submit_answer(id_enigme):
     if not session.get("user"):
         return redirect(url_for("auth.login"))
 
-    if not any(item["id"] == id_enigme for item in ENIGMES):
+    if not any(str(item["num"]) == id_enigme for item in ENIGMES.values()):
         return redirect(url_for("web_ui.home"))
 
     attempts = session.get("attempts", {})
@@ -51,7 +51,7 @@ def submit_query(id_enigme):
     if not session.get("user"):
         return redirect(url_for("auth.login"))
 
-    if not any(item["id"] == id_enigme for item in ENIGMES):
+    if not any(str(item["num"]) == id_enigme for item in ENIGMES.values()):
         return redirect(url_for("web_ui.home"))
 
     queries = session.get("queries", {})
@@ -75,7 +75,7 @@ def ask_indice(id_enigme):
     if not session.get("user"):
         return redirect(url_for("auth.login"))
 
-    if not any(item["id"] == id_enigme for item in ENIGMES):
+    if not any(str(item["num"]) == id_enigme for item in ENIGMES.values()):
         return redirect(url_for("web_ui.home"))
 
     indices = session.get("indices", {})
@@ -97,137 +97,7 @@ def ranking_table():
     if session.get("role") != "admin":
         return redirect(url_for("web_ui.home"))
 
-    users_info = [{
-        "player_id": "EQUIPE ALPHA",
-        "total_score": 67,
-        "puzzles": [{}, {}, {}, {}, {}, {}],
-    }, 
-    {
-        "player_id": "EQUIPE BETA",
-        "total_score": 54,
-        "puzzles": [{}, {}, {}, {}, {}, {}],
-    }, 
-    
-    {
-        "player_id": "EQUIPE GAMMA",
-        "total_score": 45,
-        "puzzles": [{}, {}, {}, {}, {}, {}],
-    },
-    
-    {
-        "player_id": "EQUIPE DELTA",
-        "total_score": 30,
-        "puzzles": [{}, {}, {}, {}, {}, {}],
-    },
-    {
-        "player_id": "EQUIPE EPSILON",
-        "total_score": 20,
-        "puzzles": [{}, {}, {}, {}, {}, {}],
-    },
-    
-    {
-        "player_id": "EQUIPE ZETA",
-        "total_score": 10,
-        "puzzles": [{}, {}, {}, {}, {}, {}],
-    },
-    
-    {
-        "player_id": "EQUIPE ETA",
-        "total_score": 5,
-        "puzzles": [{}, {}, {}, {}, {}, {}],
-    },
-    
-    {
-        "player_id": "EQUIPE THETA",
-        "total_score": 2,
-        "puzzles": [{}, {}, {}, {}, {}, {}],
-    },
-    
-    {
-        "player_id": "EQUIPE IOTA",
-        "total_score": 1,
-        "puzzles": [{}, {}, {}, {}, {}, {}],
-    },
-    
-    {
-        "player_id": "EQUIPE KAPPA",
-        "total_score": 0,
-        "puzzles": [{}, {}, {}, {}, {}, {}],
-    },
-    
-    {
-        "player_id": "EQUIPE LAMBDA",
-        "total_score": 0,
-        "puzzles": [{}, {}, {}, {}, {}, {}],
-    },
-    
-    {
-        "player_id": "EQUIPE MU",
-        "total_score": 0,
-        "puzzles": [{}, {}, {}, {}, {}, {}],
-    },
-    
-    {
-        "player_id": "EQUIPE NU",
-        "total_score": 0,
-        "puzzles": [{}, {}, {}, {}, {}, {}],
-    },
-    
-    {
-        "player_id": "EQUIPE XI",
-        "total_score": 0,
-        "puzzles": [{}, {}, {}, {}, {}, {}],
-    },
-    
-    {
-        "player_id": "EQUIPE OMICRON",
-        "total_score": 0,
-        "puzzles": [{}, {}, {}, {}, {}, {}],
-    },
-    
-    {
-        "player_id": "EQUIPE PI",
-        "total_score": 0,
-        "puzzles": [{}, {}, {}, {}, {}, {}],
-    },
-    
-    {
-        "player_id": "EQUIPE RHO",
-        "total_score": 0,
-        "puzzles": [{}, {}, {}, {}, {}, {}],
-    },
-    
-    {
-        "player_id": "EQUIPE SIGMA",
-        "total_score": 0,
-        "puzzles": [{}, {}, {}, {}, {}, {}],
-    },
-    
-    {
-        "player_id": "EQUIPE TAU",
-        "total_score": 0,
-        "puzzles": [{}, {}, {}, {}, {}, {}],
-    },
-    
-    {
-        "player_id": "EQUIPE UPSILON",
-        "total_score": 0,
-        "puzzles": [{}, {}, {}, {}, {}, {}],
-    },
-    
-    {
-        "player_id": "EQUIPE PHI",
-        "total_score": 0,
-        "puzzles": [{}, {}, {}, {}, {}, {}],
-    },
-    
-    {
-        "player_id": "EQUIPE CHI",
-        "total_score": 0,
-        "puzzles": [{}, {}, {}, {}, {}, {}],
-    },
-    ]
-
+    users_info = core.get_all_player_dashboard()
     user_info = {
         "player_id": "EQUIPE ALPHA",
         "total_score": 67,

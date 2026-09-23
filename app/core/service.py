@@ -1,8 +1,8 @@
 from pathlib import Path
 
-from comparator import compare_answer
-from score_enigma import MAX_ERRORS, can_attempt, evaluate_answer
-from score_game import load_game_data, mark_hint_as_used, record_puzzle_submission
+from .comparator import compare_answer
+from .score_enigma import MAX_ERRORS, can_attempt, evaluate_answer
+from .score_game import load_game_data, mark_hint_as_used, record_puzzle_submission
 from sqlalchemy import text
 
 from ..data.bdd_connexion import get_participant_engine, get_superviseur_engine

@@ -2,6 +2,7 @@ import logging
 import os
 from flask import Flask, flash, render_template, request, redirect, Blueprint, session, url_for
 from werkzeug.security import generate_password_hash, check_password_hash
+from app.core import service as core
 #from core import service as core
 
 web_ui = Blueprint("web_ui", __name__)
@@ -23,13 +24,7 @@ CREATORS = [
     "Daniel Rodrigues Amorim",
 ]
 
-ENIGMES = [
-    {"id": "1", "title": "Énigme 01", "text": "Description01", "level": "1"},
-    {"id": "2", "title": "Énigme 02", "text": "Description02", "level": "1"},
-    {"id": "3", "title": "Énigme 03", "text": "Description03", "level": "2"},
-    {"id": "4", "title": "Énigme 04", "text": "Description04", "level": "3"},
-    {"id": "5", "title": "Énigme 05", "text": "Description05", "level": "4"},
-]
+ENIGMES = core.load_puzzles()
 
 
 @auth_bp.route("/login", methods=["GET", "POST"])
@@ -68,7 +63,7 @@ def home():
         "puzzles": [{}, {}, {}, {}, {}, {}],
     }
 
-    return render_template("home.html", enigmes=ENIGMES, creators=CREATORS, user_info=user_info)
+    return render_template("home.html", enigmes=ENIGMES.values(), creators=CREATORS, user_info=user_info)
 
 
 def run_web():

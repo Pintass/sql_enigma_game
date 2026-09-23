@@ -2,7 +2,7 @@ import json
 import os
 from pathlib import Path
 
-from score_enigma import ScoreResult
+from .score_enigma import ScoreResult
 
 
 def load_game_data(file_path):

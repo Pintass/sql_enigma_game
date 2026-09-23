@@ -11,19 +11,19 @@
             <p class="eyebrow">Dossier en cours</p>
             <h2>{{ enigme.title }}</h2>
         </div>
-        {% set level = enigme.level | int %}
-        {% if level == 1 %}
+        {% set level = enigme.difficulty %}
+        {% if level == "facile" %}
             <span class="level level-1">Les yeux fermés</span>
-        {% elif level == 2 %}
+        {% elif level == "moyen" %}
             <span class="level level-2">Intermédiaire</span>
-        {% elif level == 3 %}
+        {% elif level == "difficile" %}
             <span class="level level-3">Difficile</span>
         {% else %}
             <span class="level level-4">King</span>
         {% endif %}
     </section>
 
-    <p class="enigme-description">{{ enigme.text }}</p>
+    <p class="enigme-description">{{ enigme.question }}</p>
 
     <section class="enigme-panel">
         <div class="panel-heading">
@@ -33,7 +33,7 @@
             </div>
         </div>
         {% if not indice_asked %}
-        <form action="{{ url_for('web_ui.ask_indice', id_enigme=enigme.id) }}" method="POST" class="action-form">
+        <form action="{{ url_for('web_ui.ask_indice', id_enigme=enigme.num) }}" method="POST" class="action-form">
             <div class="form-row">
                 <button type="submit">Demander un indice</button>
             </div>
@@ -55,7 +55,7 @@
             <span class="result-label">Résultat</span>
             <p>{{ query_result or "Aucune requête effectuée pour le moment." }}</p>
         </div>
-        <form action="{{ url_for('web_ui.submit_query', id_enigme=enigme.id) }}" method="POST" class="action-form">
+        <form action="{{ url_for('web_ui.submit_query', id_enigme=enigme.num) }}" method="POST" class="action-form">
             <label for="query">Requête</label>
             <div class="form-row">
                 <input type="text" id="query" name="query" placeholder="SELECT * FROM..." required autocomplete="off">
@@ -77,7 +77,7 @@
         {% else %}
             <p class="feedback" aria-live="polite">{{ answer_feedback }}</p>
         {% endif %}
-        <form action="{{ url_for('web_ui.submit_answer', id_enigme=enigme.id) }}" method="POST" class="action-form">
+        <form action="{{ url_for('web_ui.submit_answer', id_enigme=enigme.num) }}" method="POST" class="action-form">
             <label for="answer">Réponse</label>
             <div class="form-row">
                 <input type="text" id="answer" name="answer" placeholder="Saisissez votre réponse" required autocomplete="off">

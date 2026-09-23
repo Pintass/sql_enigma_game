@@ -1017,3 +1017,87 @@
 2026-09-23 22:43:31,293 [INFO] 127.0.0.1 - - [23/Sep/2026 22:43:31] "POST /enigme/2/indice HTTP/1.1" 302 -
 2026-09-23 22:43:31,369 [INFO] 127.0.0.1 - - [23/Sep/2026 22:43:31] "GET /enigme/2 HTTP/1.1" 200 -
 2026-09-23 22:43:31,410 [INFO] 127.0.0.1 - - [23/Sep/2026 22:43:31] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-23 22:47:30,874 [INFO]  * Detected change in 'C:\\Users\\dr805\\Documents\\dossier_404\\dossier404\\app\\sandboxes\\sandbox.py', reloading
+2026-09-23 22:47:30,976 [INFO]  * Restarting with stat
+2026-09-23 22:47:32,330 [WARNING]  * Debugger is active!
+2026-09-23 22:47:32,339 [INFO]  * Debugger PIN: 956-823-295
+2026-09-23 22:47:39,718 [INFO] 127.0.0.1 - - [23/Sep/2026 22:47:39] "POST /enigme/2/requete HTTP/1.1" 500 -
+2026-09-23 22:47:39,964 [INFO] 127.0.0.1 - - [23/Sep/2026 22:47:39] "GET /enigme/2/requete?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 304 -
+2026-09-23 22:47:39,975 [INFO] 127.0.0.1 - - [23/Sep/2026 22:47:39] "GET /enigme/2/requete?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 304 -
+2026-09-23 22:47:39,987 [INFO] 127.0.0.1 - - [23/Sep/2026 22:47:39] "GET /enigme/2/requete?__debugger__=yes&cmd=resource&f=console.png&s=ZH67AHGkUBgAKgvZ9rtq HTTP/1.1" 200 -
+2026-09-23 22:49:27,034 [INFO]  * Detected change in 'C:\\Users\\dr805\\Documents\\dossier_404\\dossier404\\app\\web\\routes_game.py', reloading
+2026-09-23 22:49:27,195 [INFO]  * Restarting with stat
+2026-09-23 22:49:28,540 [WARNING]  * Debugger is active!
+2026-09-23 22:49:28,550 [INFO]  * Debugger PIN: 956-823-295
+2026-09-23 22:49:47,585 [INFO]  * Detected change in 'C:\\Users\\dr805\\Documents\\dossier_404\\dossier404\\app\\sandboxes\\sandbox.py', reloading
+2026-09-23 22:49:47,673 [INFO]  * Restarting with stat
+2026-09-23 22:49:48,948 [WARNING]  * Debugger is active!
+2026-09-23 22:49:48,962 [INFO]  * Debugger PIN: 956-823-295
+2026-09-23 22:50:42,881 [INFO]  * Detected change in 'C:\\Users\\dr805\\Documents\\dossier_404\\dossier404\\app\\sandboxes\\sandbox.py', reloading
+2026-09-23 22:50:42,984 [INFO]  * Restarting with stat
+2026-09-23 22:50:44,244 [WARNING]  * Debugger is active!
+2026-09-23 22:50:44,254 [INFO]  * Debugger PIN: 956-823-295
+2026-09-23 22:50:46,607 [INFO] 127.0.0.1 - - [23/Sep/2026 22:50:46] "POST /enigme/2/requete HTTP/1.1" 500 -
+2026-09-23 22:50:46,834 [INFO] 127.0.0.1 - - [23/Sep/2026 22:50:46] "GET /enigme/2/requete?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 304 -
+2026-09-23 22:50:46,846 [INFO] 127.0.0.1 - - [23/Sep/2026 22:50:46] "GET /enigme/2/requete?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 304 -
+2026-09-23 22:50:46,858 [INFO] 127.0.0.1 - - [23/Sep/2026 22:50:46] "GET /enigme/2/requete?__debugger__=yes&cmd=resource&f=console.png&s=wuOUnWVv5eOOaqWDQmLG HTTP/1.1" 200 -
+2026-09-23 22:50:53,871 [INFO]  * Detected change in 'C:\\Users\\dr805\\Documents\\dossier_404\\dossier404\\app\\sandboxes\\sandbox.py', reloading
+2026-09-23 22:50:53,986 [INFO]  * Restarting with stat
+2026-09-23 22:50:55,232 [WARNING]  * Debugger is active!
+2026-09-23 22:50:55,242 [INFO]  * Debugger PIN: 956-823-295
+2026-09-23 22:51:09,002 [INFO]  * Detected change in 'C:\\Users\\dr805\\Documents\\dossier_404\\dossier404\\app\\sandboxes\\sandbox.py', reloading
+2026-09-23 22:51:09,105 [INFO]  * Restarting with stat
+2026-09-23 22:51:10,799 [WARNING]  * Debugger is active!
+2026-09-23 22:51:10,808 [INFO]  * Debugger PIN: 956-823-295
+2026-09-23 22:51:59,307 [INFO]  * Detected change in 'C:\\Users\\dr805\\Documents\\dossier_404\\dossier404\\app\\sandboxes\\sandbox.py', reloading
+2026-09-23 22:51:59,396 [INFO]  * Restarting with stat
+2026-09-23 22:52:00,581 [WARNING]  * Debugger is active!
+2026-09-23 22:52:00,589 [INFO]  * Debugger PIN: 956-823-295
+2026-09-23 22:52:03,483 [INFO] 127.0.0.1 - - [23/Sep/2026 22:52:03] "POST /enigme/2/requete HTTP/1.1" 500 -
+2026-09-23 22:52:03,769 [INFO] 127.0.0.1 - - [23/Sep/2026 22:52:03] "GET /enigme/2/requete?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 304 -
+2026-09-23 22:52:03,777 [INFO] 127.0.0.1 - - [23/Sep/2026 22:52:03] "GET /enigme/2/requete?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 304 -
+2026-09-23 22:52:03,791 [INFO] 127.0.0.1 - - [23/Sep/2026 22:52:03] "GET /enigme/2/requete?__debugger__=yes&cmd=resource&f=console.png&s=vrk69cl2NJ11pIDXvtCr HTTP/1.1" 200 -
+2026-09-23 22:52:49,108 [INFO]  * Detected change in 'C:\\Users\\dr805\\Documents\\dossier_404\\dossier404\\app\\sandboxes\\sandbox.py', reloading
+2026-09-23 22:52:49,208 [INFO]  * Restarting with stat
+2026-09-23 22:52:50,458 [WARNING]  * Debugger is active!
+2026-09-23 22:52:50,468 [INFO]  * Debugger PIN: 956-823-295
+2026-09-23 22:52:58,991 [INFO]  * Detected change in 'C:\\Users\\dr805\\Documents\\dossier_404\\dossier404\\app\\sandboxes\\sandbox.py', reloading
+2026-09-23 22:52:59,086 [INFO]  * Restarting with stat
+2026-09-23 22:53:00,415 [WARNING]  * Debugger is active!
+2026-09-23 22:53:00,424 [INFO]  * Debugger PIN: 956-823-295
+2026-09-23 22:53:03,315 [INFO] 127.0.0.1 - - [23/Sep/2026 22:53:03] "POST /enigme/2/requete HTTP/1.1" 500 -
+2026-09-23 22:53:03,576 [INFO] 127.0.0.1 - - [23/Sep/2026 22:53:03] "GET /enigme/2/requete?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 304 -
+2026-09-23 22:53:03,580 [INFO] 127.0.0.1 - - [23/Sep/2026 22:53:03] "GET /enigme/2/requete?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 304 -
+2026-09-23 22:53:03,592 [INFO] 127.0.0.1 - - [23/Sep/2026 22:53:03] "GET /enigme/2/requete?__debugger__=yes&cmd=resource&f=console.png&s=MWZneybUDi5bxcXu3Hj7 HTTP/1.1" 200 -
+2026-09-23 22:53:21,633 [INFO]  * Detected change in 'C:\\Users\\dr805\\Documents\\dossier_404\\dossier404\\app\\sandboxes\\sandbox.py', reloading
+2026-09-23 22:53:21,798 [INFO]  * Restarting with stat
+2026-09-23 22:53:22,994 [WARNING]  * Debugger is active!
+2026-09-23 22:53:23,003 [INFO]  * Debugger PIN: 956-823-295
+2026-09-23 22:53:42,011 [INFO]  * Detected change in 'C:\\Users\\dr805\\Documents\\dossier_404\\dossier404\\app\\sandboxes\\sandbox.py', reloading
+2026-09-23 22:53:42,101 [INFO]  * Restarting with stat
+2026-09-23 22:53:43,303 [WARNING]  * Debugger is active!
+2026-09-23 22:53:43,312 [INFO]  * Debugger PIN: 956-823-295
+2026-09-23 22:53:44,465 [INFO] 127.0.0.1 - - [23/Sep/2026 22:53:44] "POST /enigme/2/requete HTTP/1.1" 302 -
+2026-09-23 22:53:44,529 [INFO] 127.0.0.1 - - [23/Sep/2026 22:53:44] "GET /enigme/2 HTTP/1.1" 200 -
+2026-09-23 22:53:44,707 [INFO] 127.0.0.1 - - [23/Sep/2026 22:53:44] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-23 22:57:22,504 [INFO]  * Detected change in 'C:\\Users\\dr805\\Documents\\dossier_404\\dossier404\\app\\web\\routes_game.py', reloading
+2026-09-23 22:57:22,615 [INFO]  * Restarting with stat
+2026-09-23 22:57:23,880 [WARNING]  * Debugger is active!
+2026-09-23 22:57:23,889 [INFO]  * Debugger PIN: 956-823-295
+2026-09-23 22:57:41,870 [INFO]  * Detected change in 'C:\\Users\\dr805\\Documents\\dossier_404\\dossier404\\app\\web\\routes_game.py', reloading
+2026-09-23 22:57:41,977 [INFO]  * Restarting with stat
+2026-09-23 22:57:43,316 [WARNING]  * Debugger is active!
+2026-09-23 22:57:43,326 [INFO]  * Debugger PIN: 956-823-295
+2026-09-23 22:57:43,456 [INFO] 127.0.0.1 - - [23/Sep/2026 22:57:43] "GET /enigme/2 HTTP/1.1" 200 -
+2026-09-23 22:57:43,657 [INFO] 127.0.0.1 - - [23/Sep/2026 22:57:43] "GET /static/css/style.css HTTP/1.1" 200 -
+2026-09-23 22:57:54,134 [INFO] 127.0.0.1 - - [23/Sep/2026 22:57:54] "POST /enigme/2/requete HTTP/1.1" 302 -
+2026-09-23 22:57:54,192 [INFO] 127.0.0.1 - - [23/Sep/2026 22:57:54] "GET /enigme/2 HTTP/1.1" 200 -
+2026-09-23 22:57:54,224 [INFO] 127.0.0.1 - - [23/Sep/2026 22:57:54] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-23 22:58:35,240 [INFO] 127.0.0.1 - - [23/Sep/2026 22:58:35] "POST /enigme/2/requete HTTP/1.1" 302 -
+2026-09-23 22:58:35,292 [INFO] 127.0.0.1 - - [23/Sep/2026 22:58:35] "GET /enigme/2 HTTP/1.1" 200 -
+2026-09-23 22:58:35,316 [INFO] 127.0.0.1 - - [23/Sep/2026 22:58:35] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-23 22:59:49,342 [INFO] 127.0.0.1 - - [23/Sep/2026 22:59:49] "GET /enigme/2 HTTP/1.1" 200 -
+2026-09-23 22:59:49,364 [INFO] 127.0.0.1 - - [23/Sep/2026 22:59:49] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-23 23:01:14,402 [INFO] 127.0.0.1 - - [23/Sep/2026 23:01:14] "POST /enigme/2/requete HTTP/1.1" 302 -
+2026-09-23 23:01:14,450 [INFO] 127.0.0.1 - - [23/Sep/2026 23:01:14] "GET /enigme/2 HTTP/1.1" 200 -
+2026-09-23 23:01:14,478 [INFO] 127.0.0.1 - - [23/Sep/2026 23:01:14] "GET /static/css/style.css HTTP/1.1" 304 -

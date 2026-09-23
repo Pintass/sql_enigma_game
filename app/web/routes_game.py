@@ -67,16 +67,12 @@ def submit_query(id_enigme):
     query_text = request.form.get("query", "").strip()
     query_result = core.run_sandbox(query_text, session.get("user"))
 
-    #Resultat de la requete sql
-    
     query_results = session.get("query_results", {})
-    query_results[id_enigme] = (
-        f"Résultat de la requête : « {query_result} »"
-        if query_result
-        else "Aucune requête renseignée."
-    )
+    query_results[id_enigme] = query_result
     session["query_results"] = query_results
     return redirect(url_for("web_ui.enigme", id_enigme=id_enigme))
+
+
 
 @web_ui.route("/enigme/<id_enigme>/indice", methods=["POST"])
 def ask_indice(id_enigme):

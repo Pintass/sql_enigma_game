@@ -1,27 +1,32 @@
+import sys
 from pathlib import Path
 
+sys.path.append(str(Path(__file__).resolve().parent.parent))
 from comparator import compare_answer
-from sandbox import SandboxSecurityError, SandboxTimeoutError, execute_sandbox_query
+from data import bdd_connexion
+from sandboxes import sandbox
 from score_enigma import MAX_ERRORS, can_attempt, evaluate_answer
-from score_game import load_game_data, mark_hint_as_used, record_puzzle_submission
-from sqlalchemy import create_engine, text
+from score_game import (
+    init_game_session,
+    load_game_data,
+    mark_hint_as_used,
+    record_puzzle_submission,
+)
+from sqlalchemy import text
 
 JSON_SCORES_PATH = Path("game_session.json")
-DB_ENGINE = create_engine(
-    "...", # adresse de la base à renseigner
-    pool_pre_ping=True)
-DB_SUPERVISOR = create_engine("...", pool_pre_ping=True)
-
+DB_ENGINE = bdd_connexion.get_participant_engine()
+DB_SUPERVISOR = bdd_connexion.get_superviseur_engine()
 
 def load_puzzles():
     """Charge toutes les énigmes depuis la table."""
     puzzles = {}
     query = text("""
-        SELECT num, question, reponse, rq, indice, niveau
+        SELECT num, question, reponse, rq, indice, niveau, description, title
         FROM questions
         ORDER BY num ASC
     """)
-    with DB_ENGINE.connect() as conn:
+    with DB_SUPERVISOR.connect() as conn:
         result = conn.execute(query)
         for row in result:
             puzzle_id = f"question_{row.num}"
@@ -32,6 +37,8 @@ def load_puzzles():
                 "solution_query": row.rq,
                 "hint": row.indice,
                 "difficulty": row.niveau.lower(),
+                "description": row.description,
+                "title": row.title,
             }
     return puzzles
 
@@ -70,18 +77,47 @@ def get_player_dashboard(player_id):
     }
 
 def get_all_player_dashboard():
-    """Affiche le dashboard de l'ensemble des joueurs"""
+    """Affiche le dashboard de l'ensemble des joueurs."""
+    puzzles = load_puzzles()
+    game_state = ensure_game_session_loaded()
+    players = game_state.get("players", {})
+
     all_player_dashboard = []
-    game_state = load_game_data(JSON_SCORES_PATH)
-    player_data = game_state.get("players", {})
-    for p in player_data:
-        all_player_dashboard.append(get_player_dashboard(p))
+    for player_id, player_data in players.items():
+        player_puzzles = player_data.get("puzzles", {})
+        catalog = []
+
+        for p_id, p_data in puzzles.items():
+            entry = player_puzzles.get(p_id, {})
+            errors = entry.get("errors_count", 0)
+            solved = entry.get("solved", False)
+            locked = not can_attempt(errors) or solved
+
+            catalog.append({
+                "puzzle_id": p_id,
+                "num": p_data["num"],
+                "difficulty": p_data["difficulty"],
+                "question": p_data["question"],
+                "hint": p_data["hint"],
+                "solved": solved,
+                "locked": locked,
+                "errors_count": errors,
+                "remaining_attempts": max(0, MAX_ERRORS - errors),
+                "points_awarded": entry.get("points_awarded", 0),
+            })
+
+        all_player_dashboard.append({
+            "player_id": player_id,
+            "total_score": player_data.get("total_score", 0),
+            "puzzles": catalog,
+        })
+
     return all_player_dashboard
 
 def run_sandbox(query, user):
     """Exécute une requête saisie par le joueur et retourne les informations obtenues."""
     try:
-        res = execute_sandbox_query(DB_ENGINE, DB_SUPERVISOR, query, user, timeout_seconds=3.0)
+        res = sandbox.execute_sandbox_query(DB_ENGINE, DB_SUPERVISOR, query, user, timeout_seconds=3.0)
         return {
             "success": True,
             "columns": res.columns,
@@ -91,7 +127,7 @@ def run_sandbox(query, user):
             "execution_time_ms": res.execution_time_ms,
             "error": None,
         }
-    except (SandboxSecurityError, SandboxTimeoutError) as err:
+    except (sandbox.SandboxSecurityError, sandbox.SandboxTimeoutError) as err:
         return {
             "success": False,
             "columns": [],
@@ -128,7 +164,7 @@ def submit_puzzle_answer(player_id, puzzle_id, user_answer):
     if not puzzle:
         return {"success": False, "message": "Énigme introuvable."}
 
-    game_state = load_game_data(JSON_SCORES_PATH)
+    game_state = ensure_game_session_loaded()    
     player_data = game_state.get("players", {}).get(player_id, {})
     existing = player_data.get("puzzles", {}).get(puzzle_id, {})
 
@@ -169,3 +205,23 @@ def submit_puzzle_answer(player_id, puzzle_id, user_answer):
         "is_locked": score_res.is_locked,
         "total_score": updated_data["players"][player_id]["total_score"],
     }
+
+def load_all_player_ids():
+    """Récupère tous les identifiants de joueurs participants existants en base."""
+    query = text("""
+        SELECT nom 
+        FROM groupes
+        WHERE type = 'PARTICIPANT'
+        ORDER BY nom ASC
+    """)
+    with DB_SUPERVISOR.connect() as conn:
+        result = conn.execute(query)
+        return [row.nom for row in result]
+
+def ensure_game_session_loaded():
+    """Garantit que le JSON existe et est initialisé avant toute opération."""
+    if not JSON_SCORES_PATH.exists():
+        player_ids = load_all_player_ids()
+        puzzle_ids = list(load_puzzles().keys())
+        return init_game_session(JSON_SCORES_PATH, player_ids, puzzle_ids)
+    return load_game_data(JSON_SCORES_PATH)

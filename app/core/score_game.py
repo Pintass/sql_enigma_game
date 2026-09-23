@@ -2,9 +2,53 @@ import json
 import os
 from pathlib import Path
 
+from filelock import FileLock, Timeout
 from score_enigma import ScoreResult
 
+JSON_SCORES_PATH = Path("game_session.json")
+LOCK_PATH = Path(JSON_SCORES_PATH).with_suffix(".lock")
+lock = FileLock(LOCK_PATH, timeout=3.0)
 
+def init_game_session(file_path: Path | str, player_ids: list[str], puzzle_ids: list[str]):
+    """Crée et initialise le fichier JSON si celui-ci n'existe pas encore."""
+    path = Path(file_path)
+    
+    with lock:
+        # Si le fichier existe déjà et contient des données, on ne l'écrase pas
+        if path.exists():
+            try:
+                with open(path, "r", encoding="utf-8") as f:
+                    data = json.load(f)
+                    if data.get("players"):
+                        return data
+            except (json.JSONDecodeError, OSError):
+                pass
+
+        players_structure = {}
+        for player_id in player_ids:
+            puzzles_dict = {}
+            for p_id in puzzle_ids:
+                puzzles_dict[p_id] = {
+                    "difficulty": None,
+                    "solved": False,
+                    "errors_count": 0,
+                    "points_awarded": 0,
+                    "hint_used": False,
+                }
+            
+            players_structure[player_id] = {
+                "total_score": 0,
+                "puzzles": puzzles_dict,
+            }
+
+        initial_data = {
+            "game_id": path.stem,
+            "players": players_structure,
+        }
+
+        save_game_data(path, initial_data)
+        return initial_data
+    
 def load_game_data(file_path):
     """Charge le fichier JSON d'une partie ou l'initialise."""
     path = Path(file_path)
@@ -48,23 +92,27 @@ def record_puzzle_submission(
     score_result: ScoreResult,
     is_solved: bool):
     """Enregistre le résultat d'une énigme pour un joueur et met à jour le total."""
-    data = load_game_data(file_path)
-    players = data.setdefault("players", {})
-    player = players.setdefault(player_id, {"total_score": 0, "puzzles": {}})
+    try:
+        with lock:
+            data = load_game_data(file_path)
+            players = data.setdefault("players", {})
+            player = players.setdefault(player_id, {"total_score": 0, "puzzles": {}})
 
-    player["puzzles"][puzzle_id] = {
-        "difficulty": difficulty,
-        "solved": is_solved,
-        "errors_count": score_result.errors_count,
-        "points_awarded": score_result.points_awarded,
-        "hint_used": score_result.hint_used
-    }
+            player["puzzles"][puzzle_id] = {
+                "difficulty": difficulty,
+                "solved": is_solved,
+                "errors_count": score_result.errors_count,
+                "points_awarded": score_result.points_awarded,
+                "hint_used": score_result.hint_used
+            }
 
-    # Recalcul du total pour le joueur concerné
-    player["total_score"] = calculate_player_total(player["puzzles"])
+            # Recalcul du total pour le joueur concerné
+            player["total_score"] = calculate_player_total(player["puzzles"])
 
-    save_game_data(file_path, data)
-    return data
+            save_game_data(file_path, data)
+            return data
+    except Timeout:
+        raise RuntimeError("Impossible de sauvegarder : ressource occupée.")
 
 def mark_hint_as_used(
     file_path,
@@ -73,21 +121,25 @@ def mark_hint_as_used(
     difficulty,
 ):
     """Indique que l'indice d'une énigme a été révélé par le joueur."""
-    data = load_game_data(file_path)
-    players = data.setdefault("players", {})
-    player = players.setdefault(player_id, {"total_score": 0, "puzzles": {}})
+    try:
+        with lock:
+            data = load_game_data(file_path)
+            players = data.setdefault("players", {})
+            player = players.setdefault(player_id, {"total_score": 0, "puzzles": {}})
 
-    puzzle_entry = player["puzzles"].setdefault(
-        puzzle_id,
-        {
-            "difficulty": difficulty,
-            "solved": False,
-            "errors_count": 0,
-            "points_awarded": 0,
-            "hint_used": False,
-        },
-    )
+            puzzle_entry = player["puzzles"].setdefault(
+                puzzle_id,
+                {
+                    "difficulty": difficulty,
+                    "solved": False,
+                    "errors_count": 0,
+                    "points_awarded": 0,
+                    "hint_used": False,
+                },
+            )
 
-    puzzle_entry["hint_used"] = True
-    save_game_data(file_path, data)
-    return data
+            puzzle_entry["hint_used"] = True
+            save_game_data(file_path, data)
+            return data
+    except Timeout:
+        raise RuntimeError("Impossible de débloquer l'indice : ressource occupée.")

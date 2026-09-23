@@ -2,7 +2,7 @@ import time
 from dataclasses import dataclass
 from typing import Any
 
-from sqlalchemy import Engine, insert, text
+from sqlalchemy import Engine, text
 from sqlalchemy.exc import OperationalError
 
 
@@ -50,11 +50,16 @@ def validate_query(query: str) -> str:
     return statement
 
 
-def execute_sandbox_query(engine_user : Engine, engine_supervisor : Engine, query, user, timeout_seconds = 5.0, max_rows = 50, table_log = ""):
+def execute_sandbox_query(engine_user : Engine, engine_supervisor : Engine, query, user, timeout_seconds = 5.0, max_rows = 50, table_rq = "utilisation"):
     """Exécute une requête SQL en lecture seule sur MySQL via SQLAlchemy."""
-    stmt = insert(table_log).values(gr=user, rq=query)
-    with engine_supervisor.connect() as conn:
-        conn.execute(stmt)
+    log_stmt = text(
+        f"INSERT INTO {table_rq} (gr, rq) VALUES (:group_name, :query_text)"
+    )
+    with engine_supervisor.begin() as conn:
+        conn.execute(
+            log_stmt,
+            {"group_name": user, "query_text": query},
+        )
 
     clean_sql = validate_query(query)
     timeout_ms = int(timeout_seconds * 1000)

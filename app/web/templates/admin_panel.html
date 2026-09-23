@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Panel Admin - Dossier 404{% endblock %}
+
+{% block content %}
+<div class="home-page">
+    <section class="hero">
+        <p class="eyebrow">Dossier 404</p>
+        <h2>Panel Admin</h2>
+    </section>
+
+    <section class="form-section">
+        <h3>Gérer les équipes actuelles</h3>
+        {% for team in users %}
+        <form action="" method="POST" class="action-form">
+            <div class="form-row">
+                <label for="teamName">{{ team.name }}</label>
+                <input type="hidden" name="teamName" value="{{ team.name }}">
+                <button type="submit">Supprimer l'équipe</button>
+            </div>
+        </form>
+        {% endfor %}
+    </section>
+
+    <section class="form-section">
+        <h3>Ajouter une équipe</h3>
+        <form action="" method="POST" class="action-form">
+            
+            <div class="form-row">
+                <label for="teamName">Nom de l'équipe</label>
+                <input type="text" id="teamName" name="teamName" placeholder="Team CHI" required autocomplete="off">
+                <label for="id_etu">Nom de l'équipe</label>
+                <input type="text" id="id_etu" name="id_etu" placeholder="22400735, 22400736, 22400738..." required autocomplete="off">
+                <button type="submit">Créer l'équipe</button>
+            </div>
+        </form>
+    </section>
+</div>
+
+<footer class="site-footer">
+    <p>Les scores les plus élevés apparaissent en tête du classement.</p>
+</footer>
+{% endblock %}

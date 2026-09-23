@@ -2,6 +2,7 @@ from flask import redirect, render_template, request, session, url_for
 from app.core import service as core
 from .routes_auth import ENIGMES, web_ui
 
+
 @web_ui.route("/enigme/<id_enigme>", methods=["GET"])
 def enigme(id_enigme):
     if not session.get("user"):
@@ -106,4 +107,17 @@ def ranking_table():
 
 
     return render_template("ranking.html", users_info=users_info, current_user_infos=user_info)
+
+@web_ui.route("/admin")
+def admin():
+    if not session.get("user"):
+        return redirect(url_for("auth.login"))
+
+    if session.get("role") != "admin":
+        return redirect(url_for("web_ui.home"))
+
+    users_info = core.get_all_player_dashboard()
+
+
+    return render_template("admin_panel.html", users_info=users_info)
 

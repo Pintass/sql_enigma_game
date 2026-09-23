@@ -26,6 +26,7 @@
                 <li><a class="{% if request.endpoint == 'web_ui.home' %}is-active{% endif %}" href="{{ url_for('web_ui.home') }}">Accueil</a></li>
                 {% if session.get('role') == 'admin' %}
                 <li><a class="{% if request.endpoint == 'web_ui.ranking_table' %}is-active{% endif %}" href="{{ url_for('web_ui.ranking_table') }}">Classement</a></li>
+                <li><a class="{% if request.endpoint == 'web_ui.admin' %}is-active{% endif %}" href="{{ url_for('web_ui.admin') }}">Admin</a></li>
                 {% endif %}
             </ul>
         </div>

@@ -570,3 +570,145 @@
 2026-09-23 19:07:10,248 [INFO] 127.0.0.1 - - [23/Sep/2026 19:07:10] "GET /static/css/style.css HTTP/1.1" 304 -
 2026-09-23 19:07:53,124 [INFO] 127.0.0.1 - - [23/Sep/2026 19:07:53] "GET /enigme/1 HTTP/1.1" 200 -
 2026-09-23 19:07:53,159 [INFO] 127.0.0.1 - - [23/Sep/2026 19:07:53] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-23 19:09:08,419 [INFO] 127.0.0.1 - - [23/Sep/2026 19:09:08] "GET /classement HTTP/1.1" 200 -
+2026-09-23 19:09:08,455 [INFO] 127.0.0.1 - - [23/Sep/2026 19:09:08] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-23 19:09:10,420 [INFO] 127.0.0.1 - - [23/Sep/2026 19:09:10] "GET / HTTP/1.1" 200 -
+2026-09-23 19:09:10,452 [INFO] 127.0.0.1 - - [23/Sep/2026 19:09:10] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-23 19:09:36,069 [INFO] 127.0.0.1 - - [23/Sep/2026 19:09:36] "GET /classement HTTP/1.1" 200 -
+2026-09-23 19:09:36,097 [INFO] 127.0.0.1 - - [23/Sep/2026 19:09:36] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-23 19:09:37,157 [INFO] 127.0.0.1 - - [23/Sep/2026 19:09:37] "GET / HTTP/1.1" 200 -
+2026-09-23 19:09:37,191 [INFO] 127.0.0.1 - - [23/Sep/2026 19:09:37] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-23 19:10:09,802 [INFO] 127.0.0.1 - - [23/Sep/2026 19:10:09] "GET /enigme/1 HTTP/1.1" 200 -
+2026-09-23 19:10:09,827 [INFO] 127.0.0.1 - - [23/Sep/2026 19:10:09] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-23 19:10:15,593 [INFO] 127.0.0.1 - - [23/Sep/2026 19:10:15] "POST /enigme/1/indice HTTP/1.1" 302 -
+2026-09-23 19:10:15,598 [INFO] 127.0.0.1 - - [23/Sep/2026 19:10:15] "GET /enigme/1 HTTP/1.1" 200 -
+2026-09-23 19:10:15,612 [INFO] 127.0.0.1 - - [23/Sep/2026 19:10:15] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-23 19:10:20,660 [INFO] 127.0.0.1 - - [23/Sep/2026 19:10:20] "GET / HTTP/1.1" 200 -
+2026-09-23 19:10:20,688 [INFO] 127.0.0.1 - - [23/Sep/2026 19:10:20] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-23 21:20:52,764 [INFO] WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5001
+2026-09-23 21:20:52,764 [INFO] Press CTRL+C to quit
+2026-09-23 21:20:52,773 [INFO]  * Restarting with stat
+2026-09-23 21:20:54,039 [WARNING]  * Debugger is active!
+2026-09-23 21:20:54,048 [INFO]  * Debugger PIN: 956-823-295
+2026-09-23 21:20:54,423 [INFO] 127.0.0.1 - - [23/Sep/2026 21:20:54] "GET / HTTP/1.1" 200 -
+2026-09-23 21:20:54,571 [INFO] 127.0.0.1 - - [23/Sep/2026 21:20:54] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-23 21:20:56,273 [INFO] 127.0.0.1 - - [23/Sep/2026 21:20:56] "GET /classement HTTP/1.1" 200 -
+2026-09-23 21:20:56,297 [INFO] 127.0.0.1 - - [23/Sep/2026 21:20:56] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-23 21:21:14,252 [INFO] 127.0.0.1 - - [23/Sep/2026 21:21:14] "GET /classement HTTP/1.1" 200 -
+2026-09-23 21:21:14,272 [INFO] 127.0.0.1 - - [23/Sep/2026 21:21:14] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-23 21:21:15,181 [INFO] 127.0.0.1 - - [23/Sep/2026 21:21:15] "GET /admin HTTP/1.1" 500 -
+2026-09-23 21:21:15,207 [INFO] 127.0.0.1 - - [23/Sep/2026 21:21:15] "GET /admin?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 200 -
+2026-09-23 21:21:15,208 [INFO] 127.0.0.1 - - [23/Sep/2026 21:21:15] "GET /admin?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 200 -
+2026-09-23 21:21:15,222 [INFO] 127.0.0.1 - - [23/Sep/2026 21:21:15] "GET /admin?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1" 200 -
+2026-09-23 21:21:15,227 [INFO] 127.0.0.1 - - [23/Sep/2026 21:21:15] "GET /admin?__debugger__=yes&cmd=resource&f=console.png&s=Gw3mwnBsIqZ5R74SOvDh HTTP/1.1" 200 -
+2026-09-23 21:21:29,026 [INFO] 127.0.0.1 - - [23/Sep/2026 21:21:29] "GET /admin HTTP/1.1" 500 -
+2026-09-23 21:21:29,043 [INFO] 127.0.0.1 - - [23/Sep/2026 21:21:29] "GET /admin?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 304 -
+2026-09-23 21:21:29,044 [INFO] 127.0.0.1 - - [23/Sep/2026 21:21:29] "GET /admin?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 304 -
+2026-09-23 21:21:29,058 [INFO] 127.0.0.1 - - [23/Sep/2026 21:21:29] "GET /admin?__debugger__=yes&cmd=resource&f=console.png&s=Gw3mwnBsIqZ5R74SOvDh HTTP/1.1" 304 -
+2026-09-23 21:21:51,967 [INFO] 127.0.0.1 - - [23/Sep/2026 21:21:51] "GET /admin HTTP/1.1" 500 -
+2026-09-23 21:21:51,993 [INFO] 127.0.0.1 - - [23/Sep/2026 21:21:51] "GET /admin?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 304 -
+2026-09-23 21:21:51,996 [INFO] 127.0.0.1 - - [23/Sep/2026 21:21:51] "GET /admin?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 304 -
+2026-09-23 21:21:52,009 [INFO] 127.0.0.1 - - [23/Sep/2026 21:21:52] "GET /admin?__debugger__=yes&cmd=resource&f=console.png&s=Gw3mwnBsIqZ5R74SOvDh HTTP/1.1" 304 -
+2026-09-23 21:21:53,961 [INFO] 127.0.0.1 - - [23/Sep/2026 21:21:53] "GET /admin HTTP/1.1" 200 -
+2026-09-23 21:21:53,986 [INFO] 127.0.0.1 - - [23/Sep/2026 21:21:53] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-23 21:30:43,021 [INFO] 127.0.0.1 - - [23/Sep/2026 21:30:43] "GET / HTTP/1.1" 200 -
+2026-09-23 21:30:43,077 [INFO] 127.0.0.1 - - [23/Sep/2026 21:30:43] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-23 21:30:59,237 [INFO] 127.0.0.1 - - [23/Sep/2026 21:30:59] "GET /enigme/2 HTTP/1.1" 200 -
+2026-09-23 21:30:59,268 [INFO] 127.0.0.1 - - [23/Sep/2026 21:30:59] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-23 21:31:09,745 [INFO] 127.0.0.1 - - [23/Sep/2026 21:31:09] "POST /enigme/2/indice HTTP/1.1" 302 -
+2026-09-23 21:31:09,749 [INFO] 127.0.0.1 - - [23/Sep/2026 21:31:09] "GET /enigme/2 HTTP/1.1" 200 -
+2026-09-23 21:31:09,769 [INFO] 127.0.0.1 - - [23/Sep/2026 21:31:09] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-23 21:31:21,620 [INFO] 127.0.0.1 - - [23/Sep/2026 21:31:21] "POST /enigme/2/requete HTTP/1.1" 302 -
+2026-09-23 21:31:21,628 [INFO] 127.0.0.1 - - [23/Sep/2026 21:31:21] "GET /enigme/2 HTTP/1.1" 200 -
+2026-09-23 21:31:21,645 [INFO] 127.0.0.1 - - [23/Sep/2026 21:31:21] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-23 21:31:27,542 [INFO] 127.0.0.1 - - [23/Sep/2026 21:31:27] "POST /enigme/2/requete HTTP/1.1" 302 -
+2026-09-23 21:31:27,547 [INFO] 127.0.0.1 - - [23/Sep/2026 21:31:27] "GET /enigme/2 HTTP/1.1" 200 -
+2026-09-23 21:31:27,568 [INFO] 127.0.0.1 - - [23/Sep/2026 21:31:27] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-23 21:31:36,486 [INFO] 127.0.0.1 - - [23/Sep/2026 21:31:36] "GET / HTTP/1.1" 200 -
+2026-09-23 21:31:36,515 [INFO] 127.0.0.1 - - [23/Sep/2026 21:31:36] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-23 21:32:22,048 [INFO] 127.0.0.1 - - [23/Sep/2026 21:32:22] "GET /enigme/2 HTTP/1.1" 200 -
+2026-09-23 21:32:22,088 [INFO] 127.0.0.1 - - [23/Sep/2026 21:32:22] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-23 21:32:28,941 [INFO] 127.0.0.1 - - [23/Sep/2026 21:32:28] "GET /admin HTTP/1.1" 200 -
+2026-09-23 21:32:28,986 [INFO] 127.0.0.1 - - [23/Sep/2026 21:32:28] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-23 21:33:00,418 [INFO] 127.0.0.1 - - [23/Sep/2026 21:33:00] "GET /classement HTTP/1.1" 200 -
+2026-09-23 21:33:00,452 [INFO] 127.0.0.1 - - [23/Sep/2026 21:33:00] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-23 21:33:00,751 [INFO] 127.0.0.1 - - [23/Sep/2026 21:33:00] "GET / HTTP/1.1" 200 -
+2026-09-23 21:33:00,781 [INFO] 127.0.0.1 - - [23/Sep/2026 21:33:00] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-23 21:34:15,944 [INFO] 127.0.0.1 - - [23/Sep/2026 21:34:15] "GET /enigme/1 HTTP/1.1" 200 -
+2026-09-23 21:34:15,974 [INFO] 127.0.0.1 - - [23/Sep/2026 21:34:15] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-23 21:34:52,451 [INFO]  * Detected change in 'C:\\Users\\dr805\\Documents\\dossier_404\\dossier404\\app\\web\\routes_game.py', reloading
+2026-09-23 21:34:52,566 [INFO]  * Restarting with stat
+2026-09-23 21:34:54,096 [WARNING]  * Debugger is active!
+2026-09-23 21:34:54,112 [INFO]  * Debugger PIN: 212-099-395
+2026-09-23 21:35:37,390 [INFO] 127.0.0.1 - - [23/Sep/2026 21:35:37] "GET /enigme/1 HTTP/1.1" 500 -
+2026-09-23 21:35:37,671 [INFO] 127.0.0.1 - - [23/Sep/2026 21:35:37] "GET /enigme/1?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 200 -
+2026-09-23 21:35:37,675 [INFO] 127.0.0.1 - - [23/Sep/2026 21:35:37] "GET /enigme/1?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 200 -
+2026-09-23 21:35:37,685 [INFO] 127.0.0.1 - - [23/Sep/2026 21:35:37] "GET /enigme/1?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1" 200 -
+2026-09-23 21:35:37,686 [INFO] 127.0.0.1 - - [23/Sep/2026 21:35:37] "GET /enigme/1?__debugger__=yes&cmd=resource&f=console.png&s=Mju4eG7Cxt7Karjx0AId HTTP/1.1" 200 -
+2026-09-23 21:36:13,362 [INFO]  * Detected change in 'C:\\Users\\dr805\\Documents\\dossier_404\\dossier404\\app\\web\\routes_game.py', reloading
+2026-09-23 21:36:13,471 [INFO]  * Restarting with stat
+2026-09-23 21:36:14,738 [WARNING]  * Debugger is active!
+2026-09-23 21:36:14,747 [INFO]  * Debugger PIN: 956-823-295
+2026-09-23 21:36:14,824 [INFO] 127.0.0.1 - - [23/Sep/2026 21:36:14] "GET /enigme/1 HTTP/1.1" 200 -
+2026-09-23 21:36:15,003 [INFO] 127.0.0.1 - - [23/Sep/2026 21:36:15] "GET /static/css/style.css HTTP/1.1" 200 -
+2026-09-23 21:37:32,414 [INFO] 127.0.0.1 - - [23/Sep/2026 21:37:32] "GET /enigme/1 HTTP/1.1" 200 -
+2026-09-23 21:37:32,442 [INFO] 127.0.0.1 - - [23/Sep/2026 21:37:32] "GET /static/css/style.css HTTP/1.1" 200 -
+2026-09-23 21:38:39,362 [INFO] 127.0.0.1 - - [23/Sep/2026 21:38:39] "GET /enigme/1 HTTP/1.1" 200 -
+2026-09-23 21:38:39,397 [INFO] 127.0.0.1 - - [23/Sep/2026 21:38:39] "GET /static/css/style.css HTTP/1.1" 200 -
+2026-09-23 21:40:14,697 [INFO] 127.0.0.1 - - [23/Sep/2026 21:40:14] "GET /enigme/1 HTTP/1.1" 200 -
+2026-09-23 21:40:14,724 [INFO] 127.0.0.1 - - [23/Sep/2026 21:40:14] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-23 21:40:26,019 [INFO] 127.0.0.1 - - [23/Sep/2026 21:40:26] "GET /enigme/1 HTTP/1.1" 200 -
+2026-09-23 21:40:26,042 [INFO] 127.0.0.1 - - [23/Sep/2026 21:40:26] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-23 21:40:54,674 [INFO] 127.0.0.1 - - [23/Sep/2026 21:40:54] "GET /enigme/1 HTTP/1.1" 200 -
+2026-09-23 21:40:54,705 [INFO] 127.0.0.1 - - [23/Sep/2026 21:40:54] "GET /static/css/style.css HTTP/1.1" 200 -
+2026-09-23 21:41:42,449 [INFO] 127.0.0.1 - - [23/Sep/2026 21:41:42] "POST /enigme/1/requete HTTP/1.1" 302 -
+2026-09-23 21:41:42,939 [INFO] 127.0.0.1 - - [23/Sep/2026 21:41:42] "GET /enigme/1 HTTP/1.1" 200 -
+2026-09-23 21:41:43,435 [INFO] 127.0.0.1 - - [23/Sep/2026 21:41:43] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-23 21:41:54,511 [INFO] 127.0.0.1 - - [23/Sep/2026 21:41:54] "POST /enigme/1/requete HTTP/1.1" 302 -
+2026-09-23 21:41:54,520 [INFO] 127.0.0.1 - - [23/Sep/2026 21:41:54] "GET /enigme/1 HTTP/1.1" 200 -
+2026-09-23 21:41:54,561 [INFO] 127.0.0.1 - - [23/Sep/2026 21:41:54] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-23 21:42:23,070 [INFO] 127.0.0.1 - - [23/Sep/2026 21:42:23] "GET /enigme/1 HTTP/1.1" 200 -
+2026-09-23 21:42:23,103 [INFO] 127.0.0.1 - - [23/Sep/2026 21:42:23] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-23 21:43:39,135 [INFO] 127.0.0.1 - - [23/Sep/2026 21:43:39] "GET /enigme/1 HTTP/1.1" 200 -
+2026-09-23 21:43:39,165 [INFO] 127.0.0.1 - - [23/Sep/2026 21:43:39] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-23 21:44:13,409 [INFO] 127.0.0.1 - - [23/Sep/2026 21:44:13] "GET /enigme/1 HTTP/1.1" 200 -
+2026-09-23 21:44:13,444 [INFO] 127.0.0.1 - - [23/Sep/2026 21:44:13] "GET /static/css/style.css HTTP/1.1" 200 -
+2026-09-23 21:44:15,566 [INFO] 127.0.0.1 - - [23/Sep/2026 21:44:15] "GET /enigme/1 HTTP/1.1" 200 -
+2026-09-23 21:44:15,611 [INFO] 127.0.0.1 - - [23/Sep/2026 21:44:15] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-23 21:44:42,506 [INFO] 127.0.0.1 - - [23/Sep/2026 21:44:42] "POST /enigme/1/requete HTTP/1.1" 302 -
+2026-09-23 21:44:42,511 [INFO] 127.0.0.1 - - [23/Sep/2026 21:44:42] "GET /enigme/1 HTTP/1.1" 200 -
+2026-09-23 21:44:42,543 [INFO] 127.0.0.1 - - [23/Sep/2026 21:44:42] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-23 21:45:54,746 [INFO] 127.0.0.1 - - [23/Sep/2026 21:45:54] "GET /enigme/1 HTTP/1.1" 200 -
+2026-09-23 21:45:54,777 [INFO] 127.0.0.1 - - [23/Sep/2026 21:45:54] "GET /static/css/style.css HTTP/1.1" 200 -
+2026-09-23 21:46:01,293 [INFO] 127.0.0.1 - - [23/Sep/2026 21:46:01] "POST /enigme/1/requete HTTP/1.1" 302 -
+2026-09-23 21:46:01,298 [INFO] 127.0.0.1 - - [23/Sep/2026 21:46:01] "GET /enigme/1 HTTP/1.1" 200 -
+2026-09-23 21:46:01,330 [INFO] 127.0.0.1 - - [23/Sep/2026 21:46:01] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-23 21:46:31,089 [INFO] 127.0.0.1 - - [23/Sep/2026 21:46:31] "GET /enigme/1 HTTP/1.1" 200 -
+2026-09-23 21:46:31,119 [INFO] 127.0.0.1 - - [23/Sep/2026 21:46:31] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-23 21:47:01,996 [INFO] 127.0.0.1 - - [23/Sep/2026 21:47:01] "GET /enigme/1 HTTP/1.1" 200 -
+2026-09-23 21:47:02,017 [INFO] 127.0.0.1 - - [23/Sep/2026 21:47:02] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-23 21:47:06,197 [INFO] 127.0.0.1 - - [23/Sep/2026 21:47:06] "GET / HTTP/1.1" 200 -
+2026-09-23 21:47:06,242 [INFO] 127.0.0.1 - - [23/Sep/2026 21:47:06] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-23 21:47:09,931 [INFO] 127.0.0.1 - - [23/Sep/2026 21:47:09] "GET /classement HTTP/1.1" 200 -
+2026-09-23 21:47:09,962 [INFO] 127.0.0.1 - - [23/Sep/2026 21:47:09] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-23 21:47:11,167 [INFO] 127.0.0.1 - - [23/Sep/2026 21:47:11] "GET /admin HTTP/1.1" 200 -
+2026-09-23 21:47:11,199 [INFO] 127.0.0.1 - - [23/Sep/2026 21:47:11] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-23 21:48:44,645 [INFO] 127.0.0.1 - - [23/Sep/2026 21:48:44] "GET /classement HTTP/1.1" 200 -
+2026-09-23 21:48:44,687 [INFO] 127.0.0.1 - - [23/Sep/2026 21:48:44] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-23 21:48:46,036 [INFO] 127.0.0.1 - - [23/Sep/2026 21:48:46] "GET / HTTP/1.1" 200 -
+2026-09-23 21:48:46,069 [INFO] 127.0.0.1 - - [23/Sep/2026 21:48:46] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-23 21:49:19,797 [INFO] 127.0.0.1 - - [23/Sep/2026 21:49:19] "GET /classement HTTP/1.1" 200 -
+2026-09-23 21:49:19,829 [INFO] 127.0.0.1 - - [23/Sep/2026 21:49:19] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-23 21:49:22,300 [INFO] 127.0.0.1 - - [23/Sep/2026 21:49:22] "GET /admin HTTP/1.1" 200 -
+2026-09-23 21:49:22,333 [INFO] 127.0.0.1 - - [23/Sep/2026 21:49:22] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-23 21:49:23,381 [INFO] 127.0.0.1 - - [23/Sep/2026 21:49:23] "GET /classement HTTP/1.1" 200 -
+2026-09-23 21:49:23,417 [INFO] 127.0.0.1 - - [23/Sep/2026 21:49:23] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-23 21:49:33,151 [INFO] 127.0.0.1 - - [23/Sep/2026 21:49:33] "GET /admin HTTP/1.1" 200 -
+2026-09-23 21:49:33,188 [INFO] 127.0.0.1 - - [23/Sep/2026 21:49:33] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-23 21:49:40,427 [INFO] 127.0.0.1 - - [23/Sep/2026 21:49:40] "GET /classement HTTP/1.1" 200 -
+2026-09-23 21:49:40,470 [INFO] 127.0.0.1 - - [23/Sep/2026 21:49:40] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-23 21:49:41,113 [INFO] 127.0.0.1 - - [23/Sep/2026 21:49:41] "GET / HTTP/1.1" 200 -
+2026-09-23 21:49:41,154 [INFO] 127.0.0.1 - - [23/Sep/2026 21:49:41] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-23 21:49:51,166 [INFO] 127.0.0.1 - - [23/Sep/2026 21:49:51] "GET /enigme/2 HTTP/1.1" 200 -
+2026-09-23 21:49:51,205 [INFO] 127.0.0.1 - - [23/Sep/2026 21:49:51] "GET /static/css/style.css HTTP/1.1" 304 -

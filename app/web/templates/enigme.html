@@ -4,28 +4,35 @@
 
 {% block content %}
 <div class="enigme-page">
-    <a href="{{ url_for('web_ui.home') }}" class="back-link">&larr; Retour aux énigmes</a>
+    <aside class="schema_sql">
+        <a href="{{ url_for('web_ui.home') }}" class="back-link">&larr; Retour aux énigmes</a>
+        <h3>Schéma SQL</h3>
+        <p class="eyebrow">Voici le schéma de la base de données que vous pouvez interroger pour résoudre l'énigme.</p>
+        <iframe width="1120" height="630" src='https://dbdiagram.io/e/6aac73d1b73118d200b3e279/6aac7658b73118d200b3f3a7'> </iframe>
+    </aside>
 
-    <section class="enigme-header">
-        <div>
-            <p class="eyebrow">Dossier en cours</p>
-            <h2>{{ enigme.title }}</h2>
-        </div>
-        {% set level = enigme.difficulty %}
-        {% if level == "facile" %}
-            <span class="level level-1">Les yeux fermés</span>
-        {% elif level == "moyen" %}
-            <span class="level level-2">Intermédiaire</span>
-        {% elif level == "difficile" %}
-            <span class="level level-3">Difficile</span>
-        {% else %}
-            <span class="level level-4">King</span>
-        {% endif %}
-    </section>
+    <div class="enigme-content">
+        
+        <section class="enigme-header">
+            <div>
+                <p class="eyebrow">Dossier en cours</p>
+                <h2>{{ enigme.title }}</h2>
+            </div>
+            {% set level = enigme.difficulty %}
+            {% if level == "facile" %}
+                <span class="level level-1">Les yeux fermés</span>
+            {% elif level == "moyen" %}
+                <span class="level level-2">Intermédiaire</span>
+            {% elif level == "difficile" %}
+                <span class="level level-3">Difficile</span>
+            {% else %}
+                <span class="level level-4">King</span>
+            {% endif %}
+        </section>
 
-    <p class="enigme-description">{{ enigme.question }}</p>
+        <p class="enigme-description">{{ enigme.question }}</p>
 
-    <section class="enigme-panel">
+        <section class="enigme-panel">
         <div class="panel-heading">
             <div>
                 <h3>Obtenir un indice</h3>
@@ -41,9 +48,9 @@
         {% else %}
             <p class="feedback" aria-live="polite">Votre indice est : {{ indice }}</p>
         {% endif %}
-    </section>
+        </section>
 
-    <section class="enigme-panel">
+        <section class="enigme-panel">
         <div class="panel-heading">
             <div>
                 <h3>Interrogez la base</h3>
@@ -57,14 +64,14 @@
         </div>
         <form action="{{ url_for('web_ui.submit_query', id_enigme=enigme.num) }}" method="POST" class="action-form">
             <label for="query">Requête</label>
-            <div class="form-row">
-                <input type="text" id="query" name="query" placeholder="SELECT * FROM..." required autocomplete="off">
+            <div class="form-row query-form-row">
+                <textarea type="textbox" id="query" name="query" placeholder="SELECT * FROM..." required autocomplete="off"></textarea>
                 <button type="submit">Lancer la requête</button>
             </div>
         </form>
-    </section>
+        </section>
 
-    <section class="enigme-panel">
+        <section class="enigme-panel">
         <div class="panel-heading">
             <div>
                 <h3>Votre réponse finale</h3>
@@ -84,7 +91,11 @@
                 <button type="submit">Valider</button>
             </div>
         </form>
-    </section>
+        </section>
+    </div>
+
+    
+
 </div>
 
 {% endblock %}

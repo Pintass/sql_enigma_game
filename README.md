@@ -7,3 +7,11 @@ Disponible ici : https://docs.google.com/document/d/1S1596yIbX7Pp6zKnbAgz4Srzf55
 1. Installez uv, ici : https://docs.astral.sh/uv/getting-started/installation/#__tabbed_1_2 
 2. uv sync
 3. uv run flask --app app.web.routes_auth:create_app run --debug --port 5001
+
+
+Points par énigmes
+link tentatives
+titres et descriptions qui arrivent côté db
+link sandbox
+faire les tests
+panel création d'équipes

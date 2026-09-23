@@ -19,6 +19,19 @@
         </div>
     </header>
 
+    {% if session.get('user') %}
+    <nav class="site-navbar" aria-label="Navigation principale">
+        <div class="navbar-container">
+            <ul>
+                <li><a class="{% if request.endpoint == 'web_ui.home' %}is-active{% endif %}" href="{{ url_for('web_ui.home') }}">Accueil</a></li>
+                {% if session.get('role') == 'admin' %}
+                <li><a class="{% if request.endpoint == 'web_ui.ranking_table' %}is-active{% endif %}" href="{{ url_for('web_ui.ranking_table') }}">Classement</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+    {% endif %}
+
     <main class="content">
         {% block content %}{% endblock %}
     </main>

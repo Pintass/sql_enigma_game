@@ -10,6 +10,14 @@
         <p class="intro">Chaque énigme possède son niveau de difficulté et plus ou moins de points selon ce niveau. Alors choisissez bien !</p>
     </section>
 
+    <section class="user_info">
+        <div class="user-info">
+            <h3>{{ user_info.player_id }}</h3>
+            <p>Total Score: {{ user_info.total_score }}</p>
+            <span>Enigmes résolues: {{ user_info.puzzles | length }}</span>
+        </div>
+    </section>
+
     <section class="enigme-list">
         {% for enigme in enigmes %}
         <article class="enigme-card">
@@ -27,7 +35,7 @@
                 {% endif %}
             </div>
             <p>{{ enigme.text }}</p>
-            <a href="#" class="link-button">Ouvrir l’enquête</a>
+            <a href="{{ url_for('web_ui.enigme', id_enigme=enigme.id) }}" class="link-button">Ouvrir l’enquête</a>
         </article>
         {% endfor %}
     </section>

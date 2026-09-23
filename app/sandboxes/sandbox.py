@@ -52,6 +52,7 @@ def validate_query(query: str) -> str:
 
 def execute_sandbox_query(engine_user : Engine, engine_supervisor : Engine, query, user, timeout_seconds = 5.0, max_rows = 50, table_rq = "utilisation"):
     """Exécute une requête SQL en lecture seule sur MySQL via SQLAlchemy."""
+<<<<<<< HEAD
     log_stmt = text(
         f"INSERT INTO {table_rq} (gr, rq) VALUES (:group_name, :query_text)"
     )
@@ -60,6 +61,11 @@ def execute_sandbox_query(engine_user : Engine, engine_supervisor : Engine, quer
             log_stmt,
             {"group_name": user, "query_text": query},
         )
+=======
+    stmt = insert(table_rq).values(gr=user, rq=query)
+    with engine_supervisor.connect() as conn:
+        conn.execute(stmt)
+>>>>>>> 918afc11a3569235b863616c4e4dd7b05c161e7c
 
     clean_sql = validate_query(query)
     timeout_ms = int(timeout_seconds * 1000)

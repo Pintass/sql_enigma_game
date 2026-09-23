@@ -37,7 +37,7 @@ def compare_answer(user_input, expected_answer):
     try:
         num_user = float(user_str.replace(",", "."))
         num_exp = float(expected_str.replace(",", "."))
-        if abs(num_user - num_exp) < 1e-6: # 1e-6 et pas 0 pour eviter le cas 0.1 + 0.2 != 3 
+        if abs(num_user - num_exp) < 1e-6: # 1e-6 et pas 0 pour eviter le cas 0.1 + 0.2 != 0.3 
             return ComparisonResult(is_correct=True, message="Bonne réponse.")
     except ValueError:
         pass

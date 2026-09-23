@@ -72,6 +72,29 @@ header h1 {
     background: #f7f9fa;
 }
 
+.logout-nav-form {
+    margin: 0;
+}
+
+.site-navbar button.logout-link {
+    display: block;
+    padding: 0.85rem 1rem;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    background: transparent;
+    color: #704747;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.site-navbar button.logout-link:hover,
+.site-navbar button.logout-link:focus-visible {
+    color: #5f3434;
+    border-bottom-color: #c58b8b;
+    background: #f7f9fa;
+}
+
 @media (max-width: 520px) {
     .navbar-container {
         padding: 0 0.75rem;
@@ -82,6 +105,10 @@ header h1 {
     }
 
     .site-navbar a {
+        padding: 0.85rem 0.75rem;
+    }
+
+    .site-navbar button.logout-link {
         padding: 0.85rem 0.75rem;
     }
 }
@@ -158,6 +185,15 @@ button {
     background: #111;
     color: white;
     cursor: pointer;
+}
+
+.btn-logout {
+    background: #241717;
+    border-color: #4a2929;
+}
+
+.btn-logout:hover {
+    background: #321d1d;
 }
 
 .flash-wrapper {
@@ -477,6 +513,119 @@ button {
     justify-content: center;
     gap: 1rem;
     flex-wrap: wrap;
+}
+
+.admin-page {
+    max-width: 900px;
+}
+
+.admin-section {
+    display: grid;
+    gap: 1rem;
+    padding: 1.25rem;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(17, 17, 17, 0.04);
+}
+
+.admin-section h3 {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+.admin-team-list {
+    display: grid;
+    gap: 0;
+    max-height: 22rem;
+    min-width: 0;
+    padding-right: 0.5rem;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+}
+
+.admin-team-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+    padding: 0.75rem 0;
+    border-top: 1px solid #eee;
+}
+
+.admin-team-name {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    font-weight: 700;
+}
+
+.admin-team-form.action-form {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.admin-score-form.action-form {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    white-space: nowrap;
+}
+
+.admin-score-form label {
+    color: #666;
+    font-size: 0.85rem;
+}
+
+.admin-score-form input {
+    width: 5rem;
+}
+
+.admin-team-form button {
+    padding: 0.65rem 0.8rem;
+    font-size: 0.85rem;
+}
+
+.admin-create-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem 0.75rem;
+    align-items: center;
+}
+
+.admin-create-fields input {
+    min-width: 0;
+}
+
+.admin-create-fields button {
+    grid-column: 1 / -1;
+    justify-self: end;
+}
+
+@media (max-width: 600px) {
+    .admin-team-item {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .admin-team-form {
+        grid-column: 2;
+    }
+
+    .admin-score-form {
+        grid-column: 1 / -1;
+        justify-content: flex-end;
+    }
+
+    .admin-create-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-create-fields button {
+        grid-column: auto;
+        justify-self: stretch;
+    }
 }
 
 .enigme-page {

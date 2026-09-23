@@ -21,7 +21,7 @@ def enigme(id_enigme):
         (puzzle for puzzle in player_dashboard["puzzles"] if str(puzzle["num"]) == id_enigme),
         {},
     )
-    answer_feedback = session.pop("answer_feedback", "")
+    answer_feedback = session.pop("answer_feedback", {})
 
     return render_template(
         "enigme.html",
@@ -47,8 +47,12 @@ def submit_answer(id_enigme):
     attempts[id_enigme] = attempts.get(id_enigme, 0) + 1
     session["attempts"] = attempts
 
-    #Demander au core la réponse, qui sera donnée dans answer_feedback
-    session["answer_feedback"] = "Réponse enregistrée mais eronnée. Votre enquête continue !"
+    answer_map = core.submit_puzzle_answer(
+        player_id=session["user"],
+        puzzle_id=f"question_{id_enigme}",
+        user_answer=request.form.get("answer", "").strip(),
+    )
+    session["answer_feedback"] = answer_map
     return redirect(url_for("web_ui.enigme", id_enigme=id_enigme))
 
 

@@ -10,8 +10,9 @@ Disponible ici : https://docs.google.com/document/d/1S1596yIbX7Pp6zKnbAgz4Srzf55
 
 
 Points par énigmes
-link tentatives
 titres et descriptions qui arrivent côté db
-link sandbox
 faire les tests
 panel création d'équipes
+faire en sorte de garder et lire les nombres de tentatives malgré une déconnexion !
+mode css IUT vs Répo public
+Couronne dans le classement pour ceux qui réussissent l'énigme King

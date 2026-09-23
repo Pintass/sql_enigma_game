@@ -113,10 +113,18 @@
             </div>
             <span class="counter">Tentatives : <strong>{{ attempts }}</strong></span>
         </div>
-        {% if answer_feedback != "Bonne réponse !" %}
-            <p class="feedback" aria-live="polite" style="color: #8a1f1f;">{{ answer_feedback }}</p>
-        {% else %}
-            <p class="feedback" aria-live="polite">{{ answer_feedback }}</p>
+        {% if answer_feedback %}
+            <div class="answer-feedback {% if answer_feedback.is_correct %}answer-success{% else %}answer-error{% endif %}" aria-live="polite">
+                <p class="feedback">{{ answer_feedback.message }}</p>
+                {% if answer_feedback.success %}
+                    {% if answer_feedback.is_correct %}
+                        <p>Points obtenus : <strong>{{ answer_feedback.points_awarded }}</strong></p>
+                    {% else %}
+                        <p>Points potentiels restants : <strong>{{ answer_feedback.potential_points }}</strong></p>
+                    {% endif %}
+                    <p>Erreurs : <strong>{{ answer_feedback.errors_count }}</strong>{% if answer_feedback.is_locked %} · Énigme verrouillée{% endif %}</p>
+                {% endif %}
+            </div>
         {% endif %}
         <form action="{{ url_for('web_ui.submit_answer', id_enigme=enigme.num) }}" method="POST" class="action-form">
             <label for="answer">Réponse</label>

@@ -738,6 +738,33 @@ button {
     color: #1d6f3e;
 }
 
+.answer-feedback {
+    display: grid;
+    gap: 0.3rem;
+    padding: 0.8rem;
+    border-left: 3px solid;
+}
+
+.answer-feedback p {
+    margin: 0;
+}
+
+.answer-success {
+    background: #f1fff5;
+    border-color: #1d6f3e;
+    color: #1d6f3e;
+}
+
+.answer-error {
+    background: #fff1f1;
+    border-color: #8a1f1f;
+    color: #8a1f1f;
+}
+
+.answer-error .feedback {
+    color: #8a1f1f;
+}
+
 .query-result {
     margin: 0;
     padding: 0.8rem;

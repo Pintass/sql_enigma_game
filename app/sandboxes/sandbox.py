@@ -50,9 +50,9 @@ def validate_query(query: str) -> str:
     return statement
 
 
-def execute_sandbox_query(engine_user : Engine, engine_supervisor : Engine, query, user, timeout_seconds = 5.0, max_rows = 50, table_log = ""):
+def execute_sandbox_query(engine_user : Engine, engine_supervisor : Engine, query, user, timeout_seconds = 5.0, max_rows = 50, table_rq = "utilisation"):
     """Exécute une requête SQL en lecture seule sur MySQL via SQLAlchemy."""
-    stmt = insert(table_log).values(gr=user, rq=query)
+    stmt = insert(table_rq).values(gr=user, rq=query)
     with engine_supervisor.connect() as conn:
         conn.execute(stmt)
 

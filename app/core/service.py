@@ -1,17 +1,20 @@
 from pathlib import Path
 
 from comparator import compare_answer
-from sandbox import SandboxSecurityError, SandboxTimeoutError, execute_sandbox_query
 from score_enigma import MAX_ERRORS, can_attempt, evaluate_answer
 from score_game import load_game_data, mark_hint_as_used, record_puzzle_submission
-from sqlalchemy import create_engine, text
+from sqlalchemy import text
+
+from ..data.bdd_connexion import get_participant_engine, get_superviseur_engine
+from ..sandboxes.sandbox import (
+    SandboxSecurityError,
+    SandboxTimeoutError,
+    execute_sandbox_query,
+)
 
 JSON_SCORES_PATH = Path("game_session.json")
-DB_ENGINE = create_engine(
-    "...", # adresse de la base à renseigner
-    pool_pre_ping=True)
-DB_SUPERVISOR = create_engine("...", pool_pre_ping=True)
-
+DB_ENGINE = get_participant_engine()
+DB_SUPERVISOR = get_superviseur_engine()
 
 def load_puzzles():
     """Charge toutes les énigmes depuis la table."""

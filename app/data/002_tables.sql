@@ -24,7 +24,7 @@ COMMENT = 'Table des enquêteurs du commissariat, les enquêteurs agissent et di
 
 CREATE TABLE affaires (
     num_aff INT AUTO_INCREMENT PRIMARY KEY,
-    date_ouverture DATE DEFAULT NOW(),
+    date_ouverture DATE DEFAULT CURRENT_DATE(),
     date_cloture DATE DEFAULT NULL,
     lieu_infraction VARCHAR(100),
     priorite ENUM('HAUTE', 'MOYENNE', 'BASSE') NOT NULL,

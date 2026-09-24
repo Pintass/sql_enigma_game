@@ -9,45 +9,40 @@ JSON_SCORES_PATH = Path("game_session.json")
 LOCK_PATH = Path(JSON_SCORES_PATH).with_suffix(".lock")
 lock = FileLock(LOCK_PATH, timeout=3.0)
 
-def init_game_session(file_path: Path | str, player_ids: list[str], puzzle_ids: list[str]):
-    """Crée et initialise le fichier JSON si celui-ci n'existe pas encore."""
+def sync_game_session(file_path, db_player_ids, puzzle_ids):
+    """Ajoute les nouveaux joueurs dans le JSON sans écraser ceux déjà présents (s'il y en a)."""
     path = Path(file_path)
-    
+
     with lock:
-        # Si le fichier existe déjà et contient des données, on ne l'écrase pas
-        if path.exists():
-            try:
-                with open(path, "r", encoding="utf-8") as f:
-                    data = json.load(f)
-                    if data.get("players"):
-                        return data
-            except (json.JSONDecodeError, OSError):
-                pass
+        data = load_game_data(path)
+        players = data.setdefault("players", {})
+        has_changed = False
 
-        players_structure = {}
-        for player_id in player_ids:
-            puzzles_dict = {}
-            for p_id in puzzle_ids:
-                puzzles_dict[p_id] = {
-                    "difficulty": None,
-                    "solved": False,
-                    "errors_count": 0,
-                    "points_awarded": 0,
-                    "hint_used": False,
+        for player_id in db_player_ids:
+            if player_id not in players:
+                players[player_id] = {
+                    "total_score": 0,
+                    "hardcore_resolved": False,
+                    "puzzles": {},
                 }
-            
-            players_structure[player_id] = {
-                "total_score": 0,
-                "puzzles": puzzles_dict,
-            }
+                has_changed = True
 
-        initial_data = {
-            "game_id": path.stem,
-            "players": players_structure,
-        }
+            player_puzzles = players[player_id].setdefault("puzzles", {})
+            for p_id in puzzle_ids:
+                if p_id not in player_puzzles:
+                    player_puzzles[p_id] = {
+                        "difficulty": None,
+                        "solved": False,
+                        "errors_count": 0,
+                        "points_awarded": 0,
+                        "hint_used": False,
+                    }
+                    has_changed = True
 
-        save_game_data(path, initial_data)
-        return initial_data
+        if has_changed or not path.exists():
+            save_game_data(path, data)
+
+        return data
     
 def load_game_data(file_path):
     """Charge le fichier JSON d'une partie ou l'initialise."""
@@ -96,7 +91,7 @@ def record_puzzle_submission(
         with lock:
             data = load_game_data(file_path)
             players = data.setdefault("players", {})
-            player = players.setdefault(player_id, {"total_score": 0, "puzzles": {}})
+            player = players.setdefault(player_id, {"total_score": 0, "hardcore_resolved": False, "puzzles": {}})
 
             player["puzzles"][puzzle_id] = {
                 "difficulty": difficulty,
@@ -125,7 +120,7 @@ def mark_hint_as_used(
         with lock:
             data = load_game_data(file_path)
             players = data.setdefault("players", {})
-            player = players.setdefault(player_id, {"total_score": 0, "puzzles": {}})
+            player = players.setdefault(player_id, {"total_score": 0, "hardcore_resolved": False, "puzzles": {}})
 
             puzzle_entry = player["puzzles"].setdefault(
                 puzzle_id,
@@ -143,3 +138,17 @@ def mark_hint_as_used(
             return data
     except Timeout:
         raise RuntimeError("Impossible de débloquer l'indice : ressource occupée.")
+
+def set_hardcore_resolved(file_path, player_id, resolved=True):
+    """Met à jour le statut hardcore d'un joueur dans le fichier JSON."""
+    try:
+        with lock:
+            data = load_game_data(file_path)
+            players = data.setdefault("players", {})
+            player = players.setdefault(player_id, {"total_score": 0, "puzzles": {}})
+
+            player["hardcore_resolved"] = resolved
+            save_game_data(file_path, data)
+            return data
+    except Timeout:
+        raise RuntimeError("Impossible de mettre à jour le statut hardcore : ressource occupée.")

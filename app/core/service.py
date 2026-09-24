@@ -7,10 +7,11 @@ from data import bdd_connexion
 from sandboxes import sandbox
 from score_enigma import MAX_ERRORS, can_attempt, evaluate_answer
 from score_game import (
-    init_game_session,
     load_game_data,
     mark_hint_as_used,
     record_puzzle_submission,
+    set_hardcore_resolved,
+    sync_game_session,
 )
 from sqlalchemy import text
 
@@ -46,7 +47,7 @@ def load_puzzles():
 def get_player_dashboard(player_id):
     """Prépare les données pour afficher le dashboard du joueur."""
     puzzles = load_puzzles()
-    game_state = load_game_data(JSON_SCORES_PATH)
+    game_state = ensure_game_session_loaded()
     player_data = game_state.get("players", {}).get(player_id, {})
     player_puzzles = player_data.get("puzzles", {})
 
@@ -73,6 +74,7 @@ def get_player_dashboard(player_id):
     return {
         "player_id": player_id,
         "total_score": player_data.get("total_score", 0),
+        "hardcore_resolved": player_data.get("hardcore_resolved", False),
         "puzzles": catalog,
     }
 
@@ -109,6 +111,7 @@ def get_all_player_dashboard():
         all_player_dashboard.append({
             "player_id": player_id,
             "total_score": player_data.get("total_score", 0),
+            "hardcore_resolved": player_data.get("hardcore_resolved", False),
             "puzzles": catalog,
         })
 
@@ -223,5 +226,40 @@ def ensure_game_session_loaded():
     if not JSON_SCORES_PATH.exists():
         player_ids = load_all_player_ids()
         puzzle_ids = list(load_puzzles().keys())
-        return init_game_session(JSON_SCORES_PATH, player_ids, puzzle_ids)
+        return sync_game_session(JSON_SCORES_PATH, player_ids, puzzle_ids)
     return load_game_data(JSON_SCORES_PATH)
+
+def create_player_account(player_id, player_password, player_status = 'ACTIF', player_type = 'PARTICIPANT'):
+    """Crée un compte dans la BD et met à jour le JSON"""
+    stmt = text("INSERT INTO groupes (nom, mdp, statut, type) VALUES (:name, :password, :status, :type)")
+    with DB_SUPERVISOR.begin() as conn:
+        conn.execute(
+            stmt, 
+            {"name": player_id, "password": player_password, "status": player_status, "type": player_type},
+            )
+        conn.close()
+    
+    return f"Compte du joueur {player_id} créé avec succès !"
+
+def remove_player_account(player_id):
+    """Passe le statut d'un compte à supprimer en 'INACTIF'."""
+    stmt = text("UPDATE groupes SET statut = :status WHERE nom = :player_name")
+    with DB_SUPERVISOR.begin() as conn:
+        conn.execute(
+            stmt, {"status": 'INACTIF', "player_name": player_id}
+        )
+        conn.close()
+
+    return f"Compte du joueur {player_id} désactivé."
+
+def mark_hardcore_as_resolved(player_id):
+    """Indique que le joueur a réussi l'énigme de niveau hardcore."""
+    ensure_game_session_loaded()
+    
+    updated_data = set_hardcore_resolved(JSON_SCORES_PATH, player_id, resolved=True)
+    
+    return {
+        "success": True,
+        "player_id": player_id,
+        "hardcore_resolved": updated_data["players"][player_id].get("hardcore_resolved", True),
+    }

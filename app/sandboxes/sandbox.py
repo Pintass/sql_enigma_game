@@ -60,6 +60,7 @@ def execute_sandbox_query(engine_user : Engine, engine_supervisor : Engine, quer
             log_stmt,
             {"group_name": user, "query_text": query},
         )
+        conn.close()
 
     clean_sql = validate_query(query)
     timeout_ms = int(timeout_seconds * 1000)

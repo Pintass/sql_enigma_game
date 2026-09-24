@@ -15,18 +15,16 @@ services:
       DB_SUPERVISOR_PASSWORD: ${DB_SUPERVISOR_PASSWORD}
       WEB_SECRET_KEY: ${WEB_SECRET_KEY}
     depends_on:
-      mysql:
+      mariadb:
         condition: service_healthy
 
-  mysql:
-    image: mysql:8.4
+  mariadb:
+    image: mariadb:11.4
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
       MYSQL_DATABASE: ${DB_NAME}
-    ports:
-      - "3306:3306"
     volumes:
-      - mysql_data:/var/lib/mysql
+      - mariadb_data:/var/lib/mysql
       - ./app/data/001_schema.sql:/docker-entrypoint-initdb.d/001_schema.sql:ro
       - ./app/data/002_tables.sql:/docker-entrypoint-initdb.d/002_tables.sql:ro
       - ./app/data/008_others.sql:/docker-entrypoint-initdb.d/003_others.sql:ro
@@ -34,10 +32,10 @@ services:
       - ./app/data/jeu de donnees/jeu_de_donnees_bruit.sql:/docker-entrypoint-initdb.d/005_bruit.sql:ro
       - ./app/data/009_requetes.sql:/docker-entrypoint-initdb.d/006_requetes.sql:ro
     healthcheck:
-      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p\"$${MYSQL_ROOT_PASSWORD}\""]
+      test: ["CMD-SHELL", "mariadb-admin ping -h localhost -uroot -p\"$${MYSQL_ROOT_PASSWORD}\""]
       interval: 5s
       timeout: 5s
       retries: 20
 
 volumes:
-  mysql_data:
+  mariadb_data:

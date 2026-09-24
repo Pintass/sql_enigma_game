@@ -24,7 +24,7 @@ def load_puzzles():
         FROM questions
         ORDER BY num ASC
     """)
-    with DB_ENGINE.connect() as conn:
+    with DB_SUPERVISOR.connect() as conn:
         result = conn.execute(query)
         for row in result:
             puzzle_id = f"question_{row.num}"

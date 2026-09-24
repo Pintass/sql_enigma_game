@@ -16,7 +16,14 @@
           "solved": false,
           "errors_count": 3,
           "points_awarded": 0,
-          "hint_used": false
+          "hint_used": true
+        },
+        "question_15": {
+          "difficulty": "difficile",
+          "solved": false,
+          "errors_count": 2,
+          "points_awarded": 0,
+          "hint_used": true
         }
       }
     }

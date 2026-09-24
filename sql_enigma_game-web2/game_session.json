@@ -1,0 +1,24 @@
+{
+  "game_id": "game_session",
+  "players": {
+    "admin_user": {
+      "total_score": 0,
+      "puzzles": {
+        "question_2": {
+          "difficulty": "facile",
+          "solved": false,
+          "errors_count": 2,
+          "points_awarded": 0,
+          "hint_used": true
+        },
+        "question_1": {
+          "difficulty": "facile",
+          "solved": false,
+          "errors_count": 3,
+          "points_awarded": 0,
+          "hint_used": false
+        }
+      }
+    }
+  }
+}

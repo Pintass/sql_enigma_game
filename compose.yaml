@@ -6,14 +6,14 @@ services:
     ports:
       - "5001:5001"
     environment:
-      DB_HOST: mysql
-      DB_PORT: 3306
-      DB_NAME: enigma_game
-      DB_PARTICIPANT_USER: participant
-      DB_PARTICIPANT_PASSWORD: 3708/B0*D73_7F7285143FE
-      DB_SUPERVISOR_USER: superviseur
-      DB_SUPERVISOR_PASSWORD: 2591C712F61C964+DF119/3
-      WEB_SECRET_KEY: change-this-secret-key
+      DB_HOST: ${DB_HOST}
+      DB_PORT: ${DB_PORT}
+      DB_NAME: ${DB_NAME}
+      DB_PARTICIPANT_USER: ${DB_PARTICIPANT_USER}
+      DB_PARTICIPANT_PASSWORD: ${DB_PARTICIPANT_PASSWORD}
+      DB_SUPERVISOR_USER: ${DB_SUPERVISOR_USER}
+      DB_SUPERVISOR_PASSWORD: ${DB_SUPERVISOR_PASSWORD}
+      WEB_SECRET_KEY: ${WEB_SECRET_KEY}
     depends_on:
       mysql:
         condition: service_healthy
@@ -21,8 +21,8 @@ services:
   mysql:
     image: mysql:8.4
     environment:
-      MYSQL_ROOT_PASSWORD: root-password
-      MYSQL_DATABASE: enigma_game
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${DB_NAME}
     ports:
       - "3306:3306"
     volumes:
@@ -34,11 +34,10 @@ services:
       - ./app/data/jeu de donnees/jeu_de_donnees_bruit.sql:/docker-entrypoint-initdb.d/005_bruit.sql:ro
       - ./app/data/009_requetes.sql:/docker-entrypoint-initdb.d/006_requetes.sql:ro
     healthcheck:
-      test: ["CMD-SHELL", "mysql -uroot -proot-password -N -e \"SELECT COUNT(*) > 0 FROM enigma_game.questions;\" 2>/dev/null | grep -q 1"]
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p\"$${MYSQL_ROOT_PASSWORD}\""]
       interval: 5s
       timeout: 5s
-      retries: 30
-      start_period: 10s
+      retries: 20
 
 volumes:
   mysql_data:

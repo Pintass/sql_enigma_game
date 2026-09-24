@@ -100,7 +100,9 @@ def record_puzzle_submission(
                 "points_awarded": score_result.points_awarded,
                 "hint_used": score_result.hint_used
             }
-
+            if is_solved and difficulty.lower() == "hardcore":
+                player["hardcore_resolved"] = True
+                
             # Recalcul du total pour le joueur concerné
             player["total_score"] = calculate_player_total(player["puzzles"])
 
@@ -138,17 +140,3 @@ def mark_hint_as_used(
             return data
     except Timeout:
         raise RuntimeError("Impossible de débloquer l'indice : ressource occupée.")
-
-def set_hardcore_resolved(file_path, player_id, resolved=True):
-    """Met à jour le statut hardcore d'un joueur dans le fichier JSON."""
-    try:
-        with lock:
-            data = load_game_data(file_path)
-            players = data.setdefault("players", {})
-            player = players.setdefault(player_id, {"total_score": 0, "puzzles": {}})
-
-            player["hardcore_resolved"] = resolved
-            save_game_data(file_path, data)
-            return data
-    except Timeout:
-        raise RuntimeError("Impossible de mettre à jour le statut hardcore : ressource occupée.")

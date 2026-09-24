@@ -10,7 +10,6 @@ from score_game import (
     load_game_data,
     mark_hint_as_used,
     record_puzzle_submission,
-    set_hardcore_resolved,
     sync_game_session,
 )
 from sqlalchemy import text
@@ -252,14 +251,9 @@ def remove_player_account(player_id):
 
     return f"Compte du joueur {player_id} désactivé."
 
-def mark_hardcore_as_resolved(player_id):
-    """Indique que le joueur a réussi l'énigme de niveau hardcore."""
-    ensure_game_session_loaded()
+def get_players_resolved_hardcore():
+    """Retourne une liste de tout les joueurs ayant résolu l'enigme hardcore."""
+    game_state = ensure_game_session_loaded()
+    players = game_state.get("players", {})
     
-    updated_data = set_hardcore_resolved(JSON_SCORES_PATH, player_id, resolved=True)
-    
-    return {
-        "success": True,
-        "player_id": player_id,
-        "hardcore_resolved": updated_data["players"][player_id].get("hardcore_resolved", True),
-    }
+    return [player_id for player_id, data in players.items() if data.get("hardcore_resolved") is True]

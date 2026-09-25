@@ -1,6 +1,6 @@
 import unittest
 
-from score_enigma import (
+from .score_enigma import (
     MAX_ERRORS,
     POINTS_BASE,
     Difficulty,

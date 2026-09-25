@@ -1,6 +1,6 @@
 import unittest
 
-from comparator import compare_answer, normalize_value
+from .comparator import compare_answer, normalize_value
 
 
 class TestComparator(unittest.TestCase):

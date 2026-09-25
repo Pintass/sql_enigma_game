@@ -25,7 +25,11 @@
             <div class="ranking-position" aria-label="{{ rank }}e place">{{ rank }}</div>
             <div class="ranking-team">
                 <h3>{{ user.player_id }}</h3>
-                <span>{{ user.puzzles | length }} énigmes résolues</span>
+                {% set puzzles_solved_count = 0 %}
+                {% for puzzle in user.puzzles %}
+                    {% set puzzles_solved_count = puzzles_solved_count + 1 %}
+                {% endfor %}
+                <span>{{ puzzles_solved_count }} énigmes résolues</span>
             </div>
             <strong class="ranking-score">{{ user.total_score }} <span>points</span></strong>
         </article>

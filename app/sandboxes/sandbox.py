@@ -2,7 +2,7 @@ import time
 from dataclasses import dataclass
 from typing import Any
 
-from sqlalchemy import Engine, insert, text
+from sqlalchemy import Engine, text
 from sqlalchemy.exc import OperationalError
 
 
@@ -52,22 +52,26 @@ def validate_query(query: str) -> str:
 
 def execute_sandbox_query(engine_user : Engine, engine_supervisor : Engine, query, user, timeout_seconds = 5.0, max_rows = 50, table_rq = "utilisation"):
     """Exécute une requête SQL en lecture seule sur MySQL via SQLAlchemy."""
-    stmt = insert(table_rq).values(gr=user, rq=query)
-    with engine_supervisor.connect() as conn:
-        conn.execute(stmt)
-
     clean_sql = validate_query(query)
-    timeout_ms = int(timeout_seconds * 1000)
+
+    log_stmt = text(
+        f"INSERT INTO {table_rq} (gr, rq) VALUES (:group_name, :query_text)"
+    )
+    with engine_supervisor.begin() as conn:
+        conn.execute(
+            log_stmt,
+            {"group_name": user, "query_text": clean_sql},
+        )
 
     start_time = time.perf_counter()
 
     with engine_user.connect() as conn:
         try:
             conn.execute(text("SET TRANSACTION READ ONLY"))
-            
-            # Note : la variable max_execution_time peut dépendre selon la version de MySQL
-            # La variable équivalente est max_statement_time = timeout_seconds (et non ms)
-            conn.execute(text(f"SET SESSION max_execution_time = {timeout_ms}"))
+
+            # MariaDB utilise max_statement_time, en secondes, contrairement à MySQL.
+            timeout_seconds = float(timeout_seconds)
+            conn.execute(text(f"SET SESSION max_statement_time = {timeout_seconds}"))
             
             cursor_result = conn.execute(text(clean_sql))
 

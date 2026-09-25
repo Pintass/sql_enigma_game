@@ -1,8 +1,8 @@
 from pathlib import Path
 
-from comparator import compare_answer
-from score_enigma import MAX_ERRORS, can_attempt, evaluate_answer
-from score_game import load_game_data, mark_hint_as_used, record_puzzle_submission
+from .comparator import compare_answer
+from .score_enigma import MAX_ERRORS, can_attempt, evaluate_answer
+from .score_game import load_game_data, mark_hint_as_used, record_puzzle_submission
 from sqlalchemy import text
 
 from ..data.bdd_connexion import get_participant_engine, get_superviseur_engine
@@ -24,7 +24,7 @@ def load_puzzles():
         FROM questions
         ORDER BY num ASC
     """)
-    with DB_ENGINE.connect() as conn:
+    with DB_SUPERVISOR.connect() as conn:
         result = conn.execute(query)
         for row in result:
             puzzle_id = f"question_{row.num}"
@@ -64,6 +64,7 @@ def get_player_dashboard(player_id):
             "errors_count": errors,
             "remaining_attempts": max(0, MAX_ERRORS - errors),
             "points_awarded": entry.get("points_awarded", 0),
+            "hint_used": entry.get("hint_used", False),
         })
 
     return {

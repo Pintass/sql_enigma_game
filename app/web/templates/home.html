@@ -23,19 +23,19 @@
         <article class="enigme-card">
             <div class="card-top">
                 <span class="tag">{{ enigme.title }}</span>
-                {% set level = enigme.level | int %}
-                {% if level == 1 %}
+                {% set level = enigme.difficulty %}
+                {% if level == "facile" %}
                     <span class="level level-1">Les yeux fermés</span>
-                {% elif level == 2 %}
+                {% elif level == "moyen" %}
                     <span class="level level-2">Intermédiaire</span>
-                {% elif level == 3 %}
+                {% elif level == "difficile" %}
                     <span class="level level-3">Difficile</span>
                 {% else %}
                     <span class="level level-4">King</span>
                 {% endif %}
             </div>
-            <p>{{ enigme.text }}</p>
-            <a href="{{ url_for('web_ui.enigme', id_enigme=enigme.id) }}" class="link-button">Ouvrir l’enquête</a>
+            <p>{{ enigme.question }}</p>
+            <a href="{{ url_for('web_ui.enigme', id_enigme=enigme.num) }}" class="link-button">Ouvrir l’enquête</a>
         </article>
         {% endfor %}
     </section>

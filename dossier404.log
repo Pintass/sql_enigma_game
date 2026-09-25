@@ -1218,3 +1218,67 @@
 2026-09-24 13:18:23,667 [INFO] 127.0.0.1 - - [24/Sep/2026 13:18:23] "POST /enigme/15/reponse HTTP/1.1" 302 -
 2026-09-24 13:18:23,727 [INFO] 127.0.0.1 - - [24/Sep/2026 13:18:23] "GET /enigme/15 HTTP/1.1" 200 -
 2026-09-24 13:18:23,738 [INFO] 127.0.0.1 - - [24/Sep/2026 13:18:23] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-25 11:42:57,970 [INFO] WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5001
+2026-09-25 11:42:57,970 [INFO] Press CTRL+C to quit
+2026-09-25 11:42:57,973 [INFO]  * Restarting with stat
+2026-09-25 11:42:58,772 [WARNING]  * Debugger is active!
+2026-09-25 11:42:58,775 [INFO]  * Debugger PIN: 115-923-250
+2026-09-25 11:43:19,770 [INFO] 127.0.0.1 - - [25/Sep/2026 11:43:19] "GET / HTTP/1.1" 302 -
+2026-09-25 11:44:16,544 [INFO] 127.0.0.1 - - [25/Sep/2026 11:44:16] "GET /login HTTP/1.1" 200 -
+2026-09-25 11:44:16,585 [INFO] 127.0.0.1 - - [25/Sep/2026 11:44:16] "GET /static/css/style.css HTTP/1.1" 200 -
+2026-09-25 11:44:16,596 [INFO] 127.0.0.1 - - [25/Sep/2026 11:44:16] "GET /favicon.ico HTTP/1.1" 404 -
+2026-09-25 11:44:32,703 [INFO] 127.0.0.1 - - [25/Sep/2026 11:44:32] "POST /login HTTP/1.1" 302 -
+2026-09-25 11:44:32,719 [INFO] 127.0.0.1 - - [25/Sep/2026 11:44:32] "GET / HTTP/1.1" 200 -
+2026-09-25 11:44:32,727 [INFO] 127.0.0.1 - - [25/Sep/2026 11:44:32] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-25 11:44:45,190 [INFO] 127.0.0.1 - - [25/Sep/2026 11:44:45] "GET /classement HTTP/1.1" 500 -
+2026-09-25 11:44:45,198 [INFO] 127.0.0.1 - - [25/Sep/2026 11:44:45] "GET /classement?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 200 -
+2026-09-25 11:44:45,201 [INFO] 127.0.0.1 - - [25/Sep/2026 11:44:45] "GET /classement?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 200 -
+2026-09-25 11:44:45,206 [INFO] 127.0.0.1 - - [25/Sep/2026 11:44:45] "GET /classement?__debugger__=yes&cmd=resource&f=console.png&s=2XWYKw2QBLb9izhhZwv2 HTTP/1.1" 200 -
+2026-09-25 11:44:45,227 [INFO] 127.0.0.1 - - [25/Sep/2026 11:44:45] "GET /classement?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1" 200 -
+2026-09-25 11:47:04,481 [INFO] 127.0.0.1 - - [25/Sep/2026 11:47:04] "GET /classement HTTP/1.1" 500 -
+2026-09-25 11:47:04,488 [INFO] 127.0.0.1 - - [25/Sep/2026 11:47:04] "GET /classement?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 304 -
+2026-09-25 11:47:04,490 [INFO] 127.0.0.1 - - [25/Sep/2026 11:47:04] "GET /classement?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 304 -
+2026-09-25 11:47:04,497 [INFO] 127.0.0.1 - - [25/Sep/2026 11:47:04] "GET /classement?__debugger__=yes&cmd=resource&f=console.png&s=2XWYKw2QBLb9izhhZwv2 HTTP/1.1" 304 -
+2026-09-25 11:47:04,502 [INFO] 127.0.0.1 - - [25/Sep/2026 11:47:04] "GET /classement?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1" 304 -
+2026-09-25 11:47:05,033 [INFO] 127.0.0.1 - - [25/Sep/2026 11:47:05] "GET /classement HTTP/1.1" 500 -
+2026-09-25 11:47:05,039 [INFO] 127.0.0.1 - - [25/Sep/2026 11:47:05] "GET /classement?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 304 -
+2026-09-25 11:47:05,041 [INFO] 127.0.0.1 - - [25/Sep/2026 11:47:05] "GET /classement?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 304 -
+2026-09-25 11:47:05,050 [INFO] 127.0.0.1 - - [25/Sep/2026 11:47:05] "GET /classement?__debugger__=yes&cmd=resource&f=console.png&s=2XWYKw2QBLb9izhhZwv2 HTTP/1.1" 304 -
+2026-09-25 11:47:05,055 [INFO] 127.0.0.1 - - [25/Sep/2026 11:47:05] "GET /classement?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1" 304 -
+2026-09-25 11:47:05,126 [INFO] 127.0.0.1 - - [25/Sep/2026 11:47:05] "GET /classement HTTP/1.1" 500 -
+2026-09-25 11:47:05,130 [INFO] 127.0.0.1 - - [25/Sep/2026 11:47:05] "GET /classement?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 304 -
+2026-09-25 11:47:05,132 [INFO] 127.0.0.1 - - [25/Sep/2026 11:47:05] "GET /classement?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 304 -
+2026-09-25 11:47:05,136 [INFO] 127.0.0.1 - - [25/Sep/2026 11:47:05] "GET /classement?__debugger__=yes&cmd=resource&f=console.png&s=2XWYKw2QBLb9izhhZwv2 HTTP/1.1" 304 -
+2026-09-25 11:47:05,140 [INFO] 127.0.0.1 - - [25/Sep/2026 11:47:05] "GET /classement?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1" 304 -
+2026-09-25 11:47:05,285 [INFO] 127.0.0.1 - - [25/Sep/2026 11:47:05] "GET /classement HTTP/1.1" 500 -
+2026-09-25 11:47:05,291 [INFO] 127.0.0.1 - - [25/Sep/2026 11:47:05] "GET /classement?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 304 -
+2026-09-25 11:47:05,293 [INFO] 127.0.0.1 - - [25/Sep/2026 11:47:05] "GET /classement?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 304 -
+2026-09-25 11:47:05,299 [INFO] 127.0.0.1 - - [25/Sep/2026 11:47:05] "GET /classement?__debugger__=yes&cmd=resource&f=console.png&s=2XWYKw2QBLb9izhhZwv2 HTTP/1.1" 304 -
+2026-09-25 11:47:05,304 [INFO] 127.0.0.1 - - [25/Sep/2026 11:47:05] "GET /classement?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1" 304 -
+2026-09-25 11:47:05,383 [INFO] 127.0.0.1 - - [25/Sep/2026 11:47:05] "GET /classement HTTP/1.1" 500 -
+2026-09-25 11:47:05,391 [INFO] 127.0.0.1 - - [25/Sep/2026 11:47:05] "GET /classement?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 304 -
+2026-09-25 11:47:05,394 [INFO] 127.0.0.1 - - [25/Sep/2026 11:47:05] "GET /classement?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 304 -
+2026-09-25 11:47:05,399 [INFO] 127.0.0.1 - - [25/Sep/2026 11:47:05] "GET /classement?__debugger__=yes&cmd=resource&f=console.png&s=2XWYKw2QBLb9izhhZwv2 HTTP/1.1" 304 -
+2026-09-25 11:47:05,407 [INFO] 127.0.0.1 - - [25/Sep/2026 11:47:05] "GET /classement?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1" 304 -
+2026-09-25 11:47:05,477 [INFO] 127.0.0.1 - - [25/Sep/2026 11:47:05] "GET /classement HTTP/1.1" 500 -
+2026-09-25 11:47:05,482 [INFO] 127.0.0.1 - - [25/Sep/2026 11:47:05] "GET /classement?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 304 -
+2026-09-25 11:47:05,484 [INFO] 127.0.0.1 - - [25/Sep/2026 11:47:05] "GET /classement?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 304 -
+2026-09-25 11:47:05,488 [INFO] 127.0.0.1 - - [25/Sep/2026 11:47:05] "GET /classement?__debugger__=yes&cmd=resource&f=console.png&s=2XWYKw2QBLb9izhhZwv2 HTTP/1.1" 304 -
+2026-09-25 11:47:05,494 [INFO] 127.0.0.1 - - [25/Sep/2026 11:47:05] "GET /classement?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1" 304 -
+2026-09-25 11:48:41,492 [INFO] 127.0.0.1 - - [25/Sep/2026 11:48:41] "GET /classement HTTP/1.1" 500 -
+2026-09-25 11:48:41,502 [INFO] 127.0.0.1 - - [25/Sep/2026 11:48:41] "GET /classement?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 304 -
+2026-09-25 11:48:41,505 [INFO] 127.0.0.1 - - [25/Sep/2026 11:48:41] "GET /classement?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 304 -
+2026-09-25 11:48:41,509 [INFO] 127.0.0.1 - - [25/Sep/2026 11:48:41] "GET /classement?__debugger__=yes&cmd=resource&f=console.png&s=2XWYKw2QBLb9izhhZwv2 HTTP/1.1" 304 -
+2026-09-25 11:48:41,519 [INFO] 127.0.0.1 - - [25/Sep/2026 11:48:41] "GET /classement?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1" 304 -
+2026-09-25 11:50:25,151 [INFO] 127.0.0.1 - - [25/Sep/2026 11:50:25] "GET /classement HTTP/1.1" 500 -
+2026-09-25 11:50:25,158 [INFO] 127.0.0.1 - - [25/Sep/2026 11:50:25] "GET /classement?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 304 -
+2026-09-25 11:50:25,160 [INFO] 127.0.0.1 - - [25/Sep/2026 11:50:25] "GET /classement?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 304 -
+2026-09-25 11:50:25,163 [INFO] 127.0.0.1 - - [25/Sep/2026 11:50:25] "GET /classement?__debugger__=yes&cmd=resource&f=console.png&s=2XWYKw2QBLb9izhhZwv2 HTTP/1.1" 304 -
+2026-09-25 11:50:25,169 [INFO] 127.0.0.1 - - [25/Sep/2026 11:50:25] "GET /classement?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1" 304 -
+2026-09-25 11:51:29,233 [INFO] 127.0.0.1 - - [25/Sep/2026 11:51:29] "GET /classement HTTP/1.1" 500 -
+2026-09-25 11:51:29,239 [INFO] 127.0.0.1 - - [25/Sep/2026 11:51:29] "GET /classement?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 304 -
+2026-09-25 11:51:29,241 [INFO] 127.0.0.1 - - [25/Sep/2026 11:51:29] "GET /classement?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 304 -
+2026-09-25 11:51:29,244 [INFO] 127.0.0.1 - - [25/Sep/2026 11:51:29] "GET /classement?__debugger__=yes&cmd=resource&f=console.png&s=2XWYKw2QBLb9izhhZwv2 HTTP/1.1" 304 -
+2026-09-25 11:52:12,530 [INFO] 127.0.0.1 - - [25/Sep/2026 11:52:12] "GET /classement HTTP/1.1" 200 -
+2026-09-25 11:52:12,536 [INFO] 127.0.0.1 - - [25/Sep/2026 11:52:12] "GET /static/css/style.css HTTP/1.1" 304 -

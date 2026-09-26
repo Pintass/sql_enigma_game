@@ -14,7 +14,7 @@
         <div class="user-info">
             <h3>{{ user_info.player_id }}</h3>
             <p>Total Score: {{ user_info.total_score }}</p>
-            <span>Enigmes résolues: {{ user_info.puzzles | length }}</span>
+            <span>Enigmes résolues: {{ user_info.puzzles | selectattr('solved') | list | length }}</span>
         </div>
     </section>
 

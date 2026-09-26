@@ -61,12 +61,7 @@ def home():
     if not session.get("user"):
         return redirect(url_for("auth.login"))
 
-    # user_info = core.get_player_dashboard(session.get("user")) #lien avec le core
-    user_info = {
-        "player_id": "EQUIPE ALPHA",
-        "total_score": 67,
-        "puzzles": [{}, {}, {}, {}, {}, {}],
-    }
+    user_info = core.get_player_dashboard(session["user"])
 
     return render_template("home.html", enigmes=ENIGMES.values(), creators=CREATORS, user_info=user_info)
 

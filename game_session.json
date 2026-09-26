@@ -2,7 +2,7 @@
   "game_id": "game_session",
   "players": {
     "admin_user": {
-      "total_score": 0,
+      "total_score": 50,
       "puzzles": {
         "question_2": {
           "difficulty": "facile",
@@ -20,11 +20,19 @@
         },
         "question_15": {
           "difficulty": "difficile",
-          "solved": false,
+          "solved": true,
+          "errors_count": 2,
+          "points_awarded": 0,
+          "hint_used": true
+        },
+        "question_5": {
+          "difficulty": "king",
+          "solved": true,
           "errors_count": 2,
           "points_awarded": 0,
           "hint_used": true
         }
+
       }
     }
   }

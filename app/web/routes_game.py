@@ -112,12 +112,7 @@ def ranking_table():
         return redirect(url_for("web_ui.home"))
 
     users_info = core.get_all_player_dashboard()
-    user_info = {
-        "player_id": "EQUIPE ALPHA",
-        "total_score": 67,
-        "puzzles": [{}, {}, {}, {}, {}, {}],
-    }
-
+    user_info = core.get_player_dashboard(session["user"])
 
     return render_template("ranking.html", users_info=users_info, current_user_infos=user_info)
 

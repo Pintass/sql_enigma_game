@@ -1359,3 +1359,95 @@
 2026-09-26 17:27:04,473 [INFO] 127.0.0.1 - - [26/Sep/2026 17:27:04] "GET /static/css/police_style.css HTTP/1.1" 200 -
 2026-09-26 17:27:16,545 [INFO] 127.0.0.1 - - [26/Sep/2026 17:27:16] "GET /enigme/1 HTTP/1.1" 200 -
 2026-09-26 17:27:16,581 [INFO] 127.0.0.1 - - [26/Sep/2026 17:27:16] "GET /static/css/police_style.css HTTP/1.1" 200 -
+2026-09-26 18:14:52,959 [INFO] 127.0.0.1 - - [26/Sep/2026 18:14:52] "GET /admin HTTP/1.1" 200 -
+2026-09-26 18:14:53,000 [INFO] 127.0.0.1 - - [26/Sep/2026 18:14:53] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-26 18:14:58,567 [INFO] 127.0.0.1 - - [26/Sep/2026 18:14:58] "GET /classement HTTP/1.1" 200 -
+2026-09-26 18:14:58,599 [INFO] 127.0.0.1 - - [26/Sep/2026 18:14:58] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-26 18:15:02,311 [INFO] 127.0.0.1 - - [26/Sep/2026 18:15:02] "GET / HTTP/1.1" 200 -
+2026-09-26 18:15:02,346 [INFO] 127.0.0.1 - - [26/Sep/2026 18:15:02] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-26 19:51:53,118 [INFO] WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5001
+2026-09-26 19:51:53,118 [INFO] Press CTRL+C to quit
+2026-09-26 19:51:53,121 [INFO]  * Restarting with stat
+2026-09-26 19:51:54,287 [WARNING]  * Debugger is active!
+2026-09-26 19:51:54,297 [INFO]  * Debugger PIN: 594-948-344
+2026-09-26 19:52:03,063 [INFO] 127.0.0.1 - - [26/Sep/2026 19:52:03] "GET / HTTP/1.1" 200 -
+2026-09-26 19:52:03,246 [INFO] 127.0.0.1 - - [26/Sep/2026 19:52:03] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-26 19:52:06,172 [INFO] 127.0.0.1 - - [26/Sep/2026 19:52:06] "GET /classement HTTP/1.1" 200 -
+2026-09-26 19:52:06,196 [INFO] 127.0.0.1 - - [26/Sep/2026 19:52:06] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-26 19:52:07,416 [INFO] 127.0.0.1 - - [26/Sep/2026 19:52:07] "GET /admin HTTP/1.1" 200 -
+2026-09-26 19:52:07,440 [INFO] 127.0.0.1 - - [26/Sep/2026 19:52:07] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-26 19:52:12,524 [INFO] 127.0.0.1 - - [26/Sep/2026 19:52:12] "GET /classement HTTP/1.1" 200 -
+2026-09-26 19:52:12,547 [INFO] 127.0.0.1 - - [26/Sep/2026 19:52:12] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-26 19:54:34,801 [INFO] 127.0.0.1 - - [26/Sep/2026 19:54:34] "GET /classement HTTP/1.1" 200 -
+2026-09-26 19:54:34,823 [INFO] 127.0.0.1 - - [26/Sep/2026 19:54:34] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-26 19:54:35,578 [INFO] 127.0.0.1 - - [26/Sep/2026 19:54:35] "GET /classement HTTP/1.1" 200 -
+2026-09-26 19:54:35,593 [INFO] 127.0.0.1 - - [26/Sep/2026 19:54:35] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-26 19:54:35,741 [INFO] 127.0.0.1 - - [26/Sep/2026 19:54:35] "GET /classement HTTP/1.1" 200 -
+2026-09-26 19:54:35,757 [INFO] 127.0.0.1 - - [26/Sep/2026 19:54:35] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-26 19:54:35,867 [INFO] 127.0.0.1 - - [26/Sep/2026 19:54:35] "GET /classement HTTP/1.1" 200 -
+2026-09-26 19:54:35,884 [INFO] 127.0.0.1 - - [26/Sep/2026 19:54:35] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-26 19:54:35,980 [INFO] 127.0.0.1 - - [26/Sep/2026 19:54:35] "GET /classement HTTP/1.1" 200 -
+2026-09-26 19:54:36,006 [INFO] 127.0.0.1 - - [26/Sep/2026 19:54:36] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-26 19:55:22,387 [INFO] 127.0.0.1 - - [26/Sep/2026 19:55:22] "GET /classement HTTP/1.1" 200 -
+2026-09-26 19:55:22,405 [INFO] 127.0.0.1 - - [26/Sep/2026 19:55:22] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-26 19:55:31,070 [INFO] 127.0.0.1 - - [26/Sep/2026 19:55:31] "GET /classement HTTP/1.1" 200 -
+2026-09-26 19:55:31,086 [INFO] 127.0.0.1 - - [26/Sep/2026 19:55:31] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-26 19:55:32,452 [INFO] 127.0.0.1 - - [26/Sep/2026 19:55:32] "GET /classement HTTP/1.1" 200 -
+2026-09-26 19:55:32,467 [INFO] 127.0.0.1 - - [26/Sep/2026 19:55:32] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-26 19:55:33,794 [INFO] 127.0.0.1 - - [26/Sep/2026 19:55:33] "GET /classement HTTP/1.1" 200 -
+2026-09-26 19:55:33,809 [INFO] 127.0.0.1 - - [26/Sep/2026 19:55:33] "GET /static/css/police_style.css HTTP/1.1" 200 -
+2026-09-26 19:55:33,818 [INFO] 127.0.0.1 - - [26/Sep/2026 19:55:33] "GET /favicon.ico HTTP/1.1" 404 -
+2026-09-26 19:55:35,105 [INFO] 127.0.0.1 - - [26/Sep/2026 19:55:35] "GET /classement HTTP/1.1" 200 -
+2026-09-26 19:55:35,122 [INFO] 127.0.0.1 - - [26/Sep/2026 19:55:35] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-26 19:55:46,319 [INFO] 127.0.0.1 - - [26/Sep/2026 19:55:46] "GET /classement HTTP/1.1" 200 -
+2026-09-26 19:55:46,335 [INFO] 127.0.0.1 - - [26/Sep/2026 19:55:46] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-26 19:55:50,215 [INFO] 127.0.0.1 - - [26/Sep/2026 19:55:50] "GET /classement HTTP/1.1" 200 -
+2026-09-26 19:55:50,232 [INFO] 127.0.0.1 - - [26/Sep/2026 19:55:50] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-26 19:57:16,155 [INFO] 127.0.0.1 - - [26/Sep/2026 19:57:16] "GET /classement HTTP/1.1" 200 -
+2026-09-26 19:57:16,176 [INFO] 127.0.0.1 - - [26/Sep/2026 19:57:16] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-26 19:57:16,851 [INFO] 127.0.0.1 - - [26/Sep/2026 19:57:16] "GET /classement HTTP/1.1" 200 -
+2026-09-26 19:57:16,867 [INFO] 127.0.0.1 - - [26/Sep/2026 19:57:16] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-26 19:57:16,977 [INFO] 127.0.0.1 - - [26/Sep/2026 19:57:16] "GET /classement HTTP/1.1" 200 -
+2026-09-26 19:57:16,998 [INFO] 127.0.0.1 - - [26/Sep/2026 19:57:16] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-26 19:57:17,102 [INFO] 127.0.0.1 - - [26/Sep/2026 19:57:17] "GET /classement HTTP/1.1" 200 -
+2026-09-26 19:57:17,121 [INFO] 127.0.0.1 - - [26/Sep/2026 19:57:17] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-26 19:58:13,628 [INFO] 127.0.0.1 - - [26/Sep/2026 19:58:13] "GET /classement HTTP/1.1" 200 -
+2026-09-26 19:58:13,643 [INFO] 127.0.0.1 - - [26/Sep/2026 19:58:13] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-26 19:58:35,314 [INFO] 127.0.0.1 - - [26/Sep/2026 19:58:35] "GET /classement HTTP/1.1" 200 -
+2026-09-26 19:58:35,330 [INFO] 127.0.0.1 - - [26/Sep/2026 19:58:35] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-26 19:58:36,694 [INFO] 127.0.0.1 - - [26/Sep/2026 19:58:36] "GET /classement HTTP/1.1" 200 -
+2026-09-26 19:58:36,708 [INFO] 127.0.0.1 - - [26/Sep/2026 19:58:36] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-26 19:58:37,723 [INFO] 127.0.0.1 - - [26/Sep/2026 19:58:37] "GET /classement HTTP/1.1" 200 -
+2026-09-26 19:58:37,737 [INFO] 127.0.0.1 - - [26/Sep/2026 19:58:37] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-26 19:58:47,691 [INFO] 127.0.0.1 - - [26/Sep/2026 19:58:47] "GET /classement HTTP/1.1" 200 -
+2026-09-26 19:58:47,711 [INFO] 127.0.0.1 - - [26/Sep/2026 19:58:47] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-26 19:58:52,220 [INFO] 127.0.0.1 - - [26/Sep/2026 19:58:52] "GET /classement HTTP/1.1" 200 -
+2026-09-26 19:58:52,236 [INFO] 127.0.0.1 - - [26/Sep/2026 19:58:52] "GET /static/css/police_style.css HTTP/1.1" 200 -
+2026-09-26 19:58:52,243 [INFO] 127.0.0.1 - - [26/Sep/2026 19:58:52] "GET /favicon.ico HTTP/1.1" 404 -
+2026-09-26 19:58:54,671 [INFO] 127.0.0.1 - - [26/Sep/2026 19:58:54] "GET / HTTP/1.1" 200 -
+2026-09-26 19:58:54,700 [INFO] 127.0.0.1 - - [26/Sep/2026 19:58:54] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-26 19:58:58,440 [INFO] 127.0.0.1 - - [26/Sep/2026 19:58:58] "GET /classement HTTP/1.1" 200 -
+2026-09-26 19:58:58,461 [INFO] 127.0.0.1 - - [26/Sep/2026 19:58:58] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-26 19:59:09,156 [INFO] 127.0.0.1 - - [26/Sep/2026 19:59:09] "GET /classement HTTP/1.1" 200 -
+2026-09-26 19:59:09,172 [INFO] 127.0.0.1 - - [26/Sep/2026 19:59:09] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-26 19:59:10,011 [INFO] 127.0.0.1 - - [26/Sep/2026 19:59:10] "GET /classement HTTP/1.1" 200 -
+2026-09-26 19:59:10,024 [INFO] 127.0.0.1 - - [26/Sep/2026 19:59:10] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-26 20:00:40,920 [INFO]  * Detected change in 'C:\\Users\\dr805\\Documents\\dossier_404\\dossier404\\app\\core\\service.py', reloading
+2026-09-26 20:00:41,099 [INFO]  * Restarting with stat
+2026-09-26 20:00:42,521 [WARNING]  * Debugger is active!
+2026-09-26 20:00:42,532 [INFO]  * Debugger PIN: 594-948-344
+2026-09-26 20:01:16,531 [INFO]  * Detected change in 'C:\\Users\\dr805\\Documents\\dossier_404\\dossier404\\app\\web\\routes_game.py', reloading
+2026-09-26 20:01:16,670 [INFO]  * Restarting with stat
+2026-09-26 20:01:17,970 [WARNING]  * Debugger is active!
+2026-09-26 20:01:17,981 [INFO]  * Debugger PIN: 594-948-344
+2026-09-26 20:01:36,084 [INFO]  * Detected change in 'C:\\Users\\dr805\\Documents\\dossier_404\\dossier404\\app\\web\\routes_game.py', reloading
+2026-09-26 20:01:36,177 [INFO]  * Restarting with stat
+2026-09-26 20:01:37,424 [WARNING]  * Debugger is active!
+2026-09-26 20:01:37,435 [INFO]  * Debugger PIN: 594-948-344
+2026-09-26 21:18:56,685 [INFO]  * Detected change in 'C:\\Users\\dr805\\Documents\\dossier_404\\dossier404\\app\\core\\service.py', reloading
+2026-09-26 21:18:56,882 [INFO]  * Restarting with stat
+2026-09-26 21:18:58,473 [WARNING]  * Debugger is active!
+2026-09-26 21:18:58,488 [INFO]  * Debugger PIN: 594-948-344
+2026-09-26 21:19:49,097 [INFO] 127.0.0.1 - - [26/Sep/2026 21:19:49] "GET /classement HTTP/1.1" 200 -
+2026-09-26 21:19:49,258 [INFO] 127.0.0.1 - - [26/Sep/2026 21:19:49] "GET /static/css/police_style.css HTTP/1.1" 304 -

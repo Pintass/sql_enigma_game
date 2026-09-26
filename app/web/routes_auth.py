@@ -1,5 +1,6 @@
 import logging
 import os
+from dotenv import load_dotenv
 from flask import Flask, flash, render_template, request, redirect, Blueprint, session, url_for
 from werkzeug.security import generate_password_hash, check_password_hash
 from app.core import service as core
@@ -25,6 +26,10 @@ CREATORS = [
 ]
 
 ENIGMES = core.load_puzzles()
+CSS_FILES = {
+    "public": "style.css",
+    "iut": "police_style.css",
+}
 
 
 @auth_bp.route("/login", methods=["GET", "POST"])
@@ -72,8 +77,20 @@ def run_web():
 
 
 def create_app():
+    load_dotenv()
     app = Flask(__name__)
     app.config["SECRET_KEY"] = os.getenv("WEB_SECRET_KEY", "dev-secret-key")
+    css_mode = os.getenv("CSS_MODE", "public").strip().lower()
+    if css_mode not in CSS_FILES:
+        raise ValueError("CSS_MODE doit valoir 'public' ou 'iut'.")
+    app.config["CSS_MODE"] = css_mode
+
+    @app.context_processor
+    def inject_css_settings():
+        return {
+            "css_mode": app.config["CSS_MODE"],
+            "css_file": CSS_FILES[app.config["CSS_MODE"]],
+        }
 
     logging.basicConfig(
         level=logging.INFO,

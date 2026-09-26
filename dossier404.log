@@ -1282,3 +1282,80 @@
 2026-09-25 11:51:29,244 [INFO] 127.0.0.1 - - [25/Sep/2026 11:51:29] "GET /classement?__debugger__=yes&cmd=resource&f=console.png&s=2XWYKw2QBLb9izhhZwv2 HTTP/1.1" 304 -
 2026-09-25 11:52:12,530 [INFO] 127.0.0.1 - - [25/Sep/2026 11:52:12] "GET /classement HTTP/1.1" 200 -
 2026-09-25 11:52:12,536 [INFO] 127.0.0.1 - - [25/Sep/2026 11:52:12] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-26 17:08:33,261 [INFO] WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5001
+2026-09-26 17:08:33,263 [INFO] Press CTRL+C to quit
+2026-09-26 17:08:33,274 [INFO]  * Restarting with stat
+2026-09-26 17:08:34,526 [WARNING]  * Debugger is active!
+2026-09-26 17:08:34,540 [INFO]  * Debugger PIN: 594-948-344
+2026-09-26 17:08:36,192 [INFO] 127.0.0.1 - - [26/Sep/2026 17:08:36] "GET / HTTP/1.1" 302 -
+2026-09-26 17:08:36,222 [INFO] 127.0.0.1 - - [26/Sep/2026 17:08:36] "GET /login HTTP/1.1" 200 -
+2026-09-26 17:08:36,393 [INFO] 127.0.0.1 - - [26/Sep/2026 17:08:36] "GET /static/css/police_style.css HTTP/1.1" 200 -
+2026-09-26 17:09:07,623 [INFO] 127.0.0.1 - - [26/Sep/2026 17:09:07] "POST /login HTTP/1.1" 302 -
+2026-09-26 17:09:07,639 [INFO] 127.0.0.1 - - [26/Sep/2026 17:09:07] "GET / HTTP/1.1" 200 -
+2026-09-26 17:09:07,682 [INFO] 127.0.0.1 - - [26/Sep/2026 17:09:07] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-26 17:09:18,174 [INFO] 127.0.0.1 - - [26/Sep/2026 17:09:18] "GET /enigme/1 HTTP/1.1" 200 -
+2026-09-26 17:09:18,203 [INFO] 127.0.0.1 - - [26/Sep/2026 17:09:18] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-26 17:09:51,924 [INFO] 127.0.0.1 - - [26/Sep/2026 17:09:51] "GET /admin HTTP/1.1" 200 -
+2026-09-26 17:09:51,957 [INFO] 127.0.0.1 - - [26/Sep/2026 17:09:51] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-26 17:09:52,447 [INFO] 127.0.0.1 - - [26/Sep/2026 17:09:52] "GET /classement HTTP/1.1" 200 -
+2026-09-26 17:09:52,474 [INFO] 127.0.0.1 - - [26/Sep/2026 17:09:52] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-26 17:09:53,876 [INFO] 127.0.0.1 - - [26/Sep/2026 17:09:53] "GET /admin HTTP/1.1" 200 -
+2026-09-26 17:09:53,907 [INFO] 127.0.0.1 - - [26/Sep/2026 17:09:53] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-26 17:09:55,293 [INFO] 127.0.0.1 - - [26/Sep/2026 17:09:55] "GET /classement HTTP/1.1" 200 -
+2026-09-26 17:09:55,329 [INFO] 127.0.0.1 - - [26/Sep/2026 17:09:55] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-26 17:10:01,480 [INFO] 127.0.0.1 - - [26/Sep/2026 17:10:01] "GET / HTTP/1.1" 200 -
+2026-09-26 17:10:01,516 [INFO] 127.0.0.1 - - [26/Sep/2026 17:10:01] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-26 17:10:39,940 [INFO] 127.0.0.1 - - [26/Sep/2026 17:10:39] "GET /enigme/1 HTTP/1.1" 200 -
+2026-09-26 17:10:39,973 [INFO] 127.0.0.1 - - [26/Sep/2026 17:10:39] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-26 17:11:54,080 [INFO] 127.0.0.1 - - [26/Sep/2026 17:11:54] "GET /enigme/1 HTTP/1.1" 200 -
+2026-09-26 17:11:54,102 [INFO] 127.0.0.1 - - [26/Sep/2026 17:11:54] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-26 17:12:12,599 [INFO] 127.0.0.1 - - [26/Sep/2026 17:12:12] "POST /enigme/1/requete HTTP/1.1" 302 -
+2026-09-26 17:12:12,658 [INFO] 127.0.0.1 - - [26/Sep/2026 17:12:12] "GET /enigme/1 HTTP/1.1" 200 -
+2026-09-26 17:12:12,688 [INFO] 127.0.0.1 - - [26/Sep/2026 17:12:12] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-26 17:13:33,401 [INFO] 127.0.0.1 - - [26/Sep/2026 17:13:33] "GET /enigme/1 HTTP/1.1" 200 -
+2026-09-26 17:13:33,422 [INFO] 127.0.0.1 - - [26/Sep/2026 17:13:33] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-26 17:13:42,540 [INFO] 127.0.0.1 - - [26/Sep/2026 17:13:42] "POST /enigme/1/requete HTTP/1.1" 302 -
+2026-09-26 17:13:42,594 [INFO] 127.0.0.1 - - [26/Sep/2026 17:13:42] "GET /enigme/1 HTTP/1.1" 200 -
+2026-09-26 17:13:42,622 [INFO] 127.0.0.1 - - [26/Sep/2026 17:13:42] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-26 17:15:33,637 [INFO] WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5001
+2026-09-26 17:15:33,637 [INFO] Press CTRL+C to quit
+2026-09-26 17:15:33,640 [INFO]  * Restarting with stat
+2026-09-26 17:15:35,273 [WARNING]  * Debugger is active!
+2026-09-26 17:15:35,291 [INFO]  * Debugger PIN: 594-948-344
+2026-09-26 17:15:35,479 [INFO] 127.0.0.1 - - [26/Sep/2026 17:15:35] "GET /enigme/1 HTTP/1.1" 200 -
+2026-09-26 17:15:35,698 [INFO] 127.0.0.1 - - [26/Sep/2026 17:15:35] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-26 17:22:09,760 [INFO] 127.0.0.1 - - [26/Sep/2026 17:22:09] "GET /enigme/1 HTTP/1.1" 200 -
+2026-09-26 17:22:09,809 [INFO] 127.0.0.1 - - [26/Sep/2026 17:22:09] "GET /static/css/style.css HTTP/1.1" 304 -
+2026-09-26 17:22:17,014 [INFO] WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5001
+2026-09-26 17:22:17,015 [INFO] Press CTRL+C to quit
+2026-09-26 17:22:17,020 [INFO]  * Restarting with stat
+2026-09-26 17:22:18,460 [WARNING]  * Debugger is active!
+2026-09-26 17:22:18,476 [INFO]  * Debugger PIN: 594-948-344
+2026-09-26 17:22:21,406 [INFO] 127.0.0.1 - - [26/Sep/2026 17:22:21] "GET /enigme/1 HTTP/1.1" 200 -
+2026-09-26 17:22:21,634 [INFO] 127.0.0.1 - - [26/Sep/2026 17:22:21] "GET /static/css/police_style.css HTTP/1.1" 200 -
+2026-09-26 17:22:33,962 [INFO] 127.0.0.1 - - [26/Sep/2026 17:22:33] "GET /enigme/1 HTTP/1.1" 200 -
+2026-09-26 17:22:34,026 [INFO] 127.0.0.1 - - [26/Sep/2026 17:22:34] "GET /static/css/police_style.css HTTP/1.1" 200 -
+2026-09-26 17:22:34,834 [INFO] 127.0.0.1 - - [26/Sep/2026 17:22:34] "GET /enigme/1 HTTP/1.1" 200 -
+2026-09-26 17:22:34,852 [INFO] 127.0.0.1 - - [26/Sep/2026 17:22:34] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-26 17:22:35,013 [INFO] 127.0.0.1 - - [26/Sep/2026 17:22:35] "GET /enigme/1 HTTP/1.1" 200 -
+2026-09-26 17:22:35,120 [INFO] 127.0.0.1 - - [26/Sep/2026 17:22:35] "GET /enigme/1 HTTP/1.1" 200 -
+2026-09-26 17:22:35,158 [INFO] 127.0.0.1 - - [26/Sep/2026 17:22:35] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-26 17:22:35,240 [INFO] 127.0.0.1 - - [26/Sep/2026 17:22:35] "GET /enigme/1 HTTP/1.1" 200 -
+2026-09-26 17:22:35,275 [INFO] 127.0.0.1 - - [26/Sep/2026 17:22:35] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-26 17:22:43,647 [INFO] 127.0.0.1 - - [26/Sep/2026 17:22:43] "GET /enigme/1 HTTP/1.1" 200 -
+2026-09-26 17:22:43,681 [INFO] 127.0.0.1 - - [26/Sep/2026 17:22:43] "GET /static/css/police_style.css HTTP/1.1" 200 -
+2026-09-26 17:22:52,908 [INFO] 127.0.0.1 - - [26/Sep/2026 17:22:52] "GET /enigme/1 HTTP/1.1" 200 -
+2026-09-26 17:22:52,954 [INFO] 127.0.0.1 - - [26/Sep/2026 17:22:52] "GET /static/css/police_style.css HTTP/1.1" 200 -
+2026-09-26 17:22:53,535 [INFO] 127.0.0.1 - - [26/Sep/2026 17:22:53] "GET /enigme/1 HTTP/1.1" 200 -
+2026-09-26 17:22:53,576 [INFO] 127.0.0.1 - - [26/Sep/2026 17:22:53] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-26 17:22:53,790 [INFO] 127.0.0.1 - - [26/Sep/2026 17:22:53] "GET /enigme/1 HTTP/1.1" 200 -
+2026-09-26 17:22:53,828 [INFO] 127.0.0.1 - - [26/Sep/2026 17:22:53] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-26 17:26:53,106 [INFO] 127.0.0.1 - - [26/Sep/2026 17:26:53] "GET /enigme/1 HTTP/1.1" 200 -
+2026-09-26 17:26:53,147 [INFO] 127.0.0.1 - - [26/Sep/2026 17:26:53] "GET /static/css/police_style.css HTTP/1.1" 200 -
+2026-09-26 17:27:04,447 [INFO] 127.0.0.1 - - [26/Sep/2026 17:27:04] "GET /enigme/1 HTTP/1.1" 200 -
+2026-09-26 17:27:04,473 [INFO] 127.0.0.1 - - [26/Sep/2026 17:27:04] "GET /static/css/police_style.css HTTP/1.1" 200 -
+2026-09-26 17:27:16,545 [INFO] 127.0.0.1 - - [26/Sep/2026 17:27:16] "GET /enigme/1 HTTP/1.1" 200 -
+2026-09-26 17:27:16,581 [INFO] 127.0.0.1 - - [26/Sep/2026 17:27:16] "GET /static/css/police_style.css HTTP/1.1" 200 -

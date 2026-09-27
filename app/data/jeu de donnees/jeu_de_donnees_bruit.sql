@@ -1,3 +1,4 @@
+START TRANSACTION;
 -- ============================================================
 -- DONNEES DE BRUIT (lignes 'inutiles') A AJOUTER AU JEU PRINCIPAL
 -- Objectif : empecher de trouver la reponse a l'oeil avec un simple

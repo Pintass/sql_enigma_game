@@ -2,6 +2,7 @@ import time
 from dataclasses import dataclass
 from typing import Any
 
+import sqlparse
 from sqlalchemy import Engine, text
 from sqlalchemy.exc import OperationalError
 
@@ -22,6 +23,38 @@ class QueryResult:
     truncated: bool
     execution_time_ms: float
 
+def is_safe_select(user_sql: str) -> tuple[bool, str]:
+    """
+    Nourane, je te laisse utiliser le return False + message pour lever exception dans ta fonction globale.
+    False, message détaillant l'erreur.
+    True, requete sans les mots clefs interdits permet d'éviter toutes ces formes de rq :
+
+    SHOW VARIABLES LIKE '%version%';
+    SHOW VARIABLES LIKE 'hostname';
+    SHOW VARIABLES LIKE 'port';
+    SHOW VARIABLES LIKE 'sql_mode';
+    SHOW DATABASES;
+    SHOW GRANTS;
+    SHOW FULL PROCESSLIST;
+    DESC enqueteurs;
+    DESCRIBE enqueteurs;
+    EXPLAIN select 1;
+    """
+    rq_parse = sqlparse.parse(user_sql)
+    if len(rq_parse) != 1:
+        return False, "Une seule requête à la fois."
+
+    rq = rq_parse[0]
+    rq_type = rq.get_type()
+
+    if rq_type != "SELECT":
+        return False, "Seules les requêtes SELECT sont autorisées."
+
+    premier_mot = rq.token_first(skip_cm=True)
+    if premier_mot and premier_mot.value.upper() in ("SHOW", "DESCRIBE", "DESC", "EXPLAIN"):
+        return False, "Cette commande n'est pas autorisée dans ce jeu."
+
+    return True, ""
 
 def validate_query(query: str) -> str:
     """Valide la syntaxe avant de l'éxécuter."""
@@ -31,8 +64,10 @@ def validate_query(query: str) -> str:
 
     # Interdiction des requêtes enchaînées
     statement = cleaned.rstrip(";")
-    if ";" in statement:
-        raise SandboxSecurityError("L'exécution de requêtes multiples n'est pas autorisée.")
+    verification = is_safe_select(statement)
+
+    if verification[0]==False:
+        raise SandboxSecurityError(verification[1])
 
     # Mots-clés interdits
     forbidden = {
@@ -49,7 +84,6 @@ def validate_query(query: str) -> str:
 
     return statement
 
-
 def execute_sandbox_query(engine_user : Engine, engine_supervisor : Engine, query, user, timeout_seconds = 5.0, max_rows = 50, table_rq = "utilisation"):
     """Exécute une requête SQL en lecture seule sur MySQL via SQLAlchemy."""
     log_stmt = text(
@@ -63,7 +97,6 @@ def execute_sandbox_query(engine_user : Engine, engine_supervisor : Engine, quer
         conn.close()
 
     clean_sql = validate_query(query)
-    timeout_ms = int(timeout_seconds * 1000)
 
     start_time = time.perf_counter()
 
@@ -73,7 +106,7 @@ def execute_sandbox_query(engine_user : Engine, engine_supervisor : Engine, quer
             
             # Note : la variable max_execution_time peut dépendre selon la version de MySQL
             # La variable équivalente est max_statement_time = timeout_seconds (et non ms)
-            conn.execute(text(f"SET SESSION max_execution_time = {timeout_ms}"))
+            conn.execute(text(f"SET SESSION max_statement_time = {timeout_seconds}"))
             
             cursor_result = conn.execute(text(clean_sql))
 

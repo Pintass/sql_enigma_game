@@ -120,11 +120,13 @@ COMMENT = 'Table des groupes qui se connectent pour jouer';
 
 CREATE TABLE questions (
     num SMALLINT AUTO_INCREMENT PRIMARY KEY,
+    titre VARCHAR(255),
+    entete TEXT,
     question TEXT NOT NULL,
     reponse TEXT NOT NULL,
     rq TEXT NOT NULL,
     indice VARCHAR(255),
-    niveau ENUM('FACILE', 'MOYEN', 'DIFFICILE') NOT NULL
+    niveau ENUM('FACILE', 'MOYEN', 'DIFFICILE', 'HARDCORE') NOT NULL
 )ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
 COMMENT = 'Table des énigmes à résoudre';
 
@@ -135,3 +137,23 @@ CREATE TABLE utilisation (
     rq TEXT
 )ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
 COMMENT = 'Table des tentatives';
+
+-- BOOLEAN 0 for false and 1 for true
+CREATE TABLE reponses (
+    nom VARCHAR(20),
+    num SMALLINT,
+    reussit BOOLEAN DEFAULT 0 CHECK ( reussit in (0,1) ),
+    nb_err TINYINT DEFAULT 0 CHECK ( nb_err >= 0 and nb_err <= 3 ),
+    pt_gain TINYINT DEFAULT 0 CHECK ( pt_gain >= 0 ),
+    indice_utl BOOLEAN DEFAULT 0 CHECK ( indice_utl in (0,1) ),
+    PRIMARY KEY (nom, num),
+    CONSTRAINT fk_reponse_nom
+        FOREIGN KEY (nom) REFERENCES groupes(nom)
+            ON UPDATE CASCADE
+            ON DELETE RESTRICT,
+    CONSTRAINT fk_reponse_num
+        FOREIGN KEY (num) REFERENCES questions(num)
+            ON UPDATE CASCADE
+            ON DELETE CASCADE
+)ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+COMMENT = 'Table de resolution des énigmes - gain en point';

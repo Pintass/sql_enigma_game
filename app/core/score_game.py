@@ -1,142 +1,110 @@
-import json
-import os
-from pathlib import Path
-
-from filelock import FileLock, Timeout
 from score_enigma import ScoreResult
+from sqlalchemy import Engine, text
 
-JSON_SCORES_PATH = Path("game_session.json")
-LOCK_PATH = Path(JSON_SCORES_PATH).with_suffix(".lock")
-lock = FileLock(LOCK_PATH, timeout=3.0)
 
-def sync_game_session(file_path, db_player_ids, puzzle_ids):
-    """Ajoute les nouveaux joueurs dans le JSON sans écraser ceux déjà présents (s'il y en a)."""
-    path = Path(file_path)
+def ensure_puzzle_initialized(conn, player_id, question_num):
+    """Vérifie que (nom, num) existe et l'initialise si ce n'est pas le cas."""
+    check_query = text("SELECT nom FROM reponses WHERE nom = :nom AND num = :num")
+    res = conn.execute(check_query, {"nom": player_id, "num": question_num}).first()
 
-    with lock:
-        data = load_game_data(path)
-        players = data.setdefault("players", {})
-        has_changed = False
+    if not res:
+        insert_query = text("INSERT INTO reponses(nom, num) VALUES (:nom, :num)")
+        conn.execute(insert_query, {"nom": player_id, "num": question_num})
 
-        for player_id in db_player_ids:
+    
+def load_game_data_from_db(engine: Engine):
+    """Charge l'état global du jeu sous la forme d'un dictionnaire."""
+    query = text("""
+        SELECT 
+            r.nom AS player_id,
+            r.num AS question_num,
+            r.reussit AS solved,
+            r.nb_err AS errors_count,
+            r.pt_gain AS points_awarded,
+            r.indice_utl AS hint_used,
+            LOWER(q.niveau) AS difficulty
+        FROM reponses r
+        JOIN questions q ON r.num = q.num
+        ORDER BY r.nom, r.num
+    """)
+
+    players = {}
+
+    with engine.connect() as conn:
+        result = conn.execute(query)
+        for row in result:
+            player_id = row.player_id
+            puzzle_id = f"question_{row.question_num}"
+
             if player_id not in players:
                 players[player_id] = {
                     "total_score": 0,
                     "hardcore_resolved": False,
                     "puzzles": {},
                 }
-                has_changed = True
 
-            player_puzzles = players[player_id].setdefault("puzzles", {})
-            for p_id in puzzle_ids:
-                if p_id not in player_puzzles:
-                    player_puzzles[p_id] = {
-                        "difficulty": None,
-                        "solved": False,
-                        "errors_count": 0,
-                        "points_awarded": 0,
-                        "hint_used": False,
-                    }
-                    has_changed = True
+            is_solved = bool(row.solved)
+            difficulty = row.difficulty or ""
 
-        if has_changed or not path.exists():
-            save_game_data(path, data)
-
-        return data
-    
-def load_game_data(file_path):
-    """Charge le fichier JSON d'une partie ou l'initialise."""
-    path = Path(file_path)
-    if not path.exists():
-        return {"game_id": path.stem, "players": {}}
-
-    try:
-        with open(path, "r", encoding="utf-8") as f:
-            return json.load(f)
-    except (json.JSONDecodeError, OSError):
-        return {"game_id": path.stem, "players": {}}
-
-
-def save_game_data(file_path, data):
-    """Sauvegarde les données de sorte à éviter toute corruption du JSON principal."""
-    path = Path(file_path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-
-    # Écriture dans un fichier temporaire pour ne pas risquer de corrompre le fichier principal
-    temp_path = path.with_suffix(".tmp")
-    with open(temp_path, "w", encoding="utf-8") as f:
-        json.dump(data, f, indent=2, ensure_ascii=False)
-
-    os.replace(temp_path, path)
-
-
-def calculate_player_total(player_puzzles):
-    """Calcule le score total cumulé des énigmes réussies d'un joueur."""
-    return sum(
-        puzzle.get("points_awarded", 0)
-        for puzzle in player_puzzles.values()
-        if puzzle.get("solved", False)
-    )
-
-
-def record_puzzle_submission(
-    file_path: str | Path,
-    player_id: str,
-    puzzle_id: str,
-    difficulty: str,
-    score_result: ScoreResult,
-    is_solved: bool):
-    """Enregistre le résultat d'une énigme pour un joueur et met à jour le total."""
-    try:
-        with lock:
-            data = load_game_data(file_path)
-            players = data.setdefault("players", {})
-            player = players.setdefault(player_id, {"total_score": 0, "hardcore_resolved": False, "puzzles": {}})
-
-            player["puzzles"][puzzle_id] = {
+            players[player_id]["puzzles"][puzzle_id] = {
                 "difficulty": difficulty,
                 "solved": is_solved,
-                "errors_count": score_result.errors_count,
-                "points_awarded": score_result.points_awarded,
-                "hint_used": score_result.hint_used
+                "errors_count": row.errors_count,
+                "points_awarded": row.points_awarded,
+                "hint_used": bool(row.hint_used),
             }
-            if is_solved and difficulty.lower() == "hardcore":
-                player["hardcore_resolved"] = True
-                
-            # Recalcul du total pour le joueur concerné
-            player["total_score"] = calculate_player_total(player["puzzles"])
 
-            save_game_data(file_path, data)
-            return data
-    except Timeout:
-        raise RuntimeError("Impossible de sauvegarder : ressource occupée.")
+            if is_solved and difficulty == "hardcore":
+                players[player_id]["hardcore_resolved"] = True
 
-def mark_hint_as_used(
-    file_path,
+        scores_query = text("SELECT nom, total_point FROM vw_gr_classement")
+        for row in conn.execute(scores_query):
+            if row.nom in players:
+                players[row.nom]["total_score"] = row.total_point or 0
+
+    return {"players": players}
+
+def record_puzzle_submission(
+    engine,
     player_id,
     puzzle_id,
-    difficulty,
+    score_result: ScoreResult,
+    is_solved,
 ):
-    """Indique que l'indice d'une énigme a été révélé par le joueur."""
-    try:
-        with lock:
-            data = load_game_data(file_path)
-            players = data.setdefault("players", {})
-            player = players.setdefault(player_id, {"total_score": 0, "hardcore_resolved": False, "puzzles": {}})
+    """Enregistre le résultat soumis par le joueur."""
+    question_num = int(puzzle_id.replace("question_", ""))
 
-            puzzle_entry = player["puzzles"].setdefault(
-                puzzle_id,
-                {
-                    "difficulty": difficulty,
-                    "solved": False,
-                    "errors_count": 0,
-                    "points_awarded": 0,
-                    "hint_used": False,
-                },
+    with engine.begin() as conn:
+        ensure_puzzle_initialized(conn, player_id, question_num)
+
+        if is_solved:
+            update_query = text("""
+                UPDATE reponses 
+                SET reussit = 1, pt_gain = :pts 
+                WHERE nom = :nom AND num = :num
+            """)
+            conn.execute(update_query, {
+                "pts": score_result.points_awarded,
+                "nom": player_id,
+                "num": question_num,
+            })
+        else:
+            conn.execute(
+                text("CALL questions_err_suppl(:nom, :num, @resu)"),
+                {"nom": player_id, "num": question_num},
             )
 
-            puzzle_entry["hint_used"] = True
-            save_game_data(file_path, data)
-            return data
-    except Timeout:
-        raise RuntimeError("Impossible de débloquer l'indice : ressource occupée.")
+    return load_game_data_from_db(engine)
+
+def mark_hint_as_used(engine, player_id, puzzle_id):
+    """Débloque l'indice sur demande de l'utilisateur et met à jour la base en conséquence."""
+    question_num = int(puzzle_id.replace("question_", ""))
+
+    with engine.begin() as conn:
+        ensure_puzzle_initialized(conn, player_id, question_num)
+        conn.execute(
+            text("UPDATE reponses SET indice_utl = 1 WHERE nom = :nom AND num = :num"),
+            {"nom": player_id, "num": question_num},
+        )
+
+    return load_game_data_from_db(engine)

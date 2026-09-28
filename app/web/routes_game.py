@@ -1,21 +1,27 @@
 from flask import redirect, render_template, request, session, url_for
-
+from app.core import service as core
 from .routes_auth import ENIGMES, web_ui
+from app.data.for_connexion import insertion_groupe
+
 
 @web_ui.route("/enigme/<id_enigme>", methods=["GET"])
 def enigme(id_enigme):
     if not session.get("user"):
         return redirect(url_for("auth.login"))
 
-    enigme_data = next((item for item in ENIGMES if item["id"] == id_enigme), None)
+    enigme_data = next((item for item in ENIGMES.values() if str(item["num"]) == id_enigme), None)
     if enigme_data is None:
         return redirect(url_for("web_ui.home"))
 
     attempts = session.get("attempts", {})
     queries = session.get("queries", {})
     query_results = session.get("query_results", {})
-    indices = session.get("indices", {})
-    answer_feedback = session.pop("answer_feedback", "")
+    player_dashboard = core.get_player_dashboard(session.get("user"))
+    puzzle_progress = next(
+        (puzzle for puzzle in player_dashboard["puzzles"] if str(puzzle["num"]) == id_enigme),
+        {},
+    )
+    answer_feedback = session.pop("answer_feedback", {})
 
     return render_template(
         "enigme.html",
@@ -23,8 +29,8 @@ def enigme(id_enigme):
         attempts=attempts.get(id_enigme, 0),
         queries=queries.get(id_enigme, 0),
         query_result=query_results.get(id_enigme, ""),
-        indice_asked=indices.get(id_enigme, False),
-        indice=enigme_data.get("indice", "Indice indisponible pour le moment."),
+        indice_asked=puzzle_progress.get("hint_used", False),
+        indice=enigme_data.get("hint", "Indice indisponible pour le moment."),
         answer_feedback=answer_feedback,
     )
 
@@ -34,15 +40,19 @@ def submit_answer(id_enigme):
     if not session.get("user"):
         return redirect(url_for("auth.login"))
 
-    if not any(item["id"] == id_enigme for item in ENIGMES):
+    if not any(str(item["num"]) == id_enigme for item in ENIGMES.values()):
         return redirect(url_for("web_ui.home"))
 
     attempts = session.get("attempts", {})
     attempts[id_enigme] = attempts.get(id_enigme, 0) + 1
     session["attempts"] = attempts
 
-    #Demander au core la réponse, qui sera donnée dans answer_feedback
-    session["answer_feedback"] = "Réponse enregistrée mais eronnée. Votre enquête continue !"
+    answer_map = core.submit_puzzle_answer(
+        player_id=session["user"],
+        puzzle_id=f"question_{id_enigme}",
+        user_answer=request.form.get("answer", "").strip(),
+    )
+    session["answer_feedback"] = answer_map
     return redirect(url_for("web_ui.enigme", id_enigme=id_enigme))
 
 
@@ -51,7 +61,7 @@ def submit_query(id_enigme):
     if not session.get("user"):
         return redirect(url_for("auth.login"))
 
-    if not any(item["id"] == id_enigme for item in ENIGMES):
+    if not any(str(item["num"]) == id_enigme for item in ENIGMES.values()):
         return redirect(url_for("web_ui.home"))
 
     queries = session.get("queries", {})
@@ -59,31 +69,35 @@ def submit_query(id_enigme):
     session["queries"] = queries
 
     query_text = request.form.get("query", "").strip()
+    query_result = core.run_sandbox(query_text, session.get("user"))
 
-    #Resultat de la requete sql
     query_results = session.get("query_results", {})
-    query_results[id_enigme] = (
-        f"Résultat de la requête : « {query_text} »"
-        if query_text
-        else "Aucune requête renseignée."
-    )
+    query_results[id_enigme] = query_result
     session["query_results"] = query_results
     return redirect(url_for("web_ui.enigme", id_enigme=id_enigme))
+
+
 
 @web_ui.route("/enigme/<id_enigme>/indice", methods=["POST"])
 def ask_indice(id_enigme):
     if not session.get("user"):
         return redirect(url_for("auth.login"))
 
-    if not any(item["id"] == id_enigme for item in ENIGMES):
+    if not any(str(item["num"]) == id_enigme for item in ENIGMES.values()):
         return redirect(url_for("web_ui.home"))
 
-    indices = session.get("indices", {})
-    if indices.get(id_enigme):
+    player_dashboard = core.get_player_dashboard(session.get("user"))
+    puzzle_progress = next(
+        (puzzle for puzzle in player_dashboard["puzzles"] if str(puzzle["num"]) == id_enigme),
+        {},
+    )
+    if puzzle_progress.get("hint_used", False):
         return redirect(url_for("web_ui.enigme", id_enigme=id_enigme))
 
-    indices[id_enigme] = True
-    session["indices"] = indices
+    core.reveal_puzzle_hint(
+        player_id=session["user"],
+        puzzle_id=f"question_{id_enigme}",
+    )
     return redirect(url_for("web_ui.enigme", id_enigme=id_enigme))
 
 
@@ -97,6 +111,32 @@ def ranking_table():
     if session.get("role") != "admin":
         return redirect(url_for("web_ui.home"))
 
+    users_info = core.get_all_player_dashboard()
+    user_info = core.get_player_dashboard(session["user"])
+
+    return render_template("ranking.html", users_info=users_info, current_user_infos=user_info)
+
+@web_ui.route("/admin", methods=["GET", "POST"])
+def admin():
+    if not session.get("user"):
+        return redirect(url_for("auth.login"))
+
+    if session.get("role") != "admin":
+        return redirect(url_for("web_ui.home"))
+
+    if request.method == "POST" and request.form.get("score") is not None:
+        team_name = request.form.get("teamName", "").strip()
+        try:
+            score = max(0, int(request.form["score"]))
+        except (TypeError, ValueError):
+            return redirect(url_for("web_ui.admin"))
+
+        score_overrides = session.get("admin_score_overrides", {})
+        score_overrides[team_name] = score
+        session["admin_score_overrides"] = score_overrides
+        return redirect(url_for("web_ui.admin"))
+
+    users_info = core.get_all_player_dashboard()
     users_info = [{
         "player_id": "EQUIPE ALPHA",
         "total_score": 67,
@@ -228,12 +268,12 @@ def ranking_table():
     },
     ]
 
-    user_info = {
-        "player_id": "EQUIPE ALPHA",
-        "total_score": 67,
-        "puzzles": [{}, {}, {}, {}, {}, {}],
-    }
+    score_overrides = session.get("admin_score_overrides", {})
+    for team in users_info:
+        if team["player_id"] in score_overrides:
+            team["total_score"] = score_overrides[team["player_id"]]
 
 
-    return render_template("ranking.html", users_info=users_info, current_user_infos=user_info)
+    return render_template("admin_panel.html", users_info=users_info)
+
 

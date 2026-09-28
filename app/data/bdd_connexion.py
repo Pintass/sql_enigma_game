@@ -1,20 +1,23 @@
 from urllib.parse import quote_plus
+import os
 
 from sqlalchemy import create_engine, Engine
 from sqlalchemy.pool import NullPool
 
 DB_CONFIGS = {
     "PARTICIPANT": {
-        "host": "localhost",
-        "user": "participant",
-        "password": "3708/B0*D73_7F7285143FE",
-        "database": "enigma_game"
+        "host": os.getenv("DB_HOST", "localhost"),
+        "port": os.getenv("DB_PORT", "3306"),
+        "user": os.getenv("DB_PARTICIPANT_USER", "participant"),
+        "password": os.getenv("DB_PARTICIPANT_PASSWORD", "3708/B0*D73_7F7285143FE"),
+        "database": os.getenv("DB_NAME", "enigma_game")
     },
     "SUPERVISEUR": {
-        "host": "localhost",
-        "user": "superviseur",
-        "password": "2591C712F61C964+DF119/3",
-        "database": "enigma_game"
+        "host": os.getenv("DB_HOST", "localhost"),
+        "port": os.getenv("DB_PORT", "3306"),
+        "user": os.getenv("DB_SUPERVISOR_USER", "superviseur"),
+        "password": os.getenv("DB_SUPERVISOR_PASSWORD", "2591C712F61C964+DF119/3"),
+        "database": os.getenv("DB_NAME", "enigma_game")
     }
 }
 
@@ -25,7 +28,8 @@ def cree_mysql_url(profil:str) -> str:
     user = config["user"]
     password = config["password"]
     database = config["database"]
-    return f"mysql+pymysql://{user}:{quote_plus(password)}@{host}/{database}"
+    port = config["port"]
+    return f"mysql+pymysql://{user}:{quote_plus(password)}@{host}:{port}/{database}"
 
 
 def cree_engine(url:str) -> Engine:

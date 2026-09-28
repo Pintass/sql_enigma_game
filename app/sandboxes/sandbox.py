@@ -106,6 +106,8 @@ def execute_sandbox_query(engine_user : Engine, engine_supervisor : Engine, quer
             
             # Note : la variable max_execution_time peut dépendre selon la version de MySQL
             # La variable équivalente est max_statement_time = timeout_seconds (et non ms)
+            # MariaDB utilise max_statement_time, en secondes, contrairement à MySQL.
+            timeout_seconds = float(timeout_seconds)
             conn.execute(text(f"SET SESSION max_statement_time = {timeout_seconds}"))
             
             cursor_result = conn.execute(text(clean_sql))

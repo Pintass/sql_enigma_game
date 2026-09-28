@@ -14,7 +14,7 @@
         <div class="user-info">
             <h3>{{ current_user_infos.player_id }}</h3>
             <p>Total Score: {{ current_user_infos.total_score }}</p>
-            <span>Énigmes résolues : {{ current_user_infos.puzzles | length }}</span>
+            <span>Énigmes résolues : {{ current_user_infos.puzzles | selectattr('solved') | list | length }}</span>
         </div>
     </section>
 
@@ -25,7 +25,20 @@
             <div class="ranking-position" aria-label="{{ rank }}e place">{{ rank }}</div>
             <div class="ranking-team">
                 <h3>{{ user.player_id }}</h3>
-                <span>{{ user.puzzles | length }} énigmes résolues</span>
+                {% set progress = namespace(solved_count=0, king_solved=False) %}
+                {% for puzzle in user.puzzles %}
+                    {% if puzzle.solved is defined and puzzle.solved %}
+                        {% set progress.solved_count = progress.solved_count + 1 %}
+                        {% if puzzle.difficulty == "king" %}
+                            {% set progress.king_solved = True %}
+                        {% endif %}
+                    {% endif %}
+                {% endfor %}
+                {% if progress.king_solved %}
+                    <span>{{ progress.solved_count }} énigmes résolues 👑</span>
+                {% else %}
+                    <span>{{ progress.solved_count }} énigmes résolues</span>
+                {% endif %}
             </div>
             <strong class="ranking-score">{{ user.total_score }} <span>points</span></strong>
         </article>

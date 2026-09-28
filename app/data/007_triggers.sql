@@ -35,7 +35,7 @@ BEGIN
             WHEN 'HARDCORE'  THEN 5
         END;
 
-        SET NEW.pt_gain := IFNULL(base + (penalite * err) - ind, 0);
+        SET NEW.pt_gain := IFNULL(base - (penalite * err) - ind, 0);
 
     END IF;
 

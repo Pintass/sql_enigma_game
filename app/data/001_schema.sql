@@ -1,8 +1,8 @@
 DROP DATABASE IF EXISTS enigma_game;
 
 CREATE DATABASE enigma_game
-    DEFAULT CHARACTER SET utf8mb4
-    DEFAULT COLLATE utf8mb4_unicode_ci;
+    CHARACTER SET utf8mb4
+    COLLATE utf8mb4_unicode_ci;
 USE enigma_game;
 
 

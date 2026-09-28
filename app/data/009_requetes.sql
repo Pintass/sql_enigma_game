@@ -253,8 +253,6 @@ VALUES (
 'DIFFICILE'
 );
 
-SELECT
-    (SELECT COUNT(*) FROM suspects WHERE age < 18) *100 / (SELECT COUNT(*) FROM suspects);
 
 INSERT INTO questions (titre, entete, question, reponse, rq, indice, niveau)
 VALUES (

@@ -18,7 +18,7 @@ CREATE TABLE enqueteurs (
     email VARCHAR(100) NOT NULL UNIQUE CHECK (email LIKE '%_@_%._%'),
     anciennete INTEGER CHECK ( anciennete > 0 ),
     grade ENUM('Inspecteur', 'Inspecteur supérieur', 'Commissaire') NOT NULL
-)ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+)ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE utf8mb4_unicode_ci
 COMMENT = 'Table des enquêteurs du commissariat, les enquêteurs agissent et dirigent les enquêtes';
 
 
@@ -34,7 +34,7 @@ CREATE TABLE affaires (
         FOREIGN KEY (responsable) REFERENCES enqueteurs(matricule)
             ON UPDATE CASCADE
             ON DELETE NO ACTION
-)ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+)ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE utf8mb4_unicode_ci
 COMMENT = 'Table des affaires, c''est elles qui organisent les enquêtes';
 
 ALTER TABLE affaires AUTO_INCREMENT = 1000;
@@ -48,7 +48,7 @@ CREATE TABLE suspects (
     nationalite VARCHAR(50),
     lieu_naissance VARCHAR(50),
     sexe ENUM('F', 'M')
-)ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+)ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE utf8mb4_unicode_ci
 COMMENT = 'Table des suspects, ce sont les personnes qui sont intérrogées, ';
 
 
@@ -64,7 +64,7 @@ CREATE TABLE affaire_suspect (
         FOREIGN KEY (code_suspect) REFERENCES suspects(code_suspect)
             ON UPDATE CASCADE
             ON DELETE CASCADE
-)ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+)ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE utf8mb4_unicode_ci
 COMMENT = 'Table de correspondance regroupant les suspect d''une affaire';
 
 
@@ -84,7 +84,7 @@ CREATE TABLE rapports (
         FOREIGN KEY (affaire) REFERENCES affaires(num_aff)
             ON UPDATE RESTRICT
             ON DELETE CASCADE
-)ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+)ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE utf8mb4_unicode_ci
 COMMENT = 'Table des rapport, il sont rédigés lors des interpéllations, des perquisitions, des intérrogatoires et de toutes opérations de police';
 
 ALTER TABLE rapports AUTO_INCREMENT = 10000;
@@ -105,7 +105,7 @@ CREATE TABLE jugements (
         FOREIGN KEY (affaire) REFERENCES affaires(num_aff)
             ON UPDATE RESTRICT
             ON DELETE RESTRICT
-)ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+)ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE utf8mb4_unicode_ci
 COMMENT = 'Table des jugements, donne la décision du juge sur une affaire terminé';
 
 
@@ -115,7 +115,7 @@ CREATE TABLE groupes (
     statut ENUM('ACTIF', 'INACTIF'),
     type ENUM('PARTICIPANT', 'SUPERVISEUR'),
     date_creation DATE DEFAULT NOW()
-)ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+)ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE utf8mb4_unicode_ci
 COMMENT = 'Table des groupes qui se connectent pour jouer';
 
 CREATE TABLE questions (
@@ -127,7 +127,7 @@ CREATE TABLE questions (
     rq TEXT NOT NULL,
     indice VARCHAR(255),
     niveau ENUM('FACILE', 'MOYEN', 'DIFFICILE', 'HARDCORE') NOT NULL
-)ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+)ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE utf8mb4_unicode_ci
 COMMENT = 'Table des énigmes à résoudre';
 
 CREATE TABLE utilisation (
@@ -135,7 +135,7 @@ CREATE TABLE utilisation (
     dt DATETIME DEFAULT NOW(),
     gr VARCHAR(20),
     rq TEXT
-)ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+)ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE utf8mb4_unicode_ci
 COMMENT = 'Table des tentatives';
 
 -- BOOLEAN 0 for false and 1 for true
@@ -155,5 +155,5 @@ CREATE TABLE reponses (
         FOREIGN KEY (num) REFERENCES questions(num)
             ON UPDATE CASCADE
             ON DELETE CASCADE
-)ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+)ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE utf8mb4_unicode_ci
 COMMENT = 'Table de resolution des énigmes - gain en point';

@@ -1,7 +1,7 @@
 DELIMITER //
 
 CREATE OR REPLACE PROCEDURE questions_err_suppl(
-    IN p_nom VARCHAR(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci,
+    IN p_nom VARCHAR(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
     IN p_num SMALLINT,
     OUT res BOOLEAN)
 BEGIN

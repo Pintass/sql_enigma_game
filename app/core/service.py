@@ -1,26 +1,27 @@
+import sys
 from pathlib import Path
 
-from .comparator import compare_answer
-from .score_enigma import MAX_ERRORS, can_attempt, evaluate_answer
-from .score_game import load_game_data, mark_hint_as_used, record_puzzle_submission
-from sqlalchemy import text
-
-from ..data.bdd_connexion import get_participant_engine, get_superviseur_engine
-from ..sandboxes.sandbox import (
-    SandboxSecurityError,
-    SandboxTimeoutError,
-    execute_sandbox_query,
+sys.path.append(str(Path(__file__).resolve().parent.parent))
+from comparator import compare_answer
+from data import bdd_connexion
+from sandboxes import sandbox
+from score_enigma import MAX_ERRORS, can_attempt, evaluate_answer
+from score_game import (
+    load_game_data_from_db,
+    mark_hint_as_used,
+    record_puzzle_submission,
 )
+from sqlalchemy import text
+from werkzeug.security import generate_password_hash
 
-JSON_SCORES_PATH = Path("game_session.json")
-DB_ENGINE = get_participant_engine()
-DB_SUPERVISOR = get_superviseur_engine()
+DB_ENGINE = bdd_connexion.get_participant_engine()
+DB_SUPERVISOR = bdd_connexion.get_superviseur_engine()
 
 def load_puzzles():
     """Charge toutes les énigmes depuis la table."""
     puzzles = {}
     query = text("""
-        SELECT num, question, reponse, rq, indice, niveau
+        SELECT num, question, reponse, rq, indice, niveau, entete, titre
         FROM questions
         ORDER BY num ASC
     """)
@@ -35,6 +36,8 @@ def load_puzzles():
                 "solution_query": row.rq,
                 "hint": row.indice,
                 "difficulty": row.niveau.lower(),
+                "entete": row.entete,
+                "title": row.titre,
             }
     return puzzles
 
@@ -42,7 +45,7 @@ def load_puzzles():
 def get_player_dashboard(player_id):
     """Prépare les données pour afficher le dashboard du joueur."""
     puzzles = load_puzzles()
-    game_state = load_game_data(JSON_SCORES_PATH)
+    game_state = load_game_data_from_db(DB_SUPERVISOR)
     player_data = game_state.get("players", {}).get(player_id, {})
     player_puzzles = player_data.get("puzzles", {})
 
@@ -70,22 +73,53 @@ def get_player_dashboard(player_id):
     return {
         "player_id": player_id,
         "total_score": player_data.get("total_score", 0),
+        "hardcore_resolved": player_data.get("hardcore_resolved", False),
         "puzzles": catalog,
     }
 
 def get_all_player_dashboard():
-    """Affiche le dashboard de l'ensemble des joueurs"""
+    """Affiche le dashboard de l'ensemble des joueurs."""
+    puzzles = load_puzzles()
+    game_state = load_game_data_from_db(DB_SUPERVISOR)
+    players = game_state.get("players", {})
+
     all_player_dashboard = []
-    game_state = load_game_data(JSON_SCORES_PATH)
-    player_data = game_state.get("players", {})
-    for p in player_data:
-        all_player_dashboard.append(get_player_dashboard(p))
+    for player_id, player_data in players.items():
+        player_puzzles = player_data.get("puzzles", {})
+        catalog = []
+
+        for p_id, p_data in puzzles.items():
+            entry = player_puzzles.get(p_id, {})
+            errors = entry.get("errors_count", 0)
+            solved = entry.get("solved", False)
+            locked = not can_attempt(errors) or solved
+
+            catalog.append({
+                "puzzle_id": p_id,
+                "num": p_data["num"],
+                "difficulty": p_data["difficulty"],
+                "question": p_data["question"],
+                "hint": p_data["hint"],
+                "solved": solved,
+                "locked": locked,
+                "errors_count": errors,
+                "remaining_attempts": max(0, MAX_ERRORS - errors),
+                "points_awarded": entry.get("points_awarded", 0),
+            })
+
+        all_player_dashboard.append({
+            "player_id": player_id,
+            "total_score": player_data.get("total_score", 0),
+            "hardcore_resolved": player_data.get("hardcore_resolved", False),
+            "puzzles": catalog,
+        })
+
     return all_player_dashboard
 
 def run_sandbox(query, user):
     """Exécute une requête saisie par le joueur et retourne les informations obtenues."""
     try:
-        res = execute_sandbox_query(DB_ENGINE, DB_SUPERVISOR, query, user, timeout_seconds=3.0)
+        res = sandbox.execute_sandbox_query(DB_ENGINE, DB_SUPERVISOR, query, user, timeout_seconds=3.0)
         return {
             "success": True,
             "columns": res.columns,
@@ -95,7 +129,7 @@ def run_sandbox(query, user):
             "execution_time_ms": res.execution_time_ms,
             "error": None,
         }
-    except (SandboxSecurityError, SandboxTimeoutError) as err:
+    except (sandbox.SandboxSecurityError, sandbox.SandboxTimeoutError) as err:
         return {
             "success": False,
             "columns": [],
@@ -114,10 +148,9 @@ def reveal_puzzle_hint(player_id, puzzle_id):
         return {"success": False, "message": "Énigme introuvable."}
 
     mark_hint_as_used(
-        file_path=JSON_SCORES_PATH,
+        DB_SUPERVISOR,
         player_id=player_id,
         puzzle_id=puzzle_id,
-        difficulty=puzzle["difficulty"],
     )
 
     return {
@@ -132,7 +165,7 @@ def submit_puzzle_answer(player_id, puzzle_id, user_answer):
     if not puzzle:
         return {"success": False, "message": "Énigme introuvable."}
 
-    game_state = load_game_data(JSON_SCORES_PATH)
+    game_state = load_game_data_from_db(DB_SUPERVISOR)    
     player_data = game_state.get("players", {}).get(player_id, {})
     existing = player_data.get("puzzles", {}).get(puzzle_id, {})
 
@@ -155,10 +188,9 @@ def submit_puzzle_answer(player_id, puzzle_id, user_answer):
     )
 
     updated_data = record_puzzle_submission(
-        file_path=JSON_SCORES_PATH,
+        DB_SUPERVISOR,
         player_id=player_id,
         puzzle_id=puzzle_id,
-        difficulty=puzzle["difficulty"],
         score_result=score_res,
         is_solved=comp_result.is_correct,
     )
@@ -173,3 +205,43 @@ def submit_puzzle_answer(player_id, puzzle_id, user_answer):
         "is_locked": score_res.is_locked,
         "total_score": updated_data["players"][player_id]["total_score"],
     }
+
+def load_all_player_ids():
+    """Récupère tous les identifiants de joueurs participants existants en base."""
+    query = text("""
+        SELECT nom 
+        FROM groupes
+        WHERE type = 'PARTICIPANT'
+        ORDER BY nom ASC
+    """)
+    with DB_SUPERVISOR.connect() as conn:
+        result = conn.execute(query)
+        return [row.nom for row in result]
+
+def create_player_account(player_id, player_password, player_status = 'ACTIF', player_type = 'PARTICIPANT'):
+    """Crée un compte dans la BD"""
+    stmt = text("INSERT INTO groupes (nom, mdp, statut, type) VALUES (:name, :password, :status, :type)")
+    with DB_SUPERVISOR.begin() as conn:
+        conn.execute(
+            stmt, 
+            {"name": player_id, "password": generate_password_hash(player_password), "status": player_status, "type": player_type},
+            )
+    
+    return f"Compte du joueur {player_id} créé avec succès !"
+
+def remove_player_account(player_id):
+    """Passe le statut d'un compte à supprimer en 'INACTIF'."""
+    stmt = text("UPDATE groupes SET statut = :status WHERE nom = :player_name")
+    with DB_SUPERVISOR.begin() as conn:
+        conn.execute(
+            stmt, {"status": 'INACTIF', "player_name": player_id}
+        )
+
+    return f"Compte du joueur {player_id} désactivé."
+
+def get_players_resolved_hardcore():
+    """Retourne une liste de tout les joueurs ayant résolu l'enigme hardcore."""
+    game_state = load_game_data_from_db(DB_SUPERVISOR)
+    players = game_state.get("players", {})
+    
+    return [player_id for player_id, data in players.items() if data.get("hardcore_resolved") is True]

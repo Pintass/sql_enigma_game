@@ -1,7 +1,9 @@
 import logging
 import os
+from dotenv import load_dotenv
 from flask import Flask, flash, render_template, request, redirect, Blueprint, session, url_for
 from werkzeug.security import generate_password_hash, check_password_hash
+from app.core import service as core
 #from core import service as core
 
 web_ui = Blueprint("web_ui", __name__)
@@ -23,13 +25,11 @@ CREATORS = [
     "Daniel Rodrigues Amorim",
 ]
 
-ENIGMES = [
-    {"id": "1", "title": "Énigme 01", "text": "Description01", "level": "1"},
-    {"id": "2", "title": "Énigme 02", "text": "Description02", "level": "1"},
-    {"id": "3", "title": "Énigme 03", "text": "Description03", "level": "2"},
-    {"id": "4", "title": "Énigme 04", "text": "Description04", "level": "3"},
-    {"id": "5", "title": "Énigme 05", "text": "Description05", "level": "4"},
-]
+ENIGMES = core.load_puzzles()
+CSS_FILES = {
+    "public": "style.css",
+    "iut": "police_style.css",
+}
 
 
 @auth_bp.route("/login", methods=["GET", "POST"])
@@ -61,14 +61,9 @@ def home():
     if not session.get("user"):
         return redirect(url_for("auth.login"))
 
-    # user_info = core.get_player_dashboard(session.get("user")) #lien avec le core
-    user_info = {
-        "player_id": "EQUIPE ALPHA",
-        "total_score": 67,
-        "puzzles": [{}, {}, {}, {}, {}, {}],
-    }
+    user_info = core.get_player_dashboard(session["user"])
 
-    return render_template("home.html", enigmes=ENIGMES, creators=CREATORS, user_info=user_info)
+    return render_template("home.html", enigmes=ENIGMES.values(), creators=CREATORS, user_info=user_info)
 
 
 def run_web():
@@ -77,8 +72,20 @@ def run_web():
 
 
 def create_app():
+    load_dotenv()
     app = Flask(__name__)
     app.config["SECRET_KEY"] = os.getenv("WEB_SECRET_KEY", "dev-secret-key")
+    css_mode = os.getenv("CSS_MODE", "public").strip().lower()
+    if css_mode not in CSS_FILES:
+        raise ValueError("CSS_MODE doit valoir 'public' ou 'iut'.")
+    app.config["CSS_MODE"] = css_mode
+
+    @app.context_processor
+    def inject_css_settings():
+        return {
+            "css_mode": app.config["CSS_MODE"],
+            "css_file": CSS_FILES[app.config["CSS_MODE"]],
+        }
 
     logging.basicConfig(
         level=logging.INFO,

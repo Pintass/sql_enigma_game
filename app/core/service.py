@@ -67,6 +67,7 @@ def get_player_dashboard(player_id):
             "errors_count": errors,
             "remaining_attempts": max(0, MAX_ERRORS - errors),
             "points_awarded": entry.get("points_awarded", 0),
+            "hint_used": entry.get("hint_used", False),
         })
 
     return {

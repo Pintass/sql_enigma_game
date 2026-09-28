@@ -1,4 +1,3 @@
-from score_enigma import ScoreResult
 from sqlalchemy import Engine, text
 
 
@@ -68,7 +67,6 @@ def record_puzzle_submission(
     engine,
     player_id,
     puzzle_id,
-    score_result: ScoreResult,
     is_solved,
 ):
     """Enregistre le résultat soumis par le joueur."""
@@ -80,11 +78,10 @@ def record_puzzle_submission(
         if is_solved:
             update_query = text("""
                 UPDATE reponses 
-                SET reussit = 1, pt_gain = :pts 
+                SET reussit = 1
                 WHERE nom = :nom AND num = :num
             """)
             conn.execute(update_query, {
-                "pts": score_result.points_awarded,
                 "nom": player_id,
                 "num": question_num,
             })

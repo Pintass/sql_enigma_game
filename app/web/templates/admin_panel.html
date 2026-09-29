@@ -20,7 +20,7 @@
                     <input type="number" id="score-{{ loop.index }}" name="score" value="{{ team.total_score }}" min="0" required onchange="this.form.submit()">
                     <input type="hidden" name="teamName" value="{{ team.player_id }}">
                 </form>
-                <form action="" method="POST" class="action-form admin-team-form">
+                <form action="{{ url_for('web_ui.delete_team', team_name=team.player_id) }}" method="POST" class="action-form admin-team-form">
                     <input type="hidden" name="teamName" value="{{ team.player_id }}">
                     <button type="submit">Supprimer l'équipe</button>
                 </form>

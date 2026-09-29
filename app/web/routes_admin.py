@@ -58,4 +58,15 @@ def add_team():
     password = request.form.get("password", "")
     core.create_player_account(team_name, password)
     return redirect(url_for("web_ui.admin"))
+
+@web_ui.route("/admin/supprimer_equipe/<team_name>", methods=["POST"])
+def delete_team(team_name):
+    if not session.get("user"):
+        return redirect(url_for("auth.login"))
+
+    if session.get("role") != "admin":
+        return redirect(url_for("web_ui.home"))
+
+    core.remove_player_account(team_name)
+    return redirect(url_for("web_ui.admin"))
     

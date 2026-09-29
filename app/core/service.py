@@ -12,7 +12,7 @@ from core.score_game import (
     record_puzzle_submission,
 )
 from sqlalchemy import text
-from werkzeug.security import generate_password_hash
+from werkzeug.security import generate_password_hash, check_password_hash
 
 DB_ENGINE = bdd_connexion.get_participant_engine()
 DB_SUPERVISOR = bdd_connexion.get_superviseur_engine()
@@ -244,3 +244,19 @@ def get_players_resolved_hardcore():
     players = game_state.get("players", {})
     
     return [player_id for player_id, data in players.items() if data.get("hardcore_resolved") is True]
+
+def connect_player(player_id, player_password):
+    """Permet de vérifier que le mot de passe renseigné par le joueur correspond à celui présent dans la base."""
+    query = text("SELECT mdp FROM groupes WHERE nom = :player_name")
+    with DB_SUPERVISOR.begin() as conn:
+        res = conn.scalar(query, {"player_name": player_id})
+    if res is None or not check_password_hash(res, player_password):
+        return {
+            "success" : False, 
+            "message": "Identifiants incorrects."
+            }
+    else:
+        return {
+            "success" : True, 
+            "message": "Connexion réussie."
+            }

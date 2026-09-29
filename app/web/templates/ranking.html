@@ -29,7 +29,7 @@
                 {% for puzzle in user.puzzles %}
                     {% if puzzle.solved %}
                         {% set progress.solved_count = progress.solved_count + 1 %}
-                        {% if puzzle.difficulty == "king" %}
+                        {% if puzzle.difficulty == "HARDCORE" %}
                             {% set progress.king_solved = True %}
                         {% endif %}
                     {% endif %}

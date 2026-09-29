@@ -14,7 +14,11 @@
         <div class="user-info">
             <h3>{{ user_info.player_id }}</h3>
             <p>Total Score: {{ user_info.total_score }}</p>
-            <span>Enigmes résolues: {{ user_info.puzzles | selectattr('solved') | list | length }}</span>
+            <span>{% if user_info.hardcore_resolved %}
+                <svg class="king-crown" role="img" aria-label="Énigme King résolue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 3 12h14l3-12-5 4-5-7-5 7-5-4Z"/><path d="M5 20h14"/></svg> 
+                {% else %}
+                <svg class="king-crown-disabled" role="img" aria-label="Énigme King résolue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 3 12h14l3-12-5 4-5-7-5 7-5-4Z"/><path d="M5 20h14"/></svg> 
+                {% endif %}Enigmes résolues: {{ user_info.puzzles | selectattr('solved') | list | length }}</span>
         </div>
     </section>
 

@@ -380,6 +380,24 @@ button:hover {
     border: 1px solid #3a3f47;
 }
 
+.king-crown {
+    display: inline-block;
+    width: 1.25em;
+    height: 1.25em;
+    color: #d4a72c;
+    vertical-align: -0.25em;
+    margin-right: 0.2em;
+}
+
+.king-crown-disabled {
+    display: inline-block;
+    width: 1.25em;
+    height: 1.25em;
+    color: #383838;
+    vertical-align: -0.25em;
+    margin-right: 0.2em;
+}
+
 .user-info ul {
     grid-column: 1 / -1;
     display: flex;
@@ -659,6 +677,10 @@ button:hover {
     background: #222;
     border: 2px solid #3a3f47;
     padding: 4px;
+}
+
+.schema-title {
+    color: #f0c243;
 }
 
 .schema_sql iframe {

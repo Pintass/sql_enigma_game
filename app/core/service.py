@@ -191,7 +191,6 @@ def submit_puzzle_answer(player_id, puzzle_id, user_answer):
         DB_SUPERVISOR,
         player_id=player_id,
         puzzle_id=puzzle_id,
-        score_result=score_res,
         is_solved=comp_result.is_correct,
     )
 

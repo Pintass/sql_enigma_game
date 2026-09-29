@@ -11,7 +11,8 @@ auth_bp = Blueprint("auth", __name__)
 
 users = {
     "admin_user": generate_password_hash("test"),
-    "simple_user": generate_password_hash("test")
+    "simple_user": generate_password_hash("test"),
+    "test": generate_password_hash("test") #étant le compte ajouté pour les tests
 }
 
 user_roles = {

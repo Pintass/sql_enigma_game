@@ -20,6 +20,20 @@ header {
     gap: 1rem;
 }
 
+.brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-shrink: 0;
+}
+
+.brand-logo {
+    display: block;
+    width: 48px;
+    height: 42px;
+    object-fit: contain;
+}
+
 .badge {
     font-size: 0.75rem;
     letter-spacing: 0.08em;

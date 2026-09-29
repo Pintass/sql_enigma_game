@@ -1,6 +1,6 @@
 from flask import redirect, render_template, request, session, url_for
 from app.core import service as core
-from .routes_auth import ENIGMES, web_ui
+from .routes_auth import web_ui
 
 @web_ui.route("/classement")
 def ranking_table():

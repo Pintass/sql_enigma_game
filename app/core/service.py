@@ -219,10 +219,15 @@ def load_all_player_ids():
 
 def create_player_account(player_id, player_password, player_status = 'ACTIF', player_type = 'PARTICIPANT'):
     """Crée un compte dans la BD"""
-    stmt = text("INSERT INTO groupes (nom, mdp, statut, type) VALUES (:name, :password, :status, :type)")
+    stmt1 = text("SELECT nom FROM groupes WHERE nom = :player_name")
+    with DB_SUPERVISOR.begin() as conn:
+        res = conn.scalar(stmt1, {"player_name": player_id})
+        if res is not None:
+            return f"Le compte {player_id} existe déjà."
+    stmt2 = text("INSERT INTO groupes (nom, mdp, statut, type) VALUES (:name, :password, :status, :type)")
     with DB_SUPERVISOR.begin() as conn:
         conn.execute(
-            stmt, 
+            stmt2, 
             {"name": player_id, "password": generate_password_hash(player_password), "status": player_status, "type": player_type},
             )
     
@@ -260,3 +265,5 @@ def connect_player(player_id, player_password):
             "success" : True, 
             "message": "Connexion réussie."
             }
+
+print(create_player_account("Equipe4", "test"))

@@ -265,5 +265,3 @@ def connect_player(player_id, player_password):
             "success" : True, 
             "message": "Connexion réussie."
             }
-
-print(create_player_account("Equipe4", "test"))

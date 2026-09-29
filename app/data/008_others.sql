@@ -16,3 +16,5 @@ GRANT SELECT ON enigma_game.jugements TO 'participant'@'%';
 CREATE USER 'superviseur'@'%' IDENTIFIED BY '2591C712F61C964+DF119/3';
 
 GRANT SELECT, INSERT, UPDATE, DELETE ON enigma_game.* TO 'superviseur'@'%';
+GRANT EXECUTE ON PROCEDURE enigma_game.questions_err_suppl TO 'superviseur'@'%';
+GRANT EXECUTE ON FUNCTION enigma_game.fscore_order TO 'superviseur'@'%';

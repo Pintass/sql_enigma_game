@@ -1,15 +1,16 @@
+START TRANSACTION;
 -- ------------------------------------------------------------
 -- ENQUETEURS (6 lignes)
 -- Un seul Commissaire (Q1), 3 Inspecteurs dont la moyenne
 -- d'ancienneté = 5 (Q3), un tel se terminant par 60 (Q10).
 -- ------------------------------------------------------------
 INSERT INTO enqueteurs (matricule, nom, prenom, telephone, email, anciennete, grade) VALUES
-('E001', 'Dupuis',  'Jean',   '0601020304', 'jean.dupuis@police.fr',   25, 'Commissaire'),
-('E002', 'Martin',  'Alice',  '0602030405', 'alice.martin@police.fr',   5, 'Inspecteur'),
-('E003', 'Bernard', 'Paul',   '0603040506', 'paul.bernard@police.fr',   7, 'Inspecteur'),
-('E004', 'Petit',   'Sophie', '0604050607', 'sophie.petit@police.fr',  12, 'Inspecteur supérieur'),
-('E005', 'Robert',  'Marie',  '0622222260', 'marie.robert@police.fr',   3, 'Inspecteur'),
-('E006', 'Durand',  'Luc',    '0605060708', 'luc.durand@police.fr',    15, 'Inspecteur supérieur');
+('E001', 'DUPUIS',  'Jean',   '0601020304', 'jean.dupuis@police.fr',   25, 'Commissaire'),
+('E002', 'MARTIN',  'Alice',  '0602030405', 'alice.martin@police.fr',   5, 'Inspecteur'),
+('E003', 'BERNARD', 'Paul',   '0603040506', 'paul.bernard@police.fr',   7, 'Inspecteur'),
+('E004', 'PETIT',   'Sophie', '0604050607', 'sophie.petit@police.fr',  12, 'Inspecteur supérieur'),
+('E005', 'ROBERT',  'Marie',  '0622222260', 'marie.robert@police.fr',   3, 'Inspecteur'),
+('E006', 'DURAND',  'Luc',    '0605060708', 'luc.durand@police.fr',    15, 'Inspecteur supérieur');
 
 -- ------------------------------------------------------------
 -- AFFAIRES (6 lignes, num_aff explicites à partir de 1000)

@@ -1,0 +1,61 @@
+from flask import redirect, render_template, request, session, url_for
+from app.core import service as core
+from .routes_auth import ENIGMES, web_ui
+
+@web_ui.route("/classement")
+def ranking_table():
+    if not session.get("user"):
+        return redirect(url_for("auth.login"))
+
+    if session.get("role") != "admin":
+        return redirect(url_for("web_ui.home"))
+
+    users_info = core.get_all_player_dashboard()
+    user_info = core.get_player_dashboard(session["user"])
+
+    return render_template("ranking.html", users_info=users_info, current_user_infos=user_info)
+
+@web_ui.route("/admin", methods=["GET", "POST"])
+def admin():
+    if not session.get("user"):
+        return redirect(url_for("auth.login"))
+
+    if session.get("role") != "admin":
+        return redirect(url_for("web_ui.home"))
+
+    if request.method == "POST" and request.form.get("score") is not None:
+        team_name = request.form.get("teamName", "").strip()
+        try:
+            score = max(0, int(request.form["score"]))
+        except (TypeError, ValueError):
+            return redirect(url_for("web_ui.admin"))
+
+        score_overrides = session.get("admin_score_overrides", {})
+        score_overrides[team_name] = score
+        session["admin_score_overrides"] = score_overrides
+        return redirect(url_for("web_ui.admin"))
+
+    users_info = core.get_all_player_dashboard()
+
+    score_overrides = session.get("admin_score_overrides", {})
+    for team in users_info:
+        if team["player_id"] in score_overrides:
+            team["total_score"] = score_overrides[team["player_id"]]
+
+
+    return render_template("admin_panel.html", users_info=users_info)
+
+
+@web_ui.route("/admin/ajouter_equipe", methods=["POST"])
+def add_team():
+    if not session.get("user"):
+        return redirect(url_for("auth.login"))
+
+    if session.get("role") != "admin":
+        return redirect(url_for("web_ui.home"))
+
+    team_name = request.form.get("teamName", "").strip()
+    password = request.form.get("password", "")
+    core.create_player_account(team_name, password)
+    return redirect(url_for("web_ui.admin"))
+    

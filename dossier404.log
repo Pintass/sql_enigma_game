@@ -1451,3 +1451,136 @@
 2026-09-26 21:18:58,488 [INFO]  * Debugger PIN: 594-948-344
 2026-09-26 21:19:49,097 [INFO] 127.0.0.1 - - [26/Sep/2026 21:19:49] "GET /classement HTTP/1.1" 200 -
 2026-09-26 21:19:49,258 [INFO] 127.0.0.1 - - [26/Sep/2026 21:19:49] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-29 22:11:41,505 [INFO] WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5001
+2026-09-29 22:11:41,507 [INFO] Press CTRL+C to quit
+2026-09-29 22:11:41,517 [INFO]  * Restarting with stat
+2026-09-29 22:11:42,916 [WARNING]  * Debugger is active!
+2026-09-29 22:11:42,927 [INFO]  * Debugger PIN: 594-948-344
+2026-09-29 22:11:46,782 [INFO] 127.0.0.1 - - [29/Sep/2026 22:11:46] "GET / HTTP/1.1" 200 -
+2026-09-29 22:11:46,963 [INFO] 127.0.0.1 - - [29/Sep/2026 22:11:46] "GET /static/css/police_style.css HTTP/1.1" 200 -
+2026-09-29 22:11:46,967 [INFO] 127.0.0.1 - - [29/Sep/2026 22:11:46] "GET /favicon.ico HTTP/1.1" 404 -
+2026-09-29 22:12:12,643 [INFO] 127.0.0.1 - - [29/Sep/2026 22:12:12] "GET /classement HTTP/1.1" 200 -
+2026-09-29 22:12:12,669 [INFO] 127.0.0.1 - - [29/Sep/2026 22:12:12] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-29 22:12:15,152 [INFO] 127.0.0.1 - - [29/Sep/2026 22:12:15] "GET /admin HTTP/1.1" 200 -
+2026-09-29 22:12:15,176 [INFO] 127.0.0.1 - - [29/Sep/2026 22:12:15] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-29 22:12:18,948 [INFO] 127.0.0.1 - - [29/Sep/2026 22:12:18] "GET /classement HTTP/1.1" 200 -
+2026-09-29 22:12:18,971 [INFO] 127.0.0.1 - - [29/Sep/2026 22:12:18] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-29 22:12:21,639 [INFO] 127.0.0.1 - - [29/Sep/2026 22:12:21] "GET / HTTP/1.1" 200 -
+2026-09-29 22:12:21,661 [INFO] 127.0.0.1 - - [29/Sep/2026 22:12:21] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-29 22:12:25,244 [INFO] 127.0.0.1 - - [29/Sep/2026 22:12:25] "GET /enigme/19 HTTP/1.1" 200 -
+2026-09-29 22:12:25,270 [INFO] 127.0.0.1 - - [29/Sep/2026 22:12:25] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-29 22:14:56,276 [INFO] 127.0.0.1 - - [29/Sep/2026 22:14:56] "POST /enigme/19/indice HTTP/1.1" 500 -
+2026-09-29 22:14:56,323 [INFO] 127.0.0.1 - - [29/Sep/2026 22:14:56] "GET /enigme/19/indice?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 200 -
+2026-09-29 22:14:56,335 [INFO] 127.0.0.1 - - [29/Sep/2026 22:14:56] "GET /enigme/19/indice?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 200 -
+2026-09-29 22:14:56,344 [INFO] 127.0.0.1 - - [29/Sep/2026 22:14:56] "GET /enigme/19/indice?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1" 200 -
+2026-09-29 22:14:56,349 [INFO] 127.0.0.1 - - [29/Sep/2026 22:14:56] "GET /enigme/19/indice?__debugger__=yes&cmd=resource&f=console.png&s=cbIm1ajB9x8P74ajpEzq HTTP/1.1" 200 -
+2026-09-29 22:15:21,961 [INFO] 127.0.0.1 - - [29/Sep/2026 22:15:21] "GET /enigme/19 HTTP/1.1" 200 -
+2026-09-29 22:15:21,978 [INFO] 127.0.0.1 - - [29/Sep/2026 22:15:21] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-29 22:15:23,709 [INFO] 127.0.0.1 - - [29/Sep/2026 22:15:23] "GET / HTTP/1.1" 200 -
+2026-09-29 22:15:23,731 [INFO] 127.0.0.1 - - [29/Sep/2026 22:15:23] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-29 22:15:30,729 [INFO] 127.0.0.1 - - [29/Sep/2026 22:15:30] "GET /enigme/1 HTTP/1.1" 200 -
+2026-09-29 22:15:30,750 [INFO] 127.0.0.1 - - [29/Sep/2026 22:15:30] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-29 22:15:34,960 [INFO] 127.0.0.1 - - [29/Sep/2026 22:15:34] "POST /enigme/1/indice HTTP/1.1" 500 -
+2026-09-29 22:15:34,991 [INFO] 127.0.0.1 - - [29/Sep/2026 22:15:34] "GET /enigme/1/indice?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 200 -
+2026-09-29 22:15:34,992 [INFO] 127.0.0.1 - - [29/Sep/2026 22:15:34] "GET /enigme/1/indice?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 200 -
+2026-09-29 22:15:35,009 [INFO] 127.0.0.1 - - [29/Sep/2026 22:15:35] "GET /enigme/1/indice?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1" 200 -
+2026-09-29 22:15:35,016 [INFO] 127.0.0.1 - - [29/Sep/2026 22:15:35] "GET /enigme/1/indice?__debugger__=yes&cmd=resource&f=console.png&s=cbIm1ajB9x8P74ajpEzq HTTP/1.1" 200 -
+2026-09-29 22:16:02,176 [INFO] 127.0.0.1 - - [29/Sep/2026 22:16:02] "POST /enigme/1/indice HTTP/1.1" 500 -
+2026-09-29 22:16:02,207 [INFO] 127.0.0.1 - - [29/Sep/2026 22:16:02] "GET /enigme/1/indice?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 304 -
+2026-09-29 22:16:02,207 [INFO] 127.0.0.1 - - [29/Sep/2026 22:16:02] "GET /enigme/1/indice?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 304 -
+2026-09-29 22:16:02,217 [INFO] 127.0.0.1 - - [29/Sep/2026 22:16:02] "GET /enigme/1/indice?__debugger__=yes&cmd=resource&f=console.png&s=cbIm1ajB9x8P74ajpEzq HTTP/1.1" 304 -
+2026-09-29 22:19:40,770 [INFO]  * Detected change in 'C:\\Users\\dr805\\Documents\\dossier_404\\dossier404\\app\\web\\routes_admin.py', reloading
+2026-09-29 22:19:40,890 [INFO]  * Restarting with stat
+2026-09-29 22:19:42,233 [WARNING]  * Debugger is active!
+2026-09-29 22:19:42,243 [INFO]  * Debugger PIN: 594-948-344
+2026-09-29 22:19:49,476 [INFO] 127.0.0.1 - - [29/Sep/2026 22:19:49] "GET /admin HTTP/1.1" 200 -
+2026-09-29 22:19:49,643 [INFO] 127.0.0.1 - - [29/Sep/2026 22:19:49] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-29 22:21:34,526 [INFO] 127.0.0.1 - - [29/Sep/2026 22:21:34] "GET /classement HTTP/1.1" 200 -
+2026-09-29 22:21:34,559 [INFO] 127.0.0.1 - - [29/Sep/2026 22:21:34] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-29 22:21:37,535 [INFO] 127.0.0.1 - - [29/Sep/2026 22:21:37] "GET /admin HTTP/1.1" 200 -
+2026-09-29 22:21:37,563 [INFO] 127.0.0.1 - - [29/Sep/2026 22:21:37] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-29 22:21:57,815 [INFO] 127.0.0.1 - - [29/Sep/2026 22:21:57] "GET /admin HTTP/1.1" 200 -
+2026-09-29 22:21:57,831 [INFO] 127.0.0.1 - - [29/Sep/2026 22:21:57] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-29 22:26:40,803 [INFO]  * Detected change in 'C:\\Users\\dr805\\Documents\\dossier_404\\dossier404\\app\\web\\routes_admin.py', reloading
+2026-09-29 22:26:40,913 [INFO]  * Restarting with stat
+2026-09-29 22:26:42,421 [WARNING]  * Debugger is active!
+2026-09-29 22:26:42,431 [INFO]  * Debugger PIN: 594-948-344
+2026-09-29 22:26:42,620 [INFO] 127.0.0.1 - - [29/Sep/2026 22:26:42] "GET /admin HTTP/1.1" 200 -
+2026-09-29 22:26:42,772 [INFO] 127.0.0.1 - - [29/Sep/2026 22:26:42] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-29 22:26:47,402 [INFO] 127.0.0.1 - - [29/Sep/2026 22:26:47] "POST /admin/ajouter_equipe HTTP/1.1" 404 -
+2026-09-29 22:26:52,298 [INFO]  * Detected change in 'C:\\Users\\dr805\\Documents\\dossier_404\\dossier404\\app\\web\\routes_admin.py', reloading
+2026-09-29 22:26:52,477 [INFO]  * Restarting with stat
+2026-09-29 22:26:54,167 [WARNING]  * Debugger is active!
+2026-09-29 22:26:54,177 [INFO]  * Debugger PIN: 594-948-344
+2026-09-29 22:26:56,504 [INFO]  * Detected change in 'C:\\Users\\dr805\\Documents\\dossier_404\\dossier404\\app\\web\\routes_admin.py', reloading
+2026-09-29 22:26:56,817 [INFO]  * Restarting with stat
+2026-09-29 22:26:58,545 [WARNING]  * Debugger is active!
+2026-09-29 22:26:58,555 [INFO]  * Debugger PIN: 594-948-344
+2026-09-29 22:27:28,246 [INFO] 127.0.0.1 - - [29/Sep/2026 22:27:28] "POST /admin/ajouter_equipe HTTP/1.1" 404 -
+2026-09-29 22:27:31,052 [INFO] 127.0.0.1 - - [29/Sep/2026 22:27:31] "POST /admin/ajouter_equipe HTTP/1.1" 404 -
+2026-09-29 22:27:53,618 [INFO]  * Detected change in 'C:\\Users\\dr805\\Documents\\dossier_404\\dossier404\\app\\web\\routes_game.py', reloading
+2026-09-29 22:27:53,911 [INFO]  * Restarting with stat
+2026-09-29 22:27:55,780 [WARNING]  * Debugger is active!
+2026-09-29 22:27:55,791 [INFO]  * Debugger PIN: 594-948-344
+2026-09-29 22:29:16,138 [INFO] 127.0.0.1 - - [29/Sep/2026 22:29:16] "GET /classement HTTP/1.1" 404 -
+2026-09-29 22:29:18,258 [INFO] 127.0.0.1 - - [29/Sep/2026 22:29:18] "GET /classement HTTP/1.1" 404 -
+2026-09-29 22:29:22,055 [INFO] 127.0.0.1 - - [29/Sep/2026 22:29:22] "GET / HTTP/1.1" 500 -
+2026-09-29 22:29:22,281 [INFO] 127.0.0.1 - - [29/Sep/2026 22:29:22] "GET /?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 200 -
+2026-09-29 22:29:22,296 [INFO] 127.0.0.1 - - [29/Sep/2026 22:29:22] "GET /?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 200 -
+2026-09-29 22:29:22,320 [INFO] 127.0.0.1 - - [29/Sep/2026 22:29:22] "GET /?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1" 200 -
+2026-09-29 22:29:22,324 [INFO] 127.0.0.1 - - [29/Sep/2026 22:29:22] "GET /?__debugger__=yes&cmd=resource&f=console.png&s=DokzS3IOicEUEFtoVaRu HTTP/1.1" 200 -
+2026-09-29 22:29:30,537 [INFO] 127.0.0.1 - - [29/Sep/2026 22:29:30] "GET /login HTTP/1.1" 500 -
+2026-09-29 22:29:30,557 [INFO] 127.0.0.1 - - [29/Sep/2026 22:29:30] "GET /login?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 200 -
+2026-09-29 22:29:30,557 [INFO] 127.0.0.1 - - [29/Sep/2026 22:29:30] "GET /login?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 200 -
+2026-09-29 22:29:30,576 [INFO] 127.0.0.1 - - [29/Sep/2026 22:29:30] "GET /login?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1" 200 -
+2026-09-29 22:29:30,584 [INFO] 127.0.0.1 - - [29/Sep/2026 22:29:30] "GET /login?__debugger__=yes&cmd=resource&f=console.png&s=DokzS3IOicEUEFtoVaRu HTTP/1.1" 200 -
+2026-09-29 22:29:42,796 [INFO] WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5001
+2026-09-29 22:29:42,797 [INFO] Press CTRL+C to quit
+2026-09-29 22:29:42,799 [INFO]  * Restarting with stat
+2026-09-29 22:29:44,039 [WARNING]  * Debugger is active!
+2026-09-29 22:29:44,050 [INFO]  * Debugger PIN: 594-948-344
+2026-09-29 22:29:44,163 [INFO] 127.0.0.1 - - [29/Sep/2026 22:29:44] "GET /login HTTP/1.1" 500 -
+2026-09-29 22:29:44,388 [INFO] 127.0.0.1 - - [29/Sep/2026 22:29:44] "GET /login?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 304 -
+2026-09-29 22:29:44,393 [INFO] 127.0.0.1 - - [29/Sep/2026 22:29:44] "GET /login?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 304 -
+2026-09-29 22:29:44,405 [INFO] 127.0.0.1 - - [29/Sep/2026 22:29:44] "GET /login?__debugger__=yes&cmd=resource&f=console.png&s=zAR4aBXqNEzPHArXggdG HTTP/1.1" 200 -
+2026-09-29 22:30:42,107 [INFO]  * Detected change in 'C:\\Users\\dr805\\Documents\\dossier_404\\dossier404\\app\\web\\routes_auth.py', reloading
+2026-09-29 22:30:42,262 [INFO]  * Restarting with stat
+2026-09-29 22:30:43,993 [WARNING]  * Debugger is active!
+2026-09-29 22:30:44,006 [INFO]  * Debugger PIN: 594-948-344
+2026-09-29 22:32:00,781 [INFO]  * Detected change in 'C:\\Users\\dr805\\Documents\\dossier_404\\dossier404\\app\\web\\routes_auth.py', reloading
+2026-09-29 22:32:00,890 [INFO]  * Restarting with stat
+2026-09-29 22:32:02,729 [WARNING]  * Debugger is active!
+2026-09-29 22:32:02,741 [INFO]  * Debugger PIN: 594-948-344
+2026-09-29 22:32:07,833 [INFO] 127.0.0.1 - - [29/Sep/2026 22:32:07] "GET /login HTTP/1.1" 200 -
+2026-09-29 22:32:07,996 [INFO] 127.0.0.1 - - [29/Sep/2026 22:32:07] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-29 22:32:09,672 [INFO] 127.0.0.1 - - [29/Sep/2026 22:32:09] "GET /admin HTTP/1.1" 200 -
+2026-09-29 22:32:09,855 [INFO] 127.0.0.1 - - [29/Sep/2026 22:32:09] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-29 22:32:18,143 [INFO] 127.0.0.1 - - [29/Sep/2026 22:32:18] "POST /admin/ajouter_equipe HTTP/1.1" 302 -
+2026-09-29 22:32:18,267 [INFO] 127.0.0.1 - - [29/Sep/2026 22:32:18] "GET /admin HTTP/1.1" 200 -
+2026-09-29 22:32:18,299 [INFO] 127.0.0.1 - - [29/Sep/2026 22:32:18] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-29 22:32:22,246 [INFO] 127.0.0.1 - - [29/Sep/2026 22:32:22] "POST /logout HTTP/1.1" 302 -
+2026-09-29 22:32:22,255 [INFO] 127.0.0.1 - - [29/Sep/2026 22:32:22] "GET /login HTTP/1.1" 200 -
+2026-09-29 22:32:22,286 [INFO] 127.0.0.1 - - [29/Sep/2026 22:32:22] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-29 22:32:26,027 [INFO] 127.0.0.1 - - [29/Sep/2026 22:32:26] "GET /classement HTTP/1.1" 302 -
+2026-09-29 22:32:26,037 [INFO] 127.0.0.1 - - [29/Sep/2026 22:32:26] "GET /login HTTP/1.1" 200 -
+2026-09-29 22:32:26,064 [INFO] 127.0.0.1 - - [29/Sep/2026 22:32:26] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-29 22:32:30,222 [INFO] 127.0.0.1 - - [29/Sep/2026 22:32:30] "GET /classement HTTP/1.1" 302 -
+2026-09-29 22:32:30,226 [INFO] 127.0.0.1 - - [29/Sep/2026 22:32:30] "GET /login HTTP/1.1" 200 -
+2026-09-29 22:32:30,255 [INFO] 127.0.0.1 - - [29/Sep/2026 22:32:30] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-29 22:32:32,993 [INFO] 127.0.0.1 - - [29/Sep/2026 22:32:32] "POST /login HTTP/1.1" 200 -
+2026-09-29 22:32:33,040 [INFO] 127.0.0.1 - - [29/Sep/2026 22:32:33] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-29 22:33:46,811 [INFO] 127.0.0.1 - - [29/Sep/2026 22:33:46] "POST /login HTTP/1.1" 302 -
+2026-09-29 22:33:46,907 [INFO] 127.0.0.1 - - [29/Sep/2026 22:33:46] "GET / HTTP/1.1" 200 -
+2026-09-29 22:33:46,943 [INFO] 127.0.0.1 - - [29/Sep/2026 22:33:46] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-29 22:33:49,334 [INFO] 127.0.0.1 - - [29/Sep/2026 22:33:49] "GET /classement HTTP/1.1" 200 -
+2026-09-29 22:33:49,359 [INFO] 127.0.0.1 - - [29/Sep/2026 22:33:49] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-29 22:34:41,528 [INFO] 127.0.0.1 - - [29/Sep/2026 22:34:41] "GET /admin HTTP/1.1" 200 -
+2026-09-29 22:34:41,553 [INFO] 127.0.0.1 - - [29/Sep/2026 22:34:41] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-29 22:34:42,627 [INFO] 127.0.0.1 - - [29/Sep/2026 22:34:42] "GET /classement HTTP/1.1" 200 -
+2026-09-29 22:34:42,648 [INFO] 127.0.0.1 - - [29/Sep/2026 22:34:42] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-29 22:34:54,588 [INFO]  * Detected change in 'C:\\Users\\dr805\\Documents\\dossier_404\\dossier404\\app\\web\\routes_admin.py', reloading
+2026-09-29 22:34:54,860 [INFO]  * Restarting with stat
+2026-09-29 22:34:56,595 [WARNING]  * Debugger is active!
+2026-09-29 22:34:56,606 [INFO]  * Debugger PIN: 594-948-344

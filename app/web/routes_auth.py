@@ -102,7 +102,7 @@ def create_app():
         logging.exception(error)
         return redirect(url_for("auth.login"))
 
-    from . import routes_game
+    from . import routes_admin, routes_game
 
     app.register_blueprint(auth_bp, url_prefix="/")
     app.register_blueprint(web_ui, url_prefix="/")

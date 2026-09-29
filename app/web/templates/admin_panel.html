@@ -32,12 +32,12 @@
 
     <section class="form-section admin-section">
         <h3>Ajouter une équipe</h3>
-        <form action="" method="POST" class="action-form">
+        <form action="{{ url_for('web_ui.add_team') }}" method="POST" class="action-form">
             <div class="admin-create-fields">
                 <label for="teamName">Nom de l'équipe</label>
                 <input type="text" id="teamName" name="teamName" placeholder="Team CHI" required autocomplete="off">
-                <label for="id_etu">Nom de l'équipe</label>
-                <input type="text" id="id_etu" name="id_etu" placeholder="22400735, 22400736, 22400738..." required autocomplete="off">
+                <label for="password">Mot de passe</label>
+                <input type="password" id="password" name="password" placeholder="Mot de passe" required autocomplete="off">
                 <button type="submit">Créer l'équipe</button>
             </div>
         </form>

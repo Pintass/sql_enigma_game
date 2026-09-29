@@ -27,7 +27,7 @@
                 <h3>{{ user.player_id }}</h3>
                 {% set progress = namespace(solved_count=0, king_solved=False) %}
                 {% for puzzle in user.puzzles %}
-                    {% if puzzle.solved is defined and puzzle.solved %}
+                    {% if puzzle.solved %}
                         {% set progress.solved_count = progress.solved_count + 1 %}
                         {% if puzzle.difficulty == "king" %}
                             {% set progress.king_solved = True %}

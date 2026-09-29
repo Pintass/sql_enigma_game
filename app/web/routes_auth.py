@@ -9,12 +9,6 @@ from app.core import service as core
 web_ui = Blueprint("web_ui", __name__)
 auth_bp = Blueprint("auth", __name__)
 
-users = {
-    "admin_user": generate_password_hash("test"),
-    "simple_user": generate_password_hash("test"),
-    "test": generate_password_hash("test") #étant le compte ajouté pour les tests
-}
-
 user_roles = {
     "admin_user": "admin",
     "simple_user": "user"
@@ -39,7 +33,9 @@ def login():
         username = request.form.get("team_name")
         password = request.form.get("password")
 
-        if username in users and check_password_hash(users.get(username), password):
+        conn = core.connect_player(username, password)
+
+        if conn.get('success'):
             session["user"] = username
             session["role"] = user_roles.get(username, "user")
             flash("Connexion réussie.", "success")

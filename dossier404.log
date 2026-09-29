@@ -1658,3 +1658,97 @@
 2026-09-29 22:59:39,979 [INFO]  * Restarting with stat
 2026-09-29 22:59:41,444 [WARNING]  * Debugger is active!
 2026-09-29 22:59:41,454 [INFO]  * Debugger PIN: 594-948-344
+2026-09-29 23:05:09,086 [INFO] 127.0.0.1 - - [29/Sep/2026 23:05:09] "GET /classement HTTP/1.1" 200 -
+2026-09-29 23:05:09,236 [INFO] 127.0.0.1 - - [29/Sep/2026 23:05:09] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-29 23:05:09,241 [INFO] 127.0.0.1 - - [29/Sep/2026 23:05:09] "GET /static/img/dossier404.png HTTP/1.1" 304 -
+2026-09-29 23:05:11,072 [INFO] 127.0.0.1 - - [29/Sep/2026 23:05:11] "GET /admin HTTP/1.1" 200 -
+2026-09-29 23:05:11,101 [INFO] 127.0.0.1 - - [29/Sep/2026 23:05:11] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-29 23:05:11,106 [INFO] 127.0.0.1 - - [29/Sep/2026 23:05:11] "GET /static/img/dossier404.png HTTP/1.1" 304 -
+2026-09-30 00:27:03,721 [INFO]  * Detected change in 'C:\\Users\\dr805\\Documents\\dossier_404\\dossier404\\app\\core\\service.py', reloading
+2026-09-30 00:27:03,959 [INFO]  * Restarting with stat
+2026-09-30 00:27:06,095 [WARNING]  * Debugger is active!
+2026-09-30 00:27:06,107 [INFO]  * Debugger PIN: 594-948-344
+2026-09-30 00:27:09,877 [INFO] 127.0.0.1 - - [30/Sep/2026 00:27:09] "GET /admin HTTP/1.1" 200 -
+2026-09-30 00:27:10,020 [INFO] 127.0.0.1 - - [30/Sep/2026 00:27:10] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-30 00:27:10,025 [INFO] 127.0.0.1 - - [30/Sep/2026 00:27:10] "GET /static/img/dossier404.png HTTP/1.1" 304 -
+2026-09-30 00:27:13,361 [INFO] 127.0.0.1 - - [30/Sep/2026 00:27:13] "GET / HTTP/1.1" 200 -
+2026-09-30 00:27:13,390 [INFO] 127.0.0.1 - - [30/Sep/2026 00:27:13] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-30 00:27:13,396 [INFO] 127.0.0.1 - - [30/Sep/2026 00:27:13] "GET /static/img/dossier404.png HTTP/1.1" 304 -
+2026-09-30 00:27:15,212 [INFO] 127.0.0.1 - - [30/Sep/2026 00:27:15] "POST /logout HTTP/1.1" 302 -
+2026-09-30 00:27:15,222 [INFO] 127.0.0.1 - - [30/Sep/2026 00:27:15] "GET /login HTTP/1.1" 200 -
+2026-09-30 00:27:15,251 [INFO] 127.0.0.1 - - [30/Sep/2026 00:27:15] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-30 00:27:15,257 [INFO] 127.0.0.1 - - [30/Sep/2026 00:27:15] "GET /static/img/dossier404.png HTTP/1.1" 304 -
+2026-09-30 00:27:23,920 [INFO] 127.0.0.1 - - [30/Sep/2026 00:27:23] "POST /login HTTP/1.1" 302 -
+2026-09-30 00:27:24,021 [INFO] 127.0.0.1 - - [30/Sep/2026 00:27:24] "GET / HTTP/1.1" 200 -
+2026-09-30 00:27:24,061 [INFO] 127.0.0.1 - - [30/Sep/2026 00:27:24] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-30 00:27:24,065 [INFO] 127.0.0.1 - - [30/Sep/2026 00:27:24] "GET /static/img/dossier404.png HTTP/1.1" 304 -
+2026-09-30 00:27:26,555 [INFO] 127.0.0.1 - - [30/Sep/2026 00:27:26] "GET /enigme/1 HTTP/1.1" 200 -
+2026-09-30 00:27:26,585 [INFO] 127.0.0.1 - - [30/Sep/2026 00:27:26] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-30 00:27:26,589 [INFO] 127.0.0.1 - - [30/Sep/2026 00:27:26] "GET /static/img/dossier404.png HTTP/1.1" 304 -
+2026-09-30 00:27:43,347 [INFO] 127.0.0.1 - - [30/Sep/2026 00:27:43] "POST /enigme/1/reponse HTTP/1.1" 302 -
+2026-09-30 00:27:43,445 [INFO] 127.0.0.1 - - [30/Sep/2026 00:27:43] "GET /enigme/1 HTTP/1.1" 200 -
+2026-09-30 00:27:43,475 [INFO] 127.0.0.1 - - [30/Sep/2026 00:27:43] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-30 00:27:43,480 [INFO] 127.0.0.1 - - [30/Sep/2026 00:27:43] "GET /static/img/dossier404.png HTTP/1.1" 304 -
+2026-09-30 00:28:05,614 [INFO] 127.0.0.1 - - [30/Sep/2026 00:28:05] "GET / HTTP/1.1" 200 -
+2026-09-30 00:28:05,649 [INFO] 127.0.0.1 - - [30/Sep/2026 00:28:05] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-30 00:28:05,655 [INFO] 127.0.0.1 - - [30/Sep/2026 00:28:05] "GET /static/img/dossier404.png HTTP/1.1" 304 -
+2026-09-30 00:28:06,076 [INFO] 127.0.0.1 - - [30/Sep/2026 00:28:06] "POST /logout HTTP/1.1" 302 -
+2026-09-30 00:28:06,082 [INFO] 127.0.0.1 - - [30/Sep/2026 00:28:06] "GET /login HTTP/1.1" 200 -
+2026-09-30 00:28:06,115 [INFO] 127.0.0.1 - - [30/Sep/2026 00:28:06] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-30 00:28:06,118 [INFO] 127.0.0.1 - - [30/Sep/2026 00:28:06] "GET /static/img/dossier404.png HTTP/1.1" 304 -
+2026-09-30 00:28:10,615 [INFO] 127.0.0.1 - - [30/Sep/2026 00:28:10] "POST /login HTTP/1.1" 302 -
+2026-09-30 00:28:10,728 [INFO] 127.0.0.1 - - [30/Sep/2026 00:28:10] "GET / HTTP/1.1" 200 -
+2026-09-30 00:28:10,830 [INFO] 127.0.0.1 - - [30/Sep/2026 00:28:10] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-30 00:28:10,837 [INFO] 127.0.0.1 - - [30/Sep/2026 00:28:10] "GET /static/img/dossier404.png HTTP/1.1" 304 -
+2026-09-30 00:28:12,217 [INFO] 127.0.0.1 - - [30/Sep/2026 00:28:12] "GET /classement HTTP/1.1" 200 -
+2026-09-30 00:28:12,256 [INFO] 127.0.0.1 - - [30/Sep/2026 00:28:12] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-30 00:28:12,261 [INFO] 127.0.0.1 - - [30/Sep/2026 00:28:12] "GET /static/img/dossier404.png HTTP/1.1" 304 -
+2026-09-30 00:28:28,978 [INFO] 127.0.0.1 - - [30/Sep/2026 00:28:28] "GET /admin HTTP/1.1" 200 -
+2026-09-30 00:28:29,003 [INFO] 127.0.0.1 - - [30/Sep/2026 00:28:29] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-30 00:28:29,009 [INFO] 127.0.0.1 - - [30/Sep/2026 00:28:29] "GET /static/img/dossier404.png HTTP/1.1" 304 -
+2026-09-30 00:33:31,362 [INFO] 127.0.0.1 - - [30/Sep/2026 00:33:31] "POST /admin HTTP/1.1" 302 -
+2026-09-30 00:33:31,458 [INFO] 127.0.0.1 - - [30/Sep/2026 00:33:31] "GET /admin HTTP/1.1" 200 -
+2026-09-30 00:33:31,481 [INFO] 127.0.0.1 - - [30/Sep/2026 00:33:31] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-30 00:33:31,485 [INFO] 127.0.0.1 - - [30/Sep/2026 00:33:31] "GET /static/img/dossier404.png HTTP/1.1" 304 -
+2026-09-30 00:33:31,923 [INFO] 127.0.0.1 - - [30/Sep/2026 00:33:31] "POST /admin HTTP/1.1" 302 -
+2026-09-30 00:33:32,010 [INFO] 127.0.0.1 - - [30/Sep/2026 00:33:32] "GET /admin HTTP/1.1" 200 -
+2026-09-30 00:33:32,029 [INFO] 127.0.0.1 - - [30/Sep/2026 00:33:32] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-30 00:33:32,032 [INFO] 127.0.0.1 - - [30/Sep/2026 00:33:32] "GET /static/img/dossier404.png HTTP/1.1" 304 -
+2026-09-30 00:36:37,950 [INFO]  * Detected change in 'C:\\Users\\dr805\\Documents\\dossier_404\\dossier404\\app\\web\\routes_auth.py', reloading
+2026-09-30 00:36:38,058 [INFO]  * Restarting with stat
+2026-09-30 00:36:39,568 [WARNING]  * Debugger is active!
+2026-09-30 00:36:39,578 [INFO]  * Debugger PIN: 594-948-344
+2026-09-30 00:37:20,278 [INFO]  * Detected change in 'C:\\Users\\dr805\\Documents\\dossier_404\\dossier404\\app\\web\\routes_auth.py', reloading
+2026-09-30 00:37:20,387 [INFO]  * Restarting with stat
+2026-09-30 00:37:21,640 [WARNING]  * Debugger is active!
+2026-09-30 00:37:21,650 [INFO]  * Debugger PIN: 594-948-344
+2026-09-30 00:37:22,124 [INFO] 127.0.0.1 - - [30/Sep/2026 00:37:22] "GET /admin HTTP/1.1" 200 -
+2026-09-30 00:37:22,257 [INFO] 127.0.0.1 - - [30/Sep/2026 00:37:22] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-30 00:37:22,262 [INFO] 127.0.0.1 - - [30/Sep/2026 00:37:22] "GET /static/img/dossier404.png HTTP/1.1" 304 -
+2026-09-30 00:37:23,640 [INFO] 127.0.0.1 - - [30/Sep/2026 00:37:23] "GET / HTTP/1.1" 200 -
+2026-09-30 00:37:23,666 [INFO] 127.0.0.1 - - [30/Sep/2026 00:37:23] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-30 00:37:23,671 [INFO] 127.0.0.1 - - [30/Sep/2026 00:37:23] "GET /static/img/dossier404.png HTTP/1.1" 304 -
+2026-09-30 00:37:24,232 [INFO] 127.0.0.1 - - [30/Sep/2026 00:37:24] "POST /logout HTTP/1.1" 302 -
+2026-09-30 00:37:24,241 [INFO] 127.0.0.1 - - [30/Sep/2026 00:37:24] "GET /login HTTP/1.1" 200 -
+2026-09-30 00:37:24,271 [INFO] 127.0.0.1 - - [30/Sep/2026 00:37:24] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-30 00:37:24,274 [INFO] 127.0.0.1 - - [30/Sep/2026 00:37:24] "GET /static/img/dossier404.png HTTP/1.1" 304 -
+2026-09-30 00:37:27,477 [INFO] 127.0.0.1 - - [30/Sep/2026 00:37:27] "POST /login HTTP/1.1" 500 -
+2026-09-30 00:37:27,508 [INFO] 127.0.0.1 - - [30/Sep/2026 00:37:27] "GET /login?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 304 -
+2026-09-30 00:37:27,508 [INFO] 127.0.0.1 - - [30/Sep/2026 00:37:27] "GET /login?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 304 -
+2026-09-30 00:37:27,524 [INFO] 127.0.0.1 - - [30/Sep/2026 00:37:27] "GET /login?__debugger__=yes&cmd=resource&f=console.png&s=5CtA4ViDFByOEvMA9exu HTTP/1.1" 200 -
+2026-09-30 00:37:51,670 [INFO]  * Detected change in 'C:\\Users\\dr805\\Documents\\dossier_404\\dossier404\\app\\web\\routes_auth.py', reloading
+2026-09-30 00:37:51,782 [INFO]  * Restarting with stat
+2026-09-30 00:37:53,041 [WARNING]  * Debugger is active!
+2026-09-30 00:37:53,053 [INFO]  * Debugger PIN: 594-948-344
+2026-09-30 00:37:55,506 [INFO] 127.0.0.1 - - [30/Sep/2026 00:37:55] "POST /login HTTP/1.1" 302 -
+2026-09-30 00:37:55,617 [INFO] 127.0.0.1 - - [30/Sep/2026 00:37:55] "GET / HTTP/1.1" 200 -
+2026-09-30 00:37:55,749 [INFO] 127.0.0.1 - - [30/Sep/2026 00:37:55] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-09-30 00:37:55,754 [INFO] 127.0.0.1 - - [30/Sep/2026 00:37:55] "GET /static/img/dossier404.png HTTP/1.1" 304 -
+2026-09-30 00:38:04,074 [INFO]  * Detected change in 'C:\\Users\\dr805\\Documents\\dossier_404\\dossier404\\app\\web\\routes_auth.py', reloading
+2026-09-30 00:38:04,184 [INFO]  * Restarting with stat
+2026-09-30 00:38:05,434 [WARNING]  * Debugger is active!
+2026-09-30 00:38:05,444 [INFO]  * Debugger PIN: 594-948-344
+2026-09-30 00:38:55,974 [INFO]  * Detected change in 'C:\\Users\\dr805\\Documents\\dossier_404\\dossier404\\app\\web\\routes_auth.py', reloading
+2026-09-30 00:38:56,149 [INFO]  * Restarting with stat
+2026-09-30 00:38:57,198 [WARNING]  * Debugger is active!
+2026-09-30 00:38:57,209 [INFO]  * Debugger PIN: 594-948-344

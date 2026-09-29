@@ -2,11 +2,11 @@ import sys
 from pathlib import Path
 
 sys.path.append(str(Path(__file__).resolve().parent.parent))
-from comparator import compare_answer
+from core.comparator import compare_answer
 from data import bdd_connexion
 from sandboxes import sandbox
-from score_enigma import MAX_ERRORS, can_attempt, evaluate_answer
-from score_game import (
+from core.score_enigma import MAX_ERRORS, can_attempt, evaluate_answer
+from core.score_game import (
     load_game_data_from_db,
     mark_hint_as_used,
     record_puzzle_submission,

@@ -1,6 +1,6 @@
 from flask import redirect, render_template, request, session, url_for
 from app.core import service as core
-from .routes_auth import ENIGMES, web_ui
+from .routes_auth import web_ui
 
 
 @web_ui.route("/enigme/<id_enigme>", methods=["GET"])
@@ -8,7 +8,8 @@ def enigme(id_enigme):
     if not session.get("user"):
         return redirect(url_for("auth.login"))
 
-    enigme_data = next((item for item in ENIGMES.values() if str(item["num"]) == id_enigme), None)
+    player_dashboard = core.get_player_dashboard(session.get("user"))
+    enigme_data = next((item for item in player_dashboard.get("puzzles", []) if str(item["num"]) == id_enigme), None)
     if enigme_data is None:
         return redirect(url_for("web_ui.home"))
 
@@ -39,7 +40,10 @@ def submit_answer(id_enigme):
     if not session.get("user"):
         return redirect(url_for("auth.login"))
 
-    if not any(str(item["num"]) == id_enigme for item in ENIGMES.values()):
+    if not any(
+        str(item["num"]) == id_enigme
+        for item in core.get_player_dashboard(session.get("user")).get("puzzles", [])
+    ):
         return redirect(url_for("web_ui.home"))
 
     attempts = session.get("attempts", {})
@@ -60,7 +64,10 @@ def submit_query(id_enigme):
     if not session.get("user"):
         return redirect(url_for("auth.login"))
 
-    if not any(str(item["num"]) == id_enigme for item in ENIGMES.values()):
+    if not any(
+        str(item["num"]) == id_enigme
+        for item in core.get_player_dashboard(session.get("user")).get("puzzles", [])
+    ):
         return redirect(url_for("web_ui.home"))
 
     queries = session.get("queries", {})
@@ -82,7 +89,10 @@ def ask_indice(id_enigme):
     if not session.get("user"):
         return redirect(url_for("auth.login"))
 
-    if not any(str(item["num"]) == id_enigme for item in ENIGMES.values()):
+    if not any(
+        str(item["num"]) == id_enigme
+        for item in core.get_player_dashboard(session.get("user")).get("puzzles", [])
+    ):
         return redirect(url_for("web_ui.home"))
 
     player_dashboard = core.get_player_dashboard(session.get("user"))

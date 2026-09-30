@@ -14,13 +14,14 @@ user_roles = {
     "simple_user": "user"
 }
 
+ENIGMES = core.load_puzzles()
+
 CREATORS = [
     "Gabriel Chifflet",
     "Nourâne Athoumani",
     "Daniel Rodrigues Amorim",
 ]
 
-ENIGMES = core.load_puzzles()
 CSS_FILES = {
     "public": "style.css",
     "iut": "police_style.css",
@@ -62,8 +63,15 @@ def home():
         return redirect(url_for("auth.login"))
 
     user_info = core.get_player_dashboard(session["user"])
+    print(ENIGMES)
+    print("")
+    print("")
+    print("")
+    print("")
+    print("")
+    print(user_info.get("puzzles", []))
 
-    return render_template("home.html", enigmes=ENIGMES.values(), creators=CREATORS, user_info=user_info)
+    return render_template("home.html", enigmes=user_info.get("puzzles", []), creators=CREATORS, user_info=user_info, data_enigmes=ENIGMES)
 
 
 def run_web():

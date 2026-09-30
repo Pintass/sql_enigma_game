@@ -12,13 +12,26 @@
 
     <section class="user_info">
         <div class="user-info">
-            <h3>{{ user_info.player_id }}</h3>
-            <p>Total Score: {{ user_info.total_score }}</p>
-            <span>{% if user_info.hardcore_resolved %}
+            <div class="user-identity">
+                <span class="user-kicker">Agent connecté</span>
+                <h3>{{ user_info.player_id }}</h3>
+            </div>
+            <div class="score-block">
+                <span>Score total</span>
+                <strong>{{ user_info.total_score }}</strong>
+            </div>
+            <div class="progress-block">
+                <span class="progress-label">Progression</span>
+                <strong>{{ user_info.puzzles | selectattr('solved') | list | length }} / {{ user_info.puzzles | length }} dossiers</strong>
+            </div>
+            <div class="king-status">
+                <span class="king-icon">{% if user_info.hardcore_resolved %}
                 <svg class="king-crown" role="img" aria-label="Énigme King résolue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 3 12h14l3-12-5 4-5-7-5 7-5-4Z"/><path d="M5 20h14"/></svg> 
                 {% else %}
                 <svg class="king-crown-disabled" role="img" aria-label="Énigme King résolue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 3 12h14l3-12-5 4-5-7-5 7-5-4Z"/><path d="M5 20h14"/></svg> 
-                {% endif %}Enigmes résolues: {{ user_info.puzzles | selectattr('solved') | list | length }}</span>
+                {% endif %}</span>
+                <span>{% if user_info.hardcore_resolved %}Dossier King résolu{% else %}Dossier King non résolu..{% endif %}</span>
+            </div>
         </div>
     </section>
 
@@ -26,7 +39,8 @@
         {% for enigme in enigmes %}
         <article class="enigme-card">
             <div class="card-top">
-                <span class="tag">{{ enigme.title }}</span>
+                {% set data = data_enigmes.get(enigme.puzzle_id, {}) %}
+                <span class="tag">{{ data.get('title', enigme.puzzle_id) }}</span>
                 {% set level = enigme.difficulty %}
                 {% if level == "facile" %}
                     <span class="level level-1">Les yeux fermés</span>
@@ -38,8 +52,23 @@
                     <span class="level level-4">Le grand dénouement</span>
                 {% endif %}
             </div>
-            <p>{{ enigme.question }}</p>
-            <a href="{{ url_for('web_ui.enigme', id_enigme=enigme.num) }}" class="link-button">Ouvrir l’enquête</a>
+            {% if level == "facile" %}
+                {% set max_points = 5 %}
+            {% elif level == "moyen" %}
+                {% set max_points = 10 %}
+            {% elif level == "difficile" %}
+                {% set max_points = 15 %}
+            {% else %}
+                {% set max_points = 20 %}
+            {% endif %}
+            <p class="puzzle-points">Points obtenus: {{ enigme.points_awarded }} / {{ max_points }}</p>
+            <p style="color: #757575;">{{ data.get('entete', enigme.question) }}</p>
+            {% if enigme.solved or enigme.locked %}
+                <a class="link-button archived-button" aria-disabled="true">Dossier archivé</a>
+            {% else %}
+                <a href="{{ url_for('web_ui.enigme', id_enigme=enigme.num) }}" class="link-button">Ouvrir l’enquête</a>
+            {% endif %}
+
         </article>
         {% endfor %}
     </section>

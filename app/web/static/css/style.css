@@ -514,6 +514,55 @@ button {
     border-color: #d8c4ff;
 }
 
+/* Tampon rouge « dossier confidentiel » pour les niveaux sur l'accueil. */
+.home-page .enigme-list .card-top {
+    flex-wrap: wrap;
+    gap: 0.8rem;
+}
+
+.home-page .enigme-list .level {
+    display: inline-flex;
+    position: relative;
+    isolation: isolate;
+    min-width: 136px;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    padding: 0.32rem 0.65rem;
+    border: 4px double #b83c28;
+    border-radius: 2px;
+    background: transparent;
+    color: #b83c28;
+    font-family: 'Special Elite', 'Courier New', monospace;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    line-height: 1.15;
+    text-align: center;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transform: rotate(-3deg);
+    text-shadow: 0.35px 0 currentColor, -0.35px 0 currentColor;
+}
+
+.home-page .enigme-list .level::before {
+    position: absolute;
+    inset: 3px;
+    border: 1px dashed currentColor;
+    content: '';
+    pointer-events: none;
+}
+
+.home-page .enigme-list .level::after {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(ellipse, rgba(255, 255, 255, 0.75) 0 1px, transparent 1.8px);
+    background-size: 11px 8px;
+    content: '';
+    opacity: 0.45;
+    pointer-events: none;
+}
+
 .link-button {
     display: inline-block;
     text-decoration: none;

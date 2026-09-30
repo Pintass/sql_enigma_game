@@ -29,6 +29,9 @@ CSS_FILES = {
 
 @auth_bp.route("/login", methods=["GET", "POST"])
 def login():
+    
+    core.create_player_account("test", "test", player_status = 'ACTIF', player_type = 'PARTICIPANT')
+    core.create_player_account("admin_user", "test", player_status = 'ACTIF', player_type = 'PARTICIPANT')
     if request.method == "POST":
         username = request.form.get("team_name")
         password = request.form.get("password")

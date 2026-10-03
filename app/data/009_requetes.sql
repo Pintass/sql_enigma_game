@@ -322,31 +322,25 @@ WHERE
 
 INSERT INTO questions (titre, entete, question, reponse, rq, indice, niveau)
 VALUES (
-'L''affaire qui traîne',
-'Parmi les dossiers clos ne concernant aucun mineur, un s''est éternisé plus que tous les autres. L''enquêteur en chef veut savoir qui était visé dans ce dossier record.',
-'Combien de suspect impliqué(s) une affaire close, ne comportant aucun suspect mineur, dont la durée de traitement est la plus longue ?',
-'2',
-'SELECT COUNT(DISTINCT sus.nom)
-FROM suspects sus, affaire_suspect afs, affaires aff
-WHERE afs.code_suspect = sus.code_suspect
-AND afs.num_aff = aff.num_aff
-AND aff.date_cloture IS NOT NULL
-AND aff.num_aff NOT IN (
-    SELECT afs2.num_aff
-    FROM affaire_suspect afs2, suspects sus2
-    WHERE afs2.code_suspect = sus2.code_suspect
-    AND sus2.age < 18)
-AND DATEDIFF(aff.date_cloture, aff.date_ouverture) = (
-    SELECT MAX(DATEDIFF(aff2.date_cloture, aff2.date_ouverture))
-    FROM affaires aff2
-    WHERE aff2.date_cloture IS NOT NULL
-    AND aff2.num_aff NOT IN (
-        SELECT afs3.num_aff
-        FROM affaire_suspect afs3, suspects sus3
-        WHERE afs3.code_suspect = sus3.code_suspect
-        AND sus3.age < 18
-    ));',
-'Construire d''abord la liste des affaires "sans mineur".',
+'Les dossiers brûlants qui s''éternisent',
+'Le préfet veux étudier les dossiers qui ont été les plus complexe à résoudre. Il veut connaître, parmi les enquêteurs les plus expérimentés — ceux qui ont fait leurs preuves depuis plus de 5 ans —, les jugements liés aux dossiers de priorité ''HAUTE'' qui ont traîné le plus longtemps avant d''être clôturés.',
+'Donner les ''id_jugement'' des ''Couplable'' dans l''ordre croissant, des jugements liés à des affaires de priorité ''HAUTE'' les plus longues des enquêteurs ayant plus de 5ans d''ancienneté.',
+'64 79 80 88',
+'SELECT id_jugement
+     FROM affaires aff, enqueteurs enq, jugements jug
+     WHERE aff.responsable = enq.matricule
+        AND aff.num_aff = jug.affaire
+        AND jug.verdict = ''Coupable''
+        AND DATEDIFF(aff.date_cloture, aff.date_ouverture) = (
+            SELECT MAX(DATEDIFF(aff2.date_cloture, aff2.date_ouverture))
+            FROM affaires aff2, enqueteurs enq2
+            WHERE aff2.date_cloture IS NOT NULL
+                AND aff2.responsable = enq2.matricule
+                AND aff2.priorite = ''HAUTE''
+                AND enq2.anciennete > 5
+        )
+ORDER BY id_jugement;',
+'Utiliser ''DATEDIFF'', pemettant d''effecteur la difference entre deux dates. Séparer les numéros par un espace.',
 'HARDCORE'
 );
 

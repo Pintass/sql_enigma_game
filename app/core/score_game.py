@@ -9,7 +9,6 @@ def ensure_puzzle_initialized(conn, player_id, question_num):
     if not res:
         insert_query = text("INSERT INTO reponses(nom, num) VALUES (:nom, :num)")
         conn.execute(insert_query, {"nom": player_id, "num": question_num})
-
     
 def load_game_data_from_db(engine: Engine):
     """Charge l'état global du jeu sous la forme d'un dictionnaire."""
@@ -105,3 +104,34 @@ def mark_hint_as_used(engine, player_id, puzzle_id):
         )
 
     return load_game_data_from_db(engine)
+
+def add_player_bonus(engine : Engine, player_id, points) -> int:
+    """Ajoute des points bonus à un groupe."""
+    query = text("""
+        UPDATE groupes 
+        SET bonus = bonus + :pts 
+        WHERE nom = :nom
+    """)
+    select_query = text("SELECT bonus FROM groupes WHERE nom = :nom")
+
+    with engine.begin() as conn:
+        conn.execute(query, {"pts": points, "nom": player_id})
+        new_bonus = conn.execute(select_query, {"nom": player_id}).scalar()
+
+    return new_bonus
+
+def remove_player_bonus(engine : Engine, player_id, points) -> int:
+    """Retire des points bonus à un groupe."""
+    query = text("""
+        UPDATE groupes 
+        SET bonus = bonus - :pts 
+        WHERE nom = :nom
+    """)
+
+    select_query = text("SELECT bonus FROM groupes WHERE nom = :nom")
+
+    with engine.begin() as conn:
+        conn.execute(query, {"pts": points, "nom": player_id})
+        new_bonus = conn.execute(select_query, {"nom": player_id}).scalar()
+
+    return new_bonus

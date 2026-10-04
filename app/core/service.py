@@ -2,17 +2,20 @@ import sys
 from pathlib import Path
 
 sys.path.append(str(Path(__file__).resolve().parent.parent))
-from core.comparator import compare_answer
 from data import bdd_connexion
 from sandboxes import sandbox
+from sqlalchemy import text
+from werkzeug.security import check_password_hash, generate_password_hash
+
+from core.comparator import compare_answer
 from core.score_enigma import MAX_ERRORS, can_attempt, evaluate_answer
 from core.score_game import (
+    add_player_bonus,
     load_game_data_from_db,
     mark_hint_as_used,
     record_puzzle_submission,
+    remove_player_bonus,
 )
-from sqlalchemy import text
-from werkzeug.security import generate_password_hash, check_password_hash
 
 DB_ENGINE = bdd_connexion.get_participant_engine()
 DB_SUPERVISOR = bdd_connexion.get_superviseur_engine()
@@ -265,3 +268,23 @@ def connect_player(player_id, player_password):
             "success" : True, 
             "message": "Connexion réussie."
             }
+
+def give_five_bonus_points(player_id):
+    """Accorde 5 points bonus au joueur."""
+    nouveau_bonus = add_player_bonus(DB_SUPERVISOR, player_id, points=5)
+    return {
+        "success": True,
+        "player_id": player_id,
+        "bonus": nouveau_bonus,
+        "message": f"5 points accordés à {player_id}"
+    }
+
+def penalize_five_bonus_points(player_id):
+    """Retire 5 points bonus au joueur."""
+    nouveau_bonus = remove_player_bonus(DB_SUPERVISOR, player_id, points=5)
+    return {
+        "success": True,
+        "player_id": player_id,
+        "bonus": nouveau_bonus,
+        "message": f"5 points retirés à {player_id}"
+    }

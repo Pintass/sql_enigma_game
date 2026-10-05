@@ -27,10 +27,16 @@ services:
       - mariadb_data:/var/lib/mysql
       - ./app/data/001_schema.sql:/docker-entrypoint-initdb.d/001_schema.sql:ro
       - ./app/data/002_tables.sql:/docker-entrypoint-initdb.d/002_tables.sql:ro
-      - ./app/data/008_others.sql:/docker-entrypoint-initdb.d/003_others.sql:ro
-      - ./app/data/jeu de donnees/jeu_de_donnees_enquete.sql:/docker-entrypoint-initdb.d/004_enquete.sql:ro
-      - ./app/data/jeu de donnees/jeu_de_donnees_bruit.sql:/docker-entrypoint-initdb.d/005_bruit.sql:ro
-      - ./app/data/009_requetes.sql:/docker-entrypoint-initdb.d/006_requetes.sql:ro
+      - ./app/data/003_index.sql:/docker-entrypoint-initdb.d/003_index.sql:ro
+      - ./app/data/004_functions.sql:/docker-entrypoint-initdb.d/004_functions.sql:ro
+      - ./app/data/005_procedure.sql:/docker-entrypoint-initdb.d/005_procedure.sql:ro
+      - ./app/data/006_views.sql:/docker-entrypoint-initdb.d/006_views.sql:ro
+      - ./app/data/007_triggers.sql:/docker-entrypoint-initdb.d/007_triggers.sql:ro
+      - ./app/data/008_others.sql:/docker-entrypoint-initdb.d/008_others.sql:ro
+      - ./app/data/009_requetes.sql:/docker-entrypoint-initdb.d/009_requetes.sql:ro
+      - ./app/data/jeu de donnees/jeu_de_donnees_enquete.sql:/docker-entrypoint-initdb.d/010_enquete.sql:ro
+      - ./app/data/jeu de donnees/jeu_de_donnees_bruit.sql:/docker-entrypoint-initdb.d/011_bruit.sql:ro
+      - ./app/data/jeu de donnees/jeu_de_donnees_bruit_bis.sql:/docker-entrypoint-initdb.d/012_bruit_bis.sql:ro
     healthcheck:
       test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
       interval: 5s

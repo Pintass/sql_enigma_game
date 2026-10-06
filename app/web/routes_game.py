@@ -1,4 +1,4 @@
-from flask import redirect, render_template, request, session, url_for
+from flask import flash, redirect, render_template, request, session, url_for
 from app.core import service as core
 from .routes_auth import web_ui
 
@@ -11,6 +11,7 @@ def enigme(id_enigme):
     player_dashboard = core.get_player_dashboard(session.get("user"))
     enigme_data = next((item for item in player_dashboard.get("puzzles", []) if str(item["num"]) == id_enigme), None)
     if enigme_data is None:
+        flash("Cette énigme est introuvable.", "error")
         return redirect(url_for("web_ui.home"))
 
     attempts = session.get("attempts", {})
@@ -55,6 +56,11 @@ def submit_answer(id_enigme):
         puzzle_id=f"question_{id_enigme}",
         user_answer=request.form.get("answer", "").strip(),
     )
+
+    if answer_map["is_correct"]:
+        flash(f"Le dossier est désormais archivé, bien joué Inspecteur ! {answer_map['points_awarded']} points obtenus", "success")
+        return redirect(url_for("web_ui.home"))
+
     session["answer_feedback"] = answer_map
     return redirect(url_for("web_ui.enigme", id_enigme=id_enigme))
 

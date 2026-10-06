@@ -7,18 +7,6 @@
     <div class="case-file-card">
         <h2>Accès</h2>
         <p class="subtitle">Identifiez votre équipe pour ouvrir le dossier 404.</p>
-        {% with messages = get_flashed_messages(with_categories=true) %}
-            {% if messages %}
-                <div class="flash-wrapper">
-                    {% for category, message in messages %}
-                        <div class="alert alert-{{ category }}">
-                            {{ message }}
-                        </div>
-                    {% endfor %}
-                </div>
-            {% endif %}
-        {% endwith %}
-
         <form action="{{ url_for('auth.login') }}" method="POST" class="auth-form">
             <div class="form-group">
                 <label for="team_name">Nom de l'équipe</label>

@@ -32,7 +32,8 @@ CSS_FILES = {
 def login():
     
     core.create_player_account("test", "test", player_status = 'ACTIF', player_type = 'PARTICIPANT')
-    core.create_player_account("admin_user", "test", player_status = 'ACTIF', player_type = 'PARTICIPANT')
+    core.create_player_account(os.getenv("USERNAME_ADMIN", "admin_user"), os.getenv("PASSWORD_ADMIN", "test"), player_status = 'ACTIF', player_type = 'PARTICIPANT')
+    
     if request.method == "POST":
         username = request.form.get("team_name")
         password = request.form.get("password")
@@ -63,13 +64,6 @@ def home():
         return redirect(url_for("auth.login"))
 
     user_info = core.get_player_dashboard(session["user"])
-    print(ENIGMES)
-    print("")
-    print("")
-    print("")
-    print("")
-    print("")
-    print(user_info.get("puzzles", []))
 
     return render_template("home.html", enigmes=user_info.get("puzzles", []), creators=CREATORS, user_info=user_info, data_enigmes=ENIGMES)
 

@@ -10,6 +10,7 @@ from werkzeug.security import check_password_hash, generate_password_hash
 from core.comparator import compare_answer
 from core.score_enigma import MAX_ERRORS, can_attempt, evaluate_answer
 from core.score_game import (
+    account_is_desactivated,
     add_player_bonus,
     load_game_data_from_db,
     mark_hint_as_used,
@@ -76,6 +77,7 @@ def get_player_dashboard(player_id):
     return {
         "player_id": player_id,
         "total_score": player_data.get("total_score", 0),
+        "type": player_data.get("type", "PARTICIPANT"),
         "hardcore_resolved": player_data.get("hardcore_resolved", False),
         "puzzles": catalog,
     }
@@ -121,6 +123,16 @@ def get_all_player_dashboard():
 
 def run_sandbox(query, user):
     """Exécute une requête saisie par le joueur et retourne les informations obtenues."""
+    if account_is_desactivated(DB_SUPERVISOR, user):
+        return {
+            "success": False,
+            "columns": [],
+            "rows": [],
+            "row_count": 0,
+            "truncated": False,
+            "execution_time_ms": 0.0, 
+            "error": "Compte désactivé. Merci de contacter un administrateur."
+            }
     try:
         res = sandbox.execute_sandbox_query(DB_ENGINE, DB_SUPERVISOR, query, user, timeout_seconds=3.0)
         return {
@@ -149,7 +161,9 @@ def reveal_puzzle_hint(player_id, puzzle_id):
     puzzle = puzzles.get(puzzle_id)
     if not puzzle:
         return {"success": False, "message": "Énigme introuvable."}
-
+    if account_is_desactivated(DB_SUPERVISOR, player_id):
+        return {"success": False, "message": "Compte désactivé. Merci de contacter un administrateur."}
+    
     mark_hint_as_used(
         DB_SUPERVISOR,
         player_id=player_id,
@@ -175,9 +189,11 @@ def submit_puzzle_answer(player_id, puzzle_id, user_answer):
     errors_count = existing.get("errors_count", 0)
 
     if existing.get("solved"):
-        return {"success": False, "message": "Cette énigme est déjà résolue."}
+        return {"success": False, "is_correct": False, "message": "Cette énigme est déjà résolue."}
     if not can_attempt(errors_count):
-        return {"success": False, "message": "Énigme verrouillée : nombre maximal d'erreurs atteint."}
+        return {"success": False, "is_correct": False, "message": "Énigme verrouillée : nombre maximal d'erreurs atteint."}
+    if account_is_desactivated(DB_SUPERVISOR, player_id):
+        return {"success": False, "is_correct": False, "message": "Compte désactivé. Merci de contacter un administrateur."}
 
     comp_result = compare_answer(user_answer, puzzle["expected_answer"])
 
@@ -238,13 +254,23 @@ def create_player_account(player_id, player_password, player_status = 'ACTIF', p
 
 def remove_player_account(player_id):
     """Passe le statut d'un compte à supprimer en 'INACTIF'."""
+    stmt = text("DELETE FROM groupes WHERE nom = :player_name")
+    with DB_SUPERVISOR.begin() as conn:
+        conn.execute(
+            stmt, {"player_name": player_id}
+        )
+
+    return f"Compte du joueur {player_id} supprimé."
+
+def desactivate_player_account(player_id):
+    """Passe le statut d'un compte à supprimer en 'INACTIF'."""
     stmt = text("UPDATE groupes SET statut = :status WHERE nom = :player_name")
     with DB_SUPERVISOR.begin() as conn:
         conn.execute(
             stmt, {"status": 'INACTIF', "player_name": player_id}
         )
 
-    return f"Compte du joueur {player_id} désactivé."
+    return f"Compte du joueur {player_id} désactivé."    
 
 def get_players_resolved_hardcore():
     """Retourne une liste de tout les joueurs ayant résolu l'enigme hardcore."""

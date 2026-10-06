@@ -114,7 +114,8 @@ CREATE TABLE groupes (
     mdp TEXT NOT NULL,
     statut ENUM('ACTIF', 'INACTIF'),
     type ENUM('PARTICIPANT', 'SUPERVISEUR'),
-    date_creation DATE DEFAULT NOW()
+    date_creation DATE DEFAULT NOW(),
+    bonus INT DEFAULT 0
 )ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE utf8mb4_unicode_ci
 COMMENT = 'Table des groupes qui se connectent pour jouer';
 
@@ -150,7 +151,7 @@ CREATE TABLE reponses (
     CONSTRAINT fk_reponse_nom
         FOREIGN KEY (nom) REFERENCES groupes(nom)
             ON UPDATE CASCADE
-            ON DELETE RESTRICT,
+            ON DELETE CASCADE,
     CONSTRAINT fk_reponse_num
         FOREIGN KEY (num) REFERENCES questions(num)
             ON UPDATE CASCADE

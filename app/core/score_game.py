@@ -20,9 +20,10 @@ def load_game_data_from_db(engine: Engine):
             r.nb_err AS errors_count,
             r.pt_gain AS points_awarded,
             r.indice_utl AS hint_used,
-            LOWER(q.niveau) AS difficulty
-        FROM reponses r
-        JOIN questions q ON r.num = q.num
+            LOWER(q.niveau) AS difficulty,
+            g.type AS player_type
+        FROM groupes g JOIN reponses r
+        JOIN questions q ON g.nom = r.nom AND r.num = q.num
         ORDER BY r.nom, r.num
     """)
 
@@ -38,6 +39,7 @@ def load_game_data_from_db(engine: Engine):
                 players[player_id] = {
                     "total_score": 0,
                     "hardcore_resolved": False,
+                    "type": row.player_type,
                     "puzzles": {},
                 }
 
@@ -56,9 +58,18 @@ def load_game_data_from_db(engine: Engine):
                 players[player_id]["hardcore_resolved"] = True
 
         scores_query = text("SELECT nom, total_point FROM vw_gr_classement")
+        ranked_players = {}
         for row in conn.execute(scores_query):
             if row.nom in players:
                 players[row.nom]["total_score"] = row.total_point or 0
+                ranked_players[row.nom] = players[row.nom]
+
+        ranked_players.update(
+            (player_id, players[player_id])
+            for player_id, players[player_id] in players.items()
+            if player_id not in ranked_players
+        )
+        players = ranked_players
 
     return {"players": players}
 
@@ -135,3 +146,11 @@ def remove_player_bonus(engine : Engine, player_id, points) -> int:
         new_bonus = conn.execute(select_query, {"nom": player_id}).scalar()
 
     return new_bonus
+
+def account_is_desactivated(engine : Engine, player_id):
+    query = text("SELECT 1 FROM groupes WHERE nom = :name AND statut = 'INACTIF';")
+
+    with engine.begin() as conn:
+        account = conn.execute(query, {"name" : player_id}).scalar()
+
+    return bool(account)

@@ -1,11 +1,22 @@
+import re
 import time
 from dataclasses import dataclass
 from typing import Any
 
 import sqlparse
 from sqlalchemy import Engine, text
-from sqlalchemy.exc import OperationalError
+from sqlalchemy.exc import OperationalError, ProgrammingError
 
+FORBIDDEN_SELECT_PATTERNS = {
+    r"\bVERSION\s*\(",
+    r"\bUSER\s*\(",
+    r"\bSYSTEM_USER\s*\(",
+    r"\bSESSION_USER\s*\(",
+    r"\bCURRENT_USER\s*\(?",
+    r"\bDATABASE\s*\(",
+    r"\bSCHEMA\s*\(",
+    r"@@[A-Z0-9_]+",
+}
 
 class SandboxSecurityError(Exception):
     """Se lève en cas de commande ou syntaxe non autorisée dans la requête."""
@@ -14,6 +25,8 @@ class SandboxSecurityError(Exception):
 class SandboxTimeoutError(Exception):
     """Se lève en cas de dépassement du temps d'exécution MySQL."""
 
+class SandboxSyntaxError(Exception):
+    """Se lève en cas d'erreur de syntaxe SQL."""
 
 @dataclass(frozen=True)
 class QueryResult:
@@ -25,7 +38,6 @@ class QueryResult:
 
 def is_safe_select(user_sql: str) -> tuple[bool, str]:
     """
-    Nourane, je te laisse utiliser le return False + message pour lever exception dans ta fonction globale.
     False, message détaillant l'erreur.
     True, requete sans les mots clefs interdits permet d'éviter toutes ces formes de rq :
 
@@ -54,6 +66,11 @@ def is_safe_select(user_sql: str) -> tuple[bool, str]:
     if premier_mot and premier_mot.value.upper() in ("SHOW", "DESCRIBE", "DESC", "EXPLAIN"):
         return False, "Cette commande n'est pas autorisée dans ce jeu."
 
+    upper_sql = user_sql.upper()
+    for pattern in FORBIDDEN_SELECT_PATTERNS:
+        if re.search(pattern, upper_sql):
+            return False, "L'accès aux fonctions ou variables système est interdit."
+        
     return True, ""
 
 def validate_query(query: str) -> str:
@@ -83,6 +100,14 @@ def validate_query(query: str) -> str:
             raise SandboxSecurityError(f"L'instruction ou directive '{word}' est strictement interdite.")
 
     return statement
+
+def clean_sql_syntax_error(exc: Exception):
+    """Extrait la partie d'une erreur de syntaxe MariaDB."""
+    msg = str(exc.orig) if hasattr(exc, "orig") else str(exc)
+    match = re.search(r"near\s+(.+)$", msg, re.IGNORECASE)
+    if match:
+        return f"Erreur de syntaxe SQL près de {match.group(1)}"
+    return "Erreur de syntaxe dans votre requête SQL."
 
 def execute_sandbox_query(engine_user : Engine, engine_supervisor : Engine, query, user, timeout_seconds = 5.0, max_rows = 50, table_rq = "utilisation"):
     """Exécute une requête SQL en lecture seule sur MySQL via SQLAlchemy."""
@@ -132,12 +157,31 @@ def execute_sandbox_query(engine_user : Engine, engine_supervisor : Engine, quer
                 execution_time_ms=time_ms,
             )
 
+        except ProgrammingError as exc:
+            # Code 1064 = syntax error
+            orig_args = getattr(exc.orig, "args", None)
+            if orig_args and orig_args[0] == 1064:
+                raise SandboxSyntaxError(clean_sql_syntax_error(exc)) from exc
+            
+            raise SandboxSyntaxError("Requête SQL invalide.") from exc
+
         except OperationalError as exc:
             err_msg = str(exc).lower()
             if "interrupted" in err_msg or "timeout" in err_msg:
                 raise SandboxTimeoutError(
                     f"Temps maximal d'exécution dépassé ({timeout_seconds} s)."
                 ) from exc
-            raise
-        finally:
-            conn.rollback()
+            orig_args = getattr(exc.orig, "args", None)
+            if orig_args and len(orig_args) > 1:
+                code_erreur = orig_args[0]
+                message_db = orig_args[1]
+
+                if code_erreur == 1054:
+                    # En cas de colonne introuvable
+                    raise SandboxSyntaxError(f"Colonne introuvable : {message_db}") from exc
+
+                if code_erreur == 1146:
+                    #En cas de table inconnu
+                    raise SandboxSyntaxError(f"Table introuvable : {message_db}") from exc
+
+            raise SandboxSyntaxError("Erreur lors de l'exécution de la requête.") from exc

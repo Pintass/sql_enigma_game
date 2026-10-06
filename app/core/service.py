@@ -144,7 +144,7 @@ def run_sandbox(query, user):
             "execution_time_ms": res.execution_time_ms,
             "error": None,
         }
-    except (sandbox.SandboxSecurityError, sandbox.SandboxTimeoutError) as err:
+    except (sandbox.SandboxSecurityError, sandbox.SandboxTimeoutError, sandbox.SandboxSyntaxError) as err:
         return {
             "success": False,
             "columns": [],

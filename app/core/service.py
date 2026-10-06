@@ -253,7 +253,7 @@ def create_player_account(player_id, player_password, player_status = 'ACTIF', p
     return f"Compte du joueur {player_id} créé avec succès !"
 
 def remove_player_account(player_id):
-    """Passe le statut d'un compte à supprimer en 'INACTIF'."""
+    """Supprime un compte de la base de donnée."""
     stmt = text("DELETE FROM groupes WHERE nom = :player_name")
     with DB_SUPERVISOR.begin() as conn:
         conn.execute(
@@ -314,3 +314,15 @@ def penalize_five_bonus_points(player_id):
         "bonus": nouveau_bonus,
         "message": f"5 points retirés à {player_id}"
     }
+
+def reset_game():
+    """Réinitialise le jeu en supprimant tout les comptes (PARTICIPANT)"""
+    stmt = text("DELETE FROM groupes WHERE type = :player_type")
+    with DB_SUPERVISOR.begin() as conn:
+        conn.execute(
+            stmt, {"player_type": 'PARTICIPANT'}
+        )
+
+    return "TOUT les comptes (participants) ont été supprimé."
+
+print(reset_game())

@@ -24,21 +24,19 @@
         <article class="ranking-row{% if rank == 1 %} ranking-gold{% elif rank == 2 %} ranking-silver{% elif rank == 3 %} ranking-bronze{% endif %}">
             <div class="ranking-position" aria-label="{{ rank }}e place">{{ rank }}</div>
             <div class="ranking-team">
-                <h3>{{ user.player_id }}</h3>
-                {% set progress = namespace(solved_count=0, king_solved=False) %}
+                <h3>
+                    {{ user.player_id }}
+                    {% if user.hardcore_resolved %}
+                    <svg class="king-crown" role="img" aria-label="Énigme hardcore résolue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 3 12h14l3-12-5 4-5-7-5 7-5-4Z"/><path d="M5 20h14"/></svg>
+                    {% endif %}
+                </h3>
+                {% set progress = namespace(solved_count=0) %}
                 {% for puzzle in user.puzzles %}
                     {% if puzzle.solved %}
                         {% set progress.solved_count = progress.solved_count + 1 %}
-                        {% if puzzle.difficulty == "HARDCORE" %}
-                            {% set progress.king_solved = True %}
-                        {% endif %}
                     {% endif %}
                 {% endfor %}
-                {% if progress.king_solved %}
-                    <span>{{ progress.solved_count }} énigmes résolues 👑</span>
-                {% else %}
-                    <span>{{ progress.solved_count }} énigmes résolues</span>
-                {% endif %}
+                <span>{{ progress.solved_count }} énigmes résolues</span>
             </div>
             <strong class="ranking-score">{{ user.total_score }} <span>points</span></strong>
         </article>

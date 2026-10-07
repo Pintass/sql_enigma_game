@@ -9,11 +9,6 @@ from app.core import service as core
 web_ui = Blueprint("web_ui", __name__)
 auth_bp = Blueprint("auth", __name__)
 
-user_roles = {
-    "admin_user": "admin",
-    "simple_user": "user"
-}
-
 ENIGMES = core.load_puzzles()
 
 CREATORS = [
@@ -31,7 +26,6 @@ CSS_FILES = {
 @auth_bp.route("/login", methods=["GET", "POST"])
 def login():
     
-    core.create_player_account("test", "test", player_status = 'ACTIF', player_type = 'PARTICIPANT')
     core.create_player_account(os.getenv("USERNAME_ADMIN", "admin_user"), os.getenv("PASSWORD_ADMIN", "test"), player_status = 'ACTIF', player_type = 'SUPERVISEUR')
     
     if request.method == "POST":
@@ -39,10 +33,11 @@ def login():
         password = request.form.get("password")
 
         conn = core.connect_player(username, password)
+        player_type = core.get_player_dashboard(username).get("type", "PARTICIPANT")
 
         if conn.get('success'):
             session["user"] = username
-            session["role"] = user_roles.get(username, "user")
+            session["role"] = player_type
             flash("Connexion réussie.", "success")
             return redirect(url_for("web_ui.home"))
 

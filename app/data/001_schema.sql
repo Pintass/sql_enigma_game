@@ -8,5 +8,4 @@ USE enigma_game;
 
 -- Pas de Tablespace (simplicité)
 -- Exécuter les fichiers sql dans l'ordre annoté puis les fichiers du jeu de données
--- Exécuter la fonction insertion_groupe de for_connexion.py pour créer les comptes dans la table des groupes
--- TODO Remplir les réponses au questions dans les inserts
+-- énigmes, puis bruit et bruit_bis

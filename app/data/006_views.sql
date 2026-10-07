@@ -1,12 +1,13 @@
 -- Tous les groupes non-superviseur existant par défaut 0 points
 -- groupe, point total default 0, hardcore défault false
-CREATE VIEW vw_gr_classement AS (
+CREATE OR REPLACE VIEW vw_gr_classement AS (
     SELECT
         nm.nom as nom,
-        coalesce(total_point, 0) as total_point
+        coalesce(total_point + bonus, total_point, bonus, 0) as total_point
     FROM
         (SELECT
             nom,
+            bonus,
             fscore_order(nom) as fscore
         FROM
             groupes

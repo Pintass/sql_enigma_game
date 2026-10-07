@@ -34,18 +34,15 @@ def login():
     core.create_player_account("test", "test", player_status = 'ACTIF', player_type = 'PARTICIPANT')
     core.create_player_account(os.getenv("USERNAME_ADMIN", "admin_user"), os.getenv("PASSWORD_ADMIN", "test"), player_status = 'ACTIF', player_type = 'SUPERVISEUR')
     
-    
-
     if request.method == "POST":
         username = request.form.get("team_name")
         password = request.form.get("password")
 
         conn = core.connect_player(username, password)
-        player_type = core.get_player_dashboard(username).get("type", "PARTICIPANT")
 
         if conn.get('success'):
             session["user"] = username
-            session["role"] = player_type
+            session["role"] = user_roles.get(username, "user")
             flash("Connexion réussie.", "success")
             return redirect(url_for("web_ui.home"))
 

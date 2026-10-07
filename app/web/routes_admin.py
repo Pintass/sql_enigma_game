@@ -77,4 +77,17 @@ def delete_team(team_name):
     core.remove_player_account(team_name)
     flash(f"Équipe {team_name} supprimée avec succès.", "success")
     return redirect(url_for("web_ui.admin"))
+
+
+@web_ui.route("/admin/reset_accounts", methods=["POST"])
+def reset_accounts():
+    if not session.get("user"):
+        return redirect(url_for("auth.login"))
+
+    if session.get("role") != "SUPERVISEUR":
+        return redirect(url_for("web_ui.home"))
+
+    core.reset_game()
+    flash("Base de données des comptes réinitialisée avec succès.", "success")
+    return redirect(url_for("web_ui.admin"))
     

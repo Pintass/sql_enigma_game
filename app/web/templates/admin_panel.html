@@ -42,6 +42,15 @@
             </div>
         </form>
     </section>
+
+    <section class="form-section admin-section">
+        <h3>Réinitialiser la base de données des comptes</h3>
+        <form action="{{ url_for('web_ui.reset_accounts') }}" method="POST" class="action-form" onsubmit="return confirm('Êtes-vous sûr de vouloir réinitialiser les comptes ? Tous les comptes participants seront supprimés.')">
+            <div class="admin-create-fields">
+                <button type="submit" style="color: red;">Réinitialiser les comptes</button>
+            </div>
+        </form>
+    </section>
 </div>
 
 {% endblock %}

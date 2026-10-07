@@ -23,4 +23,4 @@ Dans le .env :
 à faire : 
 
 faire les tests
-revoir l'attribution des rôles, au lieu de l'avoir en harcoded, regarder avec les rôles présents en db...
+revoir l'attribution des rôles, au lieu de l'avoir en harcoded, regarder avec les rôles présents en db... (attente de player_type dans la fonction get_player_dashboard)

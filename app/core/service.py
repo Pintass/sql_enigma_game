@@ -324,5 +324,3 @@ def reset_game():
         )
 
     return "TOUT les comptes (participants) ont été supprimé."
-
-print(reset_game())

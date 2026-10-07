@@ -14,17 +14,18 @@ def load_game_data_from_db(engine: Engine):
     """Charge l'état global du jeu sous la forme d'un dictionnaire."""
     query = text("""
         SELECT 
-            r.nom AS player_id,
+            g.nom AS player_id,
             r.num AS question_num,
-            r.reussit AS solved,
-            r.nb_err AS errors_count,
-            r.pt_gain AS points_awarded,
-            r.indice_utl AS hint_used,
+            COALESCE(r.reussit, 0) AS solved,
+            COALESCE(r.nb_err, 0) AS errors_count,
+            COALESCE(r.pt_gain, 0) AS points_awarded,
+            COALESCE(r.indice_utl, 0) AS hint_used,
             LOWER(q.niveau) AS difficulty,
             g.type AS player_type
-        FROM groupes g JOIN reponses r
-        JOIN questions q ON g.nom = r.nom AND r.num = q.num
-        ORDER BY r.nom, r.num
+        FROM groupes g
+        LEFT JOIN reponses r ON g.nom = r.nom
+        LEFT JOIN questions q ON r.num = q.num
+        ORDER BY g.nom, r.num;
     """)
 
     players = {}

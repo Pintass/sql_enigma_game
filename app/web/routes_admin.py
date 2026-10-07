@@ -1,4 +1,4 @@
-from flask import redirect, render_template, request, session, url_for
+from flask import redirect, render_template, request, session, url_for, flash
 from app.core import service as core
 from .routes_auth import web_ui
 
@@ -7,7 +7,7 @@ def ranking_table():
     if not session.get("user"):
         return redirect(url_for("auth.login"))
 
-    if session.get("role") != "admin":
+    if session.get("role") != "SUPERVISEUR":
         return redirect(url_for("web_ui.home"))
 
     users_info = core.get_all_player_dashboard()
@@ -17,10 +17,11 @@ def ranking_table():
 
 @web_ui.route("/admin", methods=["GET", "POST"])
 def admin():
+    
     if not session.get("user"):
         return redirect(url_for("auth.login"))
 
-    if session.get("role") != "admin":
+    if session.get("role") != "SUPERVISEUR":
         return redirect(url_for("web_ui.home"))
 
     if request.method == "POST" and request.form.get("score") is not None:
@@ -51,12 +52,13 @@ def add_team():
     if not session.get("user"):
         return redirect(url_for("auth.login"))
 
-    if session.get("role") != "admin":
+    if session.get("role") != "SUPERVISEUR":
         return redirect(url_for("web_ui.home"))
 
     team_name = request.form.get("teamName", "").strip()
     password = request.form.get("password", "")
     core.create_player_account(team_name, password)
+    flash("Équipe ajoutée avec succès.", "success")
     return redirect(url_for("web_ui.admin"))
 
 @web_ui.route("/admin/supprimer_equipe/<team_name>", methods=["POST"])
@@ -64,9 +66,14 @@ def delete_team(team_name):
     if not session.get("user"):
         return redirect(url_for("auth.login"))
 
-    if session.get("role") != "admin":
+    if team_name == os.getenv("USERNAME_ADMIN", "admin_user"):
+        flash(f"Il est impossible de supprimer le compte admin par défaut !", "error")
+        return redirect(url_for("web_ui.home"))
+
+    if session.get("role") != "SUPERVISEUR":
         return redirect(url_for("web_ui.home"))
 
     core.remove_player_account(team_name)
+    flash(f"Équipe {team_name} supprimée avec succès.", "success")
     return redirect(url_for("web_ui.admin"))
     

@@ -2784,3 +2784,85 @@
 2026-10-08 00:09:52,208 [INFO] 127.0.0.1 - - [08/Oct/2026 00:09:52] "GET /classement HTTP/1.1" 200 -
 2026-10-08 00:09:52,234 [INFO] 127.0.0.1 - - [08/Oct/2026 00:09:52] "GET /static/css/police_style.css HTTP/1.1" 304 -
 2026-10-08 00:09:52,237 [INFO] 127.0.0.1 - - [08/Oct/2026 00:09:52] "GET /static/img/dossier404.png HTTP/1.1" 304 -
+2026-10-08 00:17:15,640 [INFO] 127.0.0.1 - - [08/Oct/2026 00:17:15] "GET /enigme/2 HTTP/1.1" 200 -
+2026-10-08 00:17:15,687 [INFO] 127.0.0.1 - - [08/Oct/2026 00:17:15] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-10-08 00:17:15,693 [INFO] 127.0.0.1 - - [08/Oct/2026 00:17:15] "GET /static/img/dossier404.png HTTP/1.1" 304 -
+2026-10-08 00:19:13,348 [INFO] 127.0.0.1 - - [08/Oct/2026 00:19:13] "GET / HTTP/1.1" 200 -
+2026-10-08 00:19:13,396 [INFO] 127.0.0.1 - - [08/Oct/2026 00:19:13] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-10-08 00:19:13,400 [INFO] 127.0.0.1 - - [08/Oct/2026 00:19:13] "GET /static/img/dossier404.png HTTP/1.1" 304 -
+2026-10-08 00:19:18,948 [INFO] 127.0.0.1 - - [08/Oct/2026 00:19:18] "POST /logout HTTP/1.1" 302 -
+2026-10-08 00:19:19,003 [INFO] 127.0.0.1 - - [08/Oct/2026 00:19:19] "GET /login HTTP/1.1" 200 -
+2026-10-08 00:19:19,034 [INFO] 127.0.0.1 - - [08/Oct/2026 00:19:19] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-10-08 00:19:19,039 [INFO] 127.0.0.1 - - [08/Oct/2026 00:19:19] "GET /static/img/dossier404.png HTTP/1.1" 304 -
+2026-10-08 00:19:21,340 [INFO] 127.0.0.1 - - [08/Oct/2026 00:19:21] "POST /login HTTP/1.1" 302 -
+2026-10-08 00:19:21,437 [INFO] 127.0.0.1 - - [08/Oct/2026 00:19:21] "GET / HTTP/1.1" 200 -
+2026-10-08 00:19:21,474 [INFO] 127.0.0.1 - - [08/Oct/2026 00:19:21] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-10-08 00:19:21,478 [INFO] 127.0.0.1 - - [08/Oct/2026 00:19:21] "GET /static/img/dossier404.png HTTP/1.1" 304 -
+2026-10-08 00:19:24,873 [INFO] 127.0.0.1 - - [08/Oct/2026 00:19:24] "GET /enigme/1 HTTP/1.1" 200 -
+2026-10-08 00:19:24,903 [INFO] 127.0.0.1 - - [08/Oct/2026 00:19:24] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-10-08 00:19:24,909 [INFO] 127.0.0.1 - - [08/Oct/2026 00:19:24] "GET /static/img/dossier404.png HTTP/1.1" 304 -
+2026-10-08 00:19:29,497 [INFO] 127.0.0.1 - - [08/Oct/2026 00:19:29] "POST /enigme/1/reponse HTTP/1.1" 302 -
+2026-10-08 00:19:29,640 [INFO] 127.0.0.1 - - [08/Oct/2026 00:19:29] "GET / HTTP/1.1" 200 -
+2026-10-08 00:19:29,739 [INFO] 127.0.0.1 - - [08/Oct/2026 00:19:29] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-10-08 00:19:29,745 [INFO] 127.0.0.1 - - [08/Oct/2026 00:19:29] "GET /static/img/dossier404.png HTTP/1.1" 304 -
+2026-10-08 00:20:58,862 [INFO]  * Detected change in 'C:\\Users\\dr805\\Documents\\dossier_404\\dossier404\\app\\web\\routes_game.py', reloading
+2026-10-08 00:20:58,991 [INFO]  * Restarting with stat
+2026-10-08 00:20:59,992 [WARNING]  * Debugger is active!
+2026-10-08 00:21:00,003 [INFO]  * Debugger PIN: 801-551-101
+2026-10-08 00:21:02,261 [INFO]  * Detected change in 'C:\\Users\\dr805\\Documents\\dossier_404\\dossier404\\app\\web\\routes_game.py', reloading
+2026-10-08 00:21:02,369 [INFO]  * Restarting with stat
+2026-10-08 00:21:03,399 [WARNING]  * Debugger is active!
+2026-10-08 00:21:03,412 [INFO]  * Debugger PIN: 822-313-539
+2026-10-08 00:21:05,707 [INFO]  * Detected change in 'C:\\Users\\dr805\\Documents\\dossier_404\\dossier404\\app\\web\\routes_game.py', reloading
+2026-10-08 00:21:05,802 [INFO]  * Restarting with stat
+2026-10-08 00:21:06,923 [WARNING]  * Debugger is active!
+2026-10-08 00:21:06,934 [INFO]  * Debugger PIN: 801-551-101
+2026-10-08 00:21:24,450 [INFO]  * Detected change in 'C:\\Users\\dr805\\Documents\\dossier_404\\dossier404\\app\\web\\routes_game.py', reloading
+2026-10-08 00:21:24,583 [INFO]  * Restarting with stat
+2026-10-08 00:21:25,625 [WARNING]  * Debugger is active!
+2026-10-08 00:21:25,636 [INFO]  * Debugger PIN: 801-551-101
+2026-10-08 00:22:15,120 [INFO]  * Detected change in 'C:\\Users\\dr805\\Documents\\dossier_404\\dossier404\\app\\web\\routes_game.py', reloading
+2026-10-08 00:22:15,256 [INFO]  * Restarting with stat
+2026-10-08 00:22:16,257 [WARNING]  * Debugger is active!
+2026-10-08 00:22:16,268 [INFO]  * Debugger PIN: 801-551-101
+2026-10-08 00:22:17,584 [INFO] 127.0.0.1 - - [08/Oct/2026 00:22:17] "GET / HTTP/1.1" 200 -
+2026-10-08 00:22:17,765 [INFO] 127.0.0.1 - - [08/Oct/2026 00:22:17] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-10-08 00:22:17,770 [INFO] 127.0.0.1 - - [08/Oct/2026 00:22:17] "GET /static/img/dossier404.png HTTP/1.1" 304 -
+2026-10-08 00:22:19,282 [INFO] 127.0.0.1 - - [08/Oct/2026 00:22:19] "GET /enigme/2 HTTP/1.1" 200 -
+2026-10-08 00:22:19,312 [INFO] 127.0.0.1 - - [08/Oct/2026 00:22:19] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-10-08 00:22:19,318 [INFO] 127.0.0.1 - - [08/Oct/2026 00:22:19] "GET /static/img/dossier404.png HTTP/1.1" 304 -
+2026-10-08 00:22:22,554 [INFO] 127.0.0.1 - - [08/Oct/2026 00:22:22] "POST /enigme/2/reponse HTTP/1.1" 302 -
+2026-10-08 00:22:22,691 [INFO] 127.0.0.1 - - [08/Oct/2026 00:22:22] "GET /enigme/2 HTTP/1.1" 200 -
+2026-10-08 00:22:22,734 [INFO] 127.0.0.1 - - [08/Oct/2026 00:22:22] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-10-08 00:22:22,740 [INFO] 127.0.0.1 - - [08/Oct/2026 00:22:22] "GET /static/img/dossier404.png HTTP/1.1" 304 -
+2026-10-08 00:22:27,727 [INFO] 127.0.0.1 - - [08/Oct/2026 00:22:27] "GET / HTTP/1.1" 200 -
+2026-10-08 00:22:27,762 [INFO] 127.0.0.1 - - [08/Oct/2026 00:22:27] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-10-08 00:22:27,769 [INFO] 127.0.0.1 - - [08/Oct/2026 00:22:27] "GET /static/img/dossier404.png HTTP/1.1" 304 -
+2026-10-08 00:22:32,445 [INFO] 127.0.0.1 - - [08/Oct/2026 00:22:32] "POST /logout HTTP/1.1" 302 -
+2026-10-08 00:22:32,529 [INFO] 127.0.0.1 - - [08/Oct/2026 00:22:32] "GET /login HTTP/1.1" 200 -
+2026-10-08 00:22:32,575 [INFO] 127.0.0.1 - - [08/Oct/2026 00:22:32] "GET /static/img/dossier404.png HTTP/1.1" 304 -
+2026-10-08 00:22:32,579 [INFO] 127.0.0.1 - - [08/Oct/2026 00:22:32] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-10-08 00:22:46,217 [INFO] 127.0.0.1 - - [08/Oct/2026 00:22:46] "GET / HTTP/1.1" 302 -
+2026-10-08 00:22:46,269 [INFO] 127.0.0.1 - - [08/Oct/2026 00:22:46] "GET /login HTTP/1.1" 200 -
+2026-10-08 00:22:46,326 [INFO] 127.0.0.1 - - [08/Oct/2026 00:22:46] "GET /static/css/police_style.css HTTP/1.1" 200 -
+2026-10-08 00:22:46,329 [INFO] 127.0.0.1 - - [08/Oct/2026 00:22:46] "GET /static/img/dossier404.png HTTP/1.1" 200 -
+2026-10-08 00:22:46,394 [INFO] 127.0.0.1 - - [08/Oct/2026 00:22:46] "GET /favicon.ico HTTP/1.1" 404 -
+2026-10-08 00:22:48,903 [INFO] 127.0.0.1 - - [08/Oct/2026 00:22:48] "POST /login HTTP/1.1" 302 -
+2026-10-08 00:22:49,000 [INFO] 127.0.0.1 - - [08/Oct/2026 00:22:49] "GET / HTTP/1.1" 200 -
+2026-10-08 00:22:49,090 [INFO] 127.0.0.1 - - [08/Oct/2026 00:22:49] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-10-08 00:22:49,095 [INFO] 127.0.0.1 - - [08/Oct/2026 00:22:49] "GET /static/img/dossier404.png HTTP/1.1" 304 -
+2026-10-08 00:22:50,403 [INFO] 127.0.0.1 - - [08/Oct/2026 00:22:50] "GET /enigme/2 HTTP/1.1" 200 -
+2026-10-08 00:22:50,430 [INFO] 127.0.0.1 - - [08/Oct/2026 00:22:50] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-10-08 00:22:50,437 [INFO] 127.0.0.1 - - [08/Oct/2026 00:22:50] "GET /static/img/dossier404.png HTTP/1.1" 304 -
+2026-10-08 00:23:05,889 [INFO] 127.0.0.1 - - [08/Oct/2026 00:23:05] "POST /enigme/2/indice HTTP/1.1" 302 -
+2026-10-08 00:23:05,987 [INFO] 127.0.0.1 - - [08/Oct/2026 00:23:05] "GET /enigme/2 HTTP/1.1" 200 -
+2026-10-08 00:23:06,019 [INFO] 127.0.0.1 - - [08/Oct/2026 00:23:06] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-10-08 00:23:06,024 [INFO] 127.0.0.1 - - [08/Oct/2026 00:23:06] "GET /static/img/dossier404.png HTTP/1.1" 304 -
+2026-10-08 00:23:11,443 [INFO] 127.0.0.1 - - [08/Oct/2026 00:23:11] "POST /logout HTTP/1.1" 302 -
+2026-10-08 00:23:11,498 [INFO] 127.0.0.1 - - [08/Oct/2026 00:23:11] "GET /login HTTP/1.1" 200 -
+2026-10-08 00:23:11,537 [INFO] 127.0.0.1 - - [08/Oct/2026 00:23:11] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-10-08 00:23:11,542 [INFO] 127.0.0.1 - - [08/Oct/2026 00:23:11] "GET /static/img/dossier404.png HTTP/1.1" 304 -
+2026-10-08 00:23:16,432 [INFO] 127.0.0.1 - - [08/Oct/2026 00:23:16] "POST /login HTTP/1.1" 302 -
+2026-10-08 00:23:16,529 [INFO] 127.0.0.1 - - [08/Oct/2026 00:23:16] "GET / HTTP/1.1" 200 -
+2026-10-08 00:23:16,638 [INFO] 127.0.0.1 - - [08/Oct/2026 00:23:16] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-10-08 00:23:16,644 [INFO] 127.0.0.1 - - [08/Oct/2026 00:23:16] "GET /static/img/dossier404.png HTTP/1.1" 304 -

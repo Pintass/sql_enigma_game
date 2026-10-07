@@ -14,20 +14,15 @@ def enigme(id_enigme):
         flash("Cette énigme est introuvable.", "error")
         return redirect(url_for("web_ui.home"))
 
-    attempts = session.get("attempts", {})
     queries = session.get("queries", {})
     query_results = session.get("query_results", {})
-    player_dashboard = core.get_player_dashboard(session.get("user"))
-    puzzle_progress = next(
-        (puzzle for puzzle in player_dashboard["puzzles"] if str(puzzle["num"]) == id_enigme),
-        {},
-    )
+    puzzle_progress = enigme_data
     answer_feedback = session.pop("answer_feedback", {})
 
     return render_template(
         "enigme.html",
         enigme=enigme_data,
-        attempts=attempts.get(id_enigme, 0),
+        attempts=enigme_data.get("errors_count", 0) + int(enigme_data.get("solved", False)),
         queries=queries.get(id_enigme, 0),
         query_result=query_results.get(id_enigme, ""),
         indice_asked=puzzle_progress.get("hint_used", False),
@@ -46,10 +41,6 @@ def submit_answer(id_enigme):
         for item in core.get_player_dashboard(session.get("user")).get("puzzles", [])
     ):
         return redirect(url_for("web_ui.home"))
-
-    attempts = session.get("attempts", {})
-    attempts[id_enigme] = attempts.get(id_enigme, 0) + 1
-    session["attempts"] = attempts
 
     answer_map = core.submit_puzzle_answer(
         player_id=session["user"],
@@ -114,7 +105,3 @@ def ask_indice(id_enigme):
         puzzle_id=f"question_{id_enigme}",
     )
     return redirect(url_for("web_ui.enigme", id_enigme=id_enigme))
-
-
-
-

@@ -15,11 +15,19 @@
             {% for team in users_info %}
             <div class="admin-team-item">
                 <p class="admin-team-name">{{ team.player_id }}</p>
-                <form action="" method="POST" class="action-form admin-score-form">
-                    <label for="score-{{ loop.index }}">Score</label>
-                    <input type="number" id="score-{{ loop.index }}" name="score" value="{{ team.total_score }}" min="0" required onchange="this.form.submit()">
-                    <input type="hidden" name="teamName" value="{{ team.player_id }}">
-                </form>
+                <div class="action-form admin-score-form">
+                    <span class="admin-score-display">
+                        <span class="admin-score-label">Score</span>
+                        <strong>{{ team.total_score }}</strong>
+                        <span class="admin-score-unit">pts</span>
+                    </span>
+                    <form action="{{ url_for('web_ui.give_malus', team_name=team.player_id) }}" method="POST">
+                        <button type="submit" aria-label="Retirer 5 points à {{ team.player_id }}" {% if team.total_score < 5 %}disabled{% endif %}>−5</button>
+                    </form>
+                    <form action="{{ url_for('web_ui.give_bonus', team_name=team.player_id) }}" method="POST">
+                        <button type="submit" aria-label="Ajouter 5 points à {{ team.player_id }}">+5</button>
+                    </form>
+                </div>
                 <form action="{{ url_for('web_ui.delete_team', team_name=team.player_id) }}" method="POST" class="action-form admin-team-form">
                     <input type="hidden" name="teamName" value="{{ team.player_id }}">
                     <button type="submit">Supprimer l'équipe</button>
@@ -45,7 +53,7 @@
 
     <section class="form-section admin-section">
         <h3>Réinitialiser la base de données des comptes</h3>
-        <form action="{{ url_for('web_ui.reset_accounts') }}" method="POST" class="action-form" onsubmit="return confirm('Êtes-vous sûr de vouloir réinitialiser les comptes ? Tous les comptes participants seront supprimés.')">
+        <form action="{{ url_for('web_ui.reset_comptes') }}" method="POST" class="action-form" onsubmit="return confirm('Êtes-vous sûr de vouloir réinitialiser les comptes ? Tous les comptes participants seront supprimés.')">
             <div class="admin-create-fields">
                 <button type="submit" style="color: red;">Réinitialiser les comptes</button>
             </div>

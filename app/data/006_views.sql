@@ -3,7 +3,7 @@
 CREATE OR REPLACE VIEW vw_gr_classement AS (
     SELECT
         nm.nom as nom,
-        coalesce(total_point + bonus, total_point, bonus, 0) as total_point
+        coalesce(points + bonus, points, bonus, 0) as total_point
     FROM
         (SELECT
             nom,
@@ -16,7 +16,7 @@ CREATE OR REPLACE VIEW vw_gr_classement AS (
         LEFT JOIN
             (SELECT
                 nom,
-                SUM(pt_gain) as total_point
+                SUM(pt_gain) as points
             FROM
                 reponses
             GROUP BY
@@ -24,7 +24,7 @@ CREATE OR REPLACE VIEW vw_gr_classement AS (
             ) pt
         ON nm.nom = pt.nom
     ORDER BY
-        pt.total_point DESC,
+        total_point DESC,
         nm.fscore DESC,
         nom
 );

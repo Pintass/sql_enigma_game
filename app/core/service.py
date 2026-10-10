@@ -1,3 +1,5 @@
+import csv
+import io
 import json
 import sys
 from dataclasses import asdict, is_dataclass
@@ -352,3 +354,27 @@ def export_game_data_to_json(filepath="app/enigma_game.json", indent = 4):
         path.write_text(json_data, encoding="utf-8")
 
     return json_data
+
+def export_ranking_table_to_csv(filepath="app/ranking_table.csv"):
+    """Récupère les données de get_all_player_dashboard() et les formate en CSV."""
+    data = get_all_player_dashboard()
+
+    for rank, joueur in enumerate(data, start=1):
+        puzzles_solved = sum(1 for p in joueur.get("puzzles", []) if p.get("solved"))
+        joueur.pop("puzzles", None)
+        joueur.pop("type", None)
+        joueur["rank"] = rank
+        joueur["puzzles_solved"] = puzzles_solved
+
+    # Convertir les données en format CSV
+    csv_data = io.StringIO()
+    writer = csv.DictWriter(csv_data, fieldnames=data[0].keys() if data else [])
+    writer.writeheader()
+    writer.writerows(data)
+
+    if filepath:
+        path = Path(filepath)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(csv_data.getvalue(), encoding="utf-8")
+
+    return csv_data.getvalue()

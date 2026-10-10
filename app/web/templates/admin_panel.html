@@ -59,47 +59,74 @@
             </div>
         </form>
 
+        <form id="export-json-form" action="{{ url_for('web_ui.export_bdd') }}" method="POST" class="action-form">
+            <div class="admin-create-fields">
+                <button type="submit">[.JSON] Exporter la base de données actuelle</button>
+            </div>
+        </form>
         <form id="export-results-form" action="{{ url_for('web_ui.export_results') }}" method="POST" class="action-form">
             <div class="admin-create-fields">
-                <button type="submit">Exporter les résultats actuels</button>
+                <button type="submit">[.CSV] Exporter le classement actuel</button>
             </div>
         </form>
     </section>
 </div>
 
 <script>
-    const exportForm = document.getElementById("export-results-form");
+    const exportOptions = [
+        {
+            formId: "export-json-form",
+            suggestedName: "bdd_dossier404.json",
+            description: "Fichier JSON",
+            mimeType: "application/json",
+            extension: ".json",
+            errorMessage: "Le serveur n’a pas pu préparer le fichier JSON.",
+        },
+        {
+            formId: "export-results-form",
+            suggestedName: "resultats_dossier404.csv",
+            description: "Fichier CSV",
+            mimeType: "text/csv",
+            extension: ".csv",
+            errorMessage: "Le serveur n’a pas pu préparer le fichier CSV.",
+        },
+    ];
 
-    if (exportForm && "showSaveFilePicker" in window) {
-        exportForm.addEventListener("submit", async (event) => {
-            event.preventDefault();
+    if ("showSaveFilePicker" in window) {
+        for (const options of exportOptions) {
+            const form = document.getElementById(options.formId);
+            if (!form) continue;
 
-            try {
-                const fileHandle = await window.showSaveFilePicker({
-                    suggestedName: "resultats_dossier404.json",
-                    types: [{
-                        description: "Fichier JSON",
-                        accept: { "application/json": [".json"] },
-                    }],
-                });
-                const response = await fetch(exportForm.action, {
-                    method: exportForm.method,
-                    credentials: "same-origin",
-                });
+            form.addEventListener("submit", async (event) => {
+                event.preventDefault();
 
-                if (!response.ok || !response.headers.get("content-type")?.includes("application/json")) {
-                    throw new Error("Le serveur n’a pas pu préparer le fichier JSON.");
+                try {
+                    const fileHandle = await window.showSaveFilePicker({
+                        suggestedName: options.suggestedName,
+                        types: [{
+                            description: options.description,
+                            accept: { [options.mimeType]: [options.extension] },
+                        }],
+                    });
+                    const response = await fetch(form.action, {
+                        method: form.method,
+                        credentials: "same-origin",
+                    });
+
+                    if (!response.ok || !response.headers.get("content-type")?.includes(options.mimeType)) {
+                        throw new Error(options.errorMessage);
+                    }
+
+                    const writable = await fileHandle.createWritable();
+                    await writable.write(await response.blob());
+                    await writable.close();
+                } catch (error) {
+                    if (error.name !== "AbortError") {
+                        alert(error.message || "Impossible d’enregistrer le fichier.");
+                    }
                 }
-
-                const writable = await fileHandle.createWritable();
-                await writable.write(await response.blob());
-                await writable.close();
-            } catch (error) {
-                if (error.name !== "AbortError") {
-                    alert(error.message || "Impossible d’enregistrer le fichier JSON.");
-                }
-            }
-        });
+            });
+        }
     }
 </script>
 

@@ -31,8 +31,8 @@ def admin():
     return render_template("admin_panel.html", users_info=users_info)
 
 
-@web_ui.route("/admin/exporter_resultats", methods=["POST"])
-def export_results():
+@web_ui.route("/admin/exporter_bdd", methods=["POST"])
+def export_bdd():
     if not session.get("user"):
         return redirect(url_for("auth.login"))
 
@@ -44,8 +44,25 @@ def export_results():
         BytesIO(json_data.encode("utf-8")),
         mimetype="application/json",
         as_attachment=True,
-        download_name="resultats_dossier404.json",
+        download_name="bdd_dossier404.json",
     )
+
+@web_ui.route("/admin/exporter_resultats", methods=["POST"])
+def export_results():
+    if not session.get("user"):
+        return redirect(url_for("auth.login"))
+
+    if session.get("role") != "SUPERVISEUR":
+        return redirect(url_for("web_ui.home"))
+
+    csv_data = core.export_ranking_table_to_csv(filepath=None)
+    return send_file(
+        BytesIO(csv_data.encode("utf-8-sig")),
+        mimetype="text/csv; charset=utf-8",
+        as_attachment=True,
+        download_name="resultats_dossier404.csv",
+    )
+
 
 
 @web_ui.route("/admin/ajouter_equipe", methods=["POST"])

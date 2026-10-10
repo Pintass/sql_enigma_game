@@ -3511,3 +3511,41 @@
 2026-10-10 17:41:55,566 [INFO] 127.0.0.1 - - [10/Oct/2026 17:41:55] "GET / HTTP/1.1" 200 -
 2026-10-10 17:41:55,637 [INFO] 127.0.0.1 - - [10/Oct/2026 17:41:55] "GET /static/css/police_style.css HTTP/1.1" 304 -
 2026-10-10 17:41:55,642 [INFO] 127.0.0.1 - - [10/Oct/2026 17:41:55] "GET /static/img/dossier404.png HTTP/1.1" 304 -
+2026-10-10 17:42:37,172 [INFO]  * Detected change in 'C:\\Users\\dr805\\Documents\\dossier_404\\dossier404\\app\\web\\routes_auth.py', reloading
+2026-10-10 17:42:37,329 [INFO]  * Restarting with stat
+2026-10-10 17:42:38,511 [WARNING]  * Debugger is active!
+2026-10-10 17:42:38,523 [INFO]  * Debugger PIN: 801-551-101
+2026-10-10 17:43:17,094 [INFO] 127.0.0.1 - - [10/Oct/2026 17:43:17] "GET /classement HTTP/1.1" 200 -
+2026-10-10 17:43:17,254 [INFO] 127.0.0.1 - - [10/Oct/2026 17:43:17] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-10-10 17:43:17,258 [INFO] 127.0.0.1 - - [10/Oct/2026 17:43:17] "GET /static/img/dossier404.png HTTP/1.1" 304 -
+2026-10-10 17:43:17,487 [INFO] 127.0.0.1 - - [10/Oct/2026 17:43:17] "GET /admin HTTP/1.1" 200 -
+2026-10-10 17:43:17,513 [INFO] 127.0.0.1 - - [10/Oct/2026 17:43:17] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-10-10 17:43:17,518 [INFO] 127.0.0.1 - - [10/Oct/2026 17:43:17] "GET /static/img/dossier404.png HTTP/1.1" 304 -
+2026-10-10 17:45:40,381 [INFO]  * Detected change in 'C:\\Users\\dr805\\Documents\\dossier_404\\dossier404\\app\\web\\routes_admin.py', reloading
+2026-10-10 17:45:40,605 [INFO]  * Restarting with stat
+2026-10-10 17:45:41,708 [WARNING]  * Debugger is active!
+2026-10-10 17:45:41,719 [INFO]  * Debugger PIN: 801-551-101
+2026-10-10 17:46:33,511 [INFO]  * Detected change in 'C:\\Users\\dr805\\Documents\\dossier_404\\dossier404\\app\\web\\routes_admin.py', reloading
+2026-10-10 17:46:33,718 [INFO]  * Restarting with stat
+2026-10-10 17:46:34,865 [WARNING]  * Debugger is active!
+2026-10-10 17:46:34,876 [INFO]  * Debugger PIN: 801-551-101
+2026-10-10 17:47:06,373 [INFO]  * Detected change in 'C:\\Users\\dr805\\Documents\\dossier_404\\dossier404\\app\\web\\routes_admin.py', reloading
+2026-10-10 17:47:06,596 [INFO]  * Restarting with stat
+2026-10-10 17:47:07,704 [WARNING]  * Debugger is active!
+2026-10-10 17:47:07,717 [INFO]  * Debugger PIN: 801-551-101
+2026-10-10 17:47:44,544 [INFO]  * Detected change in 'C:\\Users\\dr805\\Documents\\dossier_404\\dossier404\\app\\web\\routes_admin.py', reloading
+2026-10-10 17:47:44,690 [INFO]  * Restarting with stat
+2026-10-10 17:47:45,717 [WARNING]  * Debugger is active!
+2026-10-10 17:47:45,727 [INFO]  * Debugger PIN: 801-551-101
+2026-10-10 17:48:07,382 [INFO]  * Detected change in 'C:\\Users\\dr805\\Documents\\dossier_404\\dossier404\\app\\web\\routes_admin.py', reloading
+2026-10-10 17:48:07,538 [INFO]  * Restarting with stat
+2026-10-10 17:48:08,640 [WARNING]  * Debugger is active!
+2026-10-10 17:48:08,652 [INFO]  * Debugger PIN: 801-551-101
+2026-10-10 17:48:12,030 [INFO]  * Detected change in 'C:\\Users\\dr805\\Documents\\dossier_404\\dossier404\\app\\web\\routes_admin.py', reloading
+2026-10-10 17:48:12,144 [INFO]  * Restarting with stat
+2026-10-10 17:48:13,164 [WARNING]  * Debugger is active!
+2026-10-10 17:48:13,177 [INFO]  * Debugger PIN: 801-551-101
+2026-10-10 17:48:18,295 [INFO] 127.0.0.1 - - [10/Oct/2026 17:48:18] "GET /admin HTTP/1.1" 200 -
+2026-10-10 17:48:18,448 [INFO] 127.0.0.1 - - [10/Oct/2026 17:48:18] "GET /static/css/police_style.css HTTP/1.1" 304 -
+2026-10-10 17:48:18,451 [INFO] 127.0.0.1 - - [10/Oct/2026 17:48:18] "GET /static/img/dossier404.png HTTP/1.1" 304 -
+2026-10-10 17:48:20,952 [INFO] 127.0.0.1 - - [10/Oct/2026 17:48:20] "POST /admin/exporter_resultats HTTP/1.1" 200 -

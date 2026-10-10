@@ -52,13 +52,55 @@
     </section>
 
     <section class="form-section admin-section">
-        <h3>Réinitialiser la base de données des comptes</h3>
+        <h3>Base de données</h3>
         <form action="{{ url_for('web_ui.reset_comptes') }}" method="POST" class="action-form" onsubmit="return confirm('Êtes-vous sûr de vouloir réinitialiser les comptes ? Tous les comptes participants seront supprimés.')">
             <div class="admin-create-fields">
                 <button type="submit" style="color: red;">Réinitialiser les comptes</button>
             </div>
         </form>
+
+        <form id="export-results-form" action="{{ url_for('web_ui.export_results') }}" method="POST" class="action-form">
+            <div class="admin-create-fields">
+                <button type="submit">Exporter les résultats actuels</button>
+            </div>
+        </form>
     </section>
 </div>
+
+<script>
+    const exportForm = document.getElementById("export-results-form");
+
+    if (exportForm && "showSaveFilePicker" in window) {
+        exportForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            try {
+                const fileHandle = await window.showSaveFilePicker({
+                    suggestedName: "resultats_dossier404.json",
+                    types: [{
+                        description: "Fichier JSON",
+                        accept: { "application/json": [".json"] },
+                    }],
+                });
+                const response = await fetch(exportForm.action, {
+                    method: exportForm.method,
+                    credentials: "same-origin",
+                });
+
+                if (!response.ok || !response.headers.get("content-type")?.includes("application/json")) {
+                    throw new Error("Le serveur n’a pas pu préparer le fichier JSON.");
+                }
+
+                const writable = await fileHandle.createWritable();
+                await writable.write(await response.blob());
+                await writable.close();
+            } catch (error) {
+                if (error.name !== "AbortError") {
+                    alert(error.message || "Impossible d’enregistrer le fichier JSON.");
+                }
+            }
+        });
+    }
+</script>
 
 {% endblock %}

@@ -1,4 +1,6 @@
-from flask import redirect, render_template, request, session, url_for, flash
+from io import BytesIO
+
+from flask import flash, redirect, render_template, request, send_file, session, url_for
 from app.core import service as core
 from .routes_auth import web_ui
 import os
@@ -27,6 +29,23 @@ def admin():
     users_info = core.get_all_player_dashboard()
 
     return render_template("admin_panel.html", users_info=users_info)
+
+
+@web_ui.route("/admin/exporter_resultats", methods=["POST"])
+def export_results():
+    if not session.get("user"):
+        return redirect(url_for("auth.login"))
+
+    if session.get("role") != "SUPERVISEUR":
+        return redirect(url_for("web_ui.home"))
+
+    json_data = core.export_game_data_to_json(filepath=None)
+    return send_file(
+        BytesIO(json_data.encode("utf-8")),
+        mimetype="application/json",
+        as_attachment=True,
+        download_name="resultats_dossier404.json",
+    )
 
 
 @web_ui.route("/admin/ajouter_equipe", methods=["POST"])
@@ -115,4 +134,3 @@ def give_malus(team_name):
     core.penalize_five_bonus_points(team_name)
     flash(f"Malus appliqué pour l'équipe {team_name} .", "success")
     return redirect(url_for("web_ui.admin"))
-

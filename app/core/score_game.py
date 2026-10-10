@@ -25,6 +25,7 @@ def load_game_data_from_db(engine: Engine):
         FROM groupes g
         LEFT JOIN reponses r ON g.nom = r.nom
         LEFT JOIN questions q ON r.num = q.num
+        WHERE g.type = 'PARTICIPANT'
         ORDER BY g.nom, r.num;
     """)
 

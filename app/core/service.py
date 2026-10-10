@@ -1,4 +1,8 @@
+import json
 import sys
+from dataclasses import asdict, is_dataclass
+from datetime import date, datetime
+from decimal import Decimal
 from pathlib import Path
 
 sys.path.append(str(Path(__file__).resolve().parent.parent))
@@ -115,6 +119,7 @@ def get_all_player_dashboard():
         all_player_dashboard.append({
             "player_id": player_id,
             "total_score": player_data.get("total_score", 0),
+            "type": player_data.get("type", "PARTICIPANT"),
             "hardcore_resolved": player_data.get("hardcore_resolved", False),
             "puzzles": catalog,
         })
@@ -324,3 +329,26 @@ def reset_game():
         )
 
     return "TOUT les comptes (participants) ont été supprimé."
+
+def default_json_serializer(donnee):
+    """Convertit les types non sérialisables par défaut en JSON."""
+    if isinstance(donnee, (datetime, date)):
+        return donnee.isoformat()
+    if isinstance(donnee, Decimal):
+        return float(donnee)
+    if is_dataclass(donnee):
+        return asdict(donnee)
+    raise TypeError(f"Type {type(donnee)} non sérialisable en JSON")
+
+def export_game_data_to_json(filepath="app/enigma_game.json", indent = 4):
+    """Récupère les données de get_all_player_dashboard() et les formate en JSON."""
+    data = get_all_player_dashboard()
+
+    json_data = json.dumps(data, ensure_ascii=False, indent=indent, default=default_json_serializer)
+
+    if filepath:
+        path = Path(filepath)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json_data, encoding="utf-8")
+
+    return json_data

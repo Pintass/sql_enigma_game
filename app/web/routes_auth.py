@@ -4,6 +4,7 @@ from dotenv import load_dotenv
 from flask import Flask, flash, render_template, request, redirect, Blueprint, session, url_for
 from werkzeug.security import generate_password_hash, check_password_hash
 from app.core import service as core
+from app.data.for_connexion import get_profil
 #from core import service as core
 
 web_ui = Blueprint("web_ui", __name__)
@@ -33,15 +34,19 @@ def login():
         password = request.form.get("password")
 
         conn = core.connect_player(username, password)
-        player_type = core.get_player_dashboard(username).get("type", "PARTICIPANT")
 
-        if conn.get('success'):
-            session["user"] = username
-            session["role"] = player_type
-            flash("Connexion réussie.", "success")
-            return redirect(url_for("web_ui.home"))
+        if conn.get("success"):
+            player_type = get_profil(username)
 
-        flash("Identifiants incorrects.", "error")
+            if player_type is None:
+                flash("Compte introuvable ou inactif.", "error")
+            else:
+                session["user"] = username
+                session["role"] = player_type
+                flash("Connexion réussie.", "success")
+                return redirect(url_for("web_ui.home"))
+        else:
+            flash("Identifiants incorrects.", "error")
 
     return render_template("login.html")
 

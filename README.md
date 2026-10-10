@@ -23,4 +23,4 @@ Dans le .env :
 à faire : 
 
 faire les tests
-Update du nb de points par un admin (en attente du core)
+Petit texte afin de donner une idée du classement du joueur : exemple : "vous êtes dans le top 10 ! arrêtez la pause clope !!"

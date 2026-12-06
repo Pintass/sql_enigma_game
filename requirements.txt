@@ -4,3 +4,4 @@ Flask-HTTPAuth>=4.8.1
 PyMySQL>=1.2.3
 spectree>=3.0.0
 SQLAlchemy>=2.0.52
+sqlparse

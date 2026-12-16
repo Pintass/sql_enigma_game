@@ -5,7 +5,7 @@ INSERT INTO questions (titre, entete, question, reponse, rq, indice, niveau)
 VALUES (
 'Retrouver le commissaire',
 'Le commissaire est le chef du commissariat, allez vous réussir à le retrouver parmi tout les enquêteurs ?',
-'Qui est le commissaire ? Ecrire dans la réponse le nom prénom.',
+'Qui est le commissaire ? Ecrire la réponse sour la forme : nom prénom',
 'DUPUIS Jean',
 'SELECT
     CONCAT(nom,'' '',prenom) as nom_complet
@@ -38,7 +38,7 @@ VALUES (
 'Quel est l''ancienneté moyenne d''un enquêteur inspecteur ? Arrondir à l''unité près.',
 '16',
 'SELECT
-    AVG(anciennete)
+    ROUND(AVG(anciennete))
 FROM
     enqueteurs
 WHERE
@@ -279,7 +279,7 @@ VALUES (
 'Quelle est La durée moyenne des affaires concernant un suspect né à Paris ? Utiliser DATEDIFF(date1, date2) pour avoir la différence entre deux dates. Arrondir à l''unité près.',
 '195',
 'SELECT
-    AVG(DATEDIFF(date_cloture, date_ouverture)) as durée
+    ROUND(AVG(DATEDIFF(date_cloture, date_ouverture))) as durée
 FROM
     affaires aff,
     affaire_suspect afs,
@@ -325,11 +325,10 @@ VALUES (
 'Les dossiers brûlants qui s''éternisent',
 'Le préfet veux étudier les dossiers qui ont été les plus complexe à résoudre. Il veut connaître, parmi les enquêteurs les plus expérimentés — ceux qui ont fait leurs preuves depuis plus de 5 ans —, les jugements liés aux dossiers de priorité ''HAUTE'' qui ont traîné le plus longtemps avant d''être clôturés.',
 'Donner les ''id_jugement'' des ''Couplable'' dans l''ordre croissant, des jugements liés à des affaires de priorité ''HAUTE'' les plus longues des enquêteurs ayant plus de 5ans d''ancienneté.',
-'64 79 80 88',
+'64 88',
 'SELECT id_jugement
-     FROM affaires aff, enqueteurs enq, jugements jug
-     WHERE aff.responsable = enq.matricule
-        AND aff.num_aff = jug.affaire
+     FROM affaires aff, jugements jug
+     WHERE aff.num_aff = jug.affaire
         AND jug.verdict = ''Coupable''
         AND DATEDIFF(aff.date_cloture, aff.date_ouverture) = (
             SELECT MAX(DATEDIFF(aff2.date_cloture, aff2.date_ouverture))
